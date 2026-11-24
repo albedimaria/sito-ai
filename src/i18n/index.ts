@@ -85,8 +85,8 @@ export const TESTI: Record<Lingua, Testi> = {
         testo: 'Ogni gradino dice quando lo strumento che hai ti basta e quando conviene passare a quello dopo.',
       },
       descrizioniGradini: {
-        'claude-ai': 'Per scrivere, ragionare e fare i primi prototipi in una chat, finché il lavoro ci sta dentro.',
-        cowork: 'Claude lavora sui tuoi file e sulle tue attività, finché non ti serve un’app tutta tua.',
+        'claude-ai': 'Per scrivere, ragionare e fare i primi prototipi dentro una chat.',
+        cowork: 'Claude lavora sui tuoi file e sulle attività che fai ogni giorno sul computer.',
         'claude-code': 'Per costruire strumenti e siti che restano e che puoi pubblicare.',
       },
       metodo: {

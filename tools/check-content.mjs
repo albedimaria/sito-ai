@@ -99,7 +99,10 @@ if (!pacchetto) {
       errori.push(`${pacchetto.file}: \`${campo}\` deve essere un numero > 0, ora è ${JSON.stringify(v ?? null)}`);
   }
   if (!vero(pacchetto)) errori.push(`${pacchetto.file}: è ancora marcato \`segnaposto: true\``);
-  const testoSenzaCommenti = pacchetto.testo.replace(/^\s*#.*$/gm, '');
+  // I commenti YAML si tolgono solo dal frontmatter: nel corpo una riga con `#` è un titolo.
+  const testoSenzaCommenti = pacchetto.testo.replace(/^---\r?\n[\s\S]*?\r?\n---/, (fm) =>
+    fm.replace(/^\s*#.*$/gm, ''),
+  );
   for (const re of SEGNAPOSTO) {
     const m = testoSenzaCommenti.match(re);
     if (m) errori.push(`${pacchetto.file}: contiene il segnaposto «${m[0]}»`);

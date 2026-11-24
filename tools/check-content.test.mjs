@@ -5,8 +5,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const SCRIPT = new URL('./check-content.mjs', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
+const SCRIPT = fileURLToPath(new URL('./check-content.mjs', import.meta.url));
 const gira = (root) => spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' });
 
 const scrivi = (root, file, fm, corpo = 'testo') => {
@@ -62,4 +63,12 @@ test('un prezzo segnaposto fallisce', () => {
   const r = gira(root);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /segnaposto «€ \?»/);
+});
+
+test('un segnaposto in un titolo del corpo fallisce', () => {
+  const root = sitoCompleto();
+  scrivi(root, 'pacchetto/it.md', '# commento\ntitolo: P\ndescrizione: d\nlingua: it\nprezzo: 480\nprezzoProva: 90', '## Prova a TBD');
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /segnaposto «TBD»/);
 });

@@ -27,14 +27,15 @@ const indicizzabile = import.meta.env.SITO_PUBBLICO === 'true';
 const canonico = new URL(Astro.url.pathname, Astro.site).href;
 const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nome}`;
 
-/* La stessa pagina nelle altre lingue: si cambia solo il prefisso. Le pagine che
-   esistono in una lingua sola (le lezioni IT) portano alla home dell'altra lingua. */
-const resto = Astro.url.pathname.replace(/^\/(it|es|en)\//, '');
-const sezione = resto.split('/')[0];
+/* La stessa pagina nelle altre lingue: si cambia solo il prefisso, e solo per le
+   sezioni che esistono in tutte le lingue. Le altre (le lezioni IT, la 404) non hanno
+   una traduzione: niente hreflang, e il selettore porta alla home di quella lingua. */
+const conPrefisso = Astro.url.pathname.match(/^\/(?:it|es|en)\/(.*)$/);
+const resto = conPrefisso ? conPrefisso[1] : null;
+const sezione = resto?.split('/')[0] ?? '';
 const sezioniComuni = ['', 'percorso', 'casi', 'quaderno', 'lavoriamo-insieme', 'cerca'];
-const profonda = resto.split('/').filter(Boolean).length > 1;
-const versione = (l: Lingua) =>
-  !profonda && sezioniComuni.includes(sezione) ? `/${l}/${resto}` : url.home(l);
+const tradotta = resto !== null && resto.split('/').filter(Boolean).length <= 1 && sezioniComuni.includes(sezione);
+const versione = (l: Lingua) => (tradotta ? `/${l}/${resto}` : url.home(l));
 
 const menu = [
   { href: url.percorso(lang), testo: t.menu.percorso, sez: 'percorso' },
@@ -56,7 +57,7 @@ const pacchetto = await pacchettoDi(lang);
     {descrizione && <meta name="description" content={descrizione} />}
     {!indicizzabile && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonico} />
-    {LINGUE.map((l) => <link rel="alternate" hreflang={l} href={new URL(versione(l), Astro.site).href} />)}
+    {tradotta && LINGUE.map((l) => <link rel="alternate" hreflang={l} href={new URL(versione(l), Astro.site).href} />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITO.nome} />
     <meta property="og:locale" content={t.locale} />
