@@ -1,0 +1,53 @@
+---
+import { getEntries, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { LINGUE, NOME_GRADINO, TESTI, url, type Lingua } from '../../../i18n';
+import { casiDi, slugDi } from '../../../lib/contenuti';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LINGUE) {
+    for (const caso of await casiDi(lang)) {
+      paths.push({ params: { lang, slug: slugDi(caso.id) }, props: { caso } });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lingua;
+const { caso } = Astro.props;
+const t = TESTI[lang];
+const d = caso.data;
+const { Content } = await render(caso);
+
+/* Solo le lezioni che esistono e sono pubblicate: un id sbagliato lo segnala
+   `npm run check:content`, qui non deve diventare un link rotto. */
+const collegate = (await getEntries(d.lezioni.map((id) => ({ collection: 'lezioni' as const, id })))).filter(
+  (l) => l && l.data.stato === 'pubblicato',
+);
+---
+
+<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
+  <div class="wrap lez">
+    <aside class="toc" data-pagefind-ignore>
+      <span class="eyebrow">{t.caso?.lezioniCollegate}</span>
+      <ol>
+        {collegate.map((l) => (
+          <li><a href={url.lezione(lang, slugDi(l!.id))}>{l!.data.titolo}</a></li>
+        ))}
+      </ol>
+    </aside>
+    <article class="art" data-pagefind-body>
+      {d.segnaposto && <p class="avviso" data-pagefind-ignore>{t.segnaposto}</p>}
+      <div class="crumb" data-pagefind-ignore>
+        <a href={url.casi(lang)}>{t.menu.casi}</a>{d.gradino && ` / ${NOME_GRADINO[d.gradino]}`}
+      </div>
+      <h1>{d.titolo}</h1>
+      <p class="sub">{d.descrizione}</p>
+      <div class="testo"><Content /></div>
+      {d.scheda && (
+        <p class="mt-8" data-pagefind-ignore><a class="btn btn-vuoto" href={d.scheda}>{t.caso?.scheda} →</a></p>
+      )}
+    </article>
+  </div>
+</Base>

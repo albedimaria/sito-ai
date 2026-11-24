@@ -1,0 +1,30 @@
+---
+import { TESTI, url, type Lingua } from '../i18n';
+import { pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
+
+interface Props {
+  lang: Lingua;
+  /** Sulla pagina del pacchetto il titolo è già l'h1: qui non si ripete come link. */
+  inPagina?: boolean;
+}
+const { lang, inPagina = false } = Astro.props;
+const t = TESTI[lang];
+const p = await pacchettoDi(lang);
+---
+
+{p && t.offerta && (
+  <div class="offer">
+    <div class="l">
+      <span class="eyebrow">{t.offerta.eyebrow}</span>
+      {inPagina ? <h2>{p.data.titolo}</h2> : <h2><a href={url.insieme(lang)} class="no-underline">{p.data.titolo}</a></h2>}
+      <p>{p.data.descrizione}</p>
+      {p.data.segnaposto && <p class="mt-4"><span class="tag tag-segnaposto">{t.segnaposto}</span></p>}
+    </div>
+    <div class="r">
+      <div class="price">{prezzoLeggibile(p.data.prezzo, p.data.valuta)}<small>{t.offerta.pacchetto}</small></div>
+      <ul>{p.data.include.map((voce) => <li>{voce}</li>)}</ul>
+      <a class="btn btn-pieno self-start" href={p.data.prenotazione ?? url.insieme(lang)}>{t.offerta.prenota}</a>
+      <span class="alt">{t.offerta.alternativa.replace('{prova}', prezzoLeggibile(p.data.prezzoProva, p.data.valuta))}</span>
+    </div>
+  </div>
+)}

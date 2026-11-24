@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direzione A · Fratello</title>
+<!-- MOCK di direzione. Copy SEGNAPOSTO a periodi legati: la voce resta di Alberto. Nome sito = [nome]. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..900;1,7..72,300..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* stessa grammatica di filoconduttore (dark), accento proprio: VERDERAME = il rame di FC ossidato */
+  --carta:#121514;
+  --foglio:#191d1b;
+  --inchiostro:#e6e3da;
+  --grigio:#a3a59c;
+  --linea:#2e3431;
+  --quadretto:#1a1f1c;
+  --vr:#6cc0ad;        /* verderame */
+  --vr-scuro:#4f9e8c;
+  --su-vr:#0e1211;
+  --r:6px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#0a0c0b;font-family:Literata,Georgia,serif;font-optical-sizing:auto;color:var(--inchiostro);font-size:17.5px;line-height:1.6;padding:40px 24px}
+.board-label{max-width:1280px;margin:0 auto 10px;font-family:system-ui;font-size:13px;color:#8a8d86;font-weight:600}
+.board{max-width:1280px;margin:0 auto 56px;border-radius:4px;overflow:hidden;
+  background:var(--carta);
+  background-image:linear-gradient(var(--quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--quadretto) 1px,transparent 1px);
+  background-size:28px 28px}
+a{color:inherit}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--vr)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 40px}
+
+/* testata come FC */
+.top{border-bottom:1px solid var(--linea);background:var(--carta)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.logo em{color:var(--vr);font-style:italic}
+.search{margin-left:auto;margin-right:auto;width:220px;border-bottom:1px solid var(--linea);font-size:14.5px;color:var(--grigio);padding:4px 2px}
+.top nav{display:flex;gap:22px;font-size:15.5px;font-weight:600}
+.top nav a{text-decoration:none}
+.lang{font-size:13px;color:var(--grigio)}.lang b{color:var(--inchiostro)}
+
+.hero{padding:70px 0 54px}
+.hero h1{font-size:62px;line-height:1.06;font-weight:700;letter-spacing:-.015em;max-width:900px}
+.hero h1 em{font-style:italic;color:var(--vr);font-weight:600}
+.hero p{font-size:21px;color:var(--grigio);max-width:720px;margin-top:22px}
+.hero .actions{display:flex;gap:14px;margin-top:32px}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:12px 20px;border-radius:var(--r);font-weight:650;text-decoration:none;font-size:16px}
+.btn.pieno{background:var(--vr);color:var(--su-vr)}
+.btn.vuoto{border:1.5px solid var(--inchiostro)}
+
+.marquee{background:var(--vr);color:var(--su-vr);overflow:hidden;white-space:nowrap;padding:11px 0;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.marquee span{margin:0 26px}
+
+.sec{padding:56px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:26px}
+.sec-h h2{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-top:8px}
+.sec-h p{color:var(--grigio);max-width:470px;font-size:16.5px}
+
+.card{background:var(--foglio);border:1px solid var(--linea);border-radius:var(--r);padding:28px 30px;display:flex;flex-direction:column;text-decoration:none}
+.card:hover{border-color:var(--vr-scuro)}
+.card h3{font-size:27px;font-weight:700;letter-spacing:-.01em}
+.card p{color:var(--grigio);font-size:16.5px;margin-top:6px;max-width:460px}
+.card .foot{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--linea);margin-top:auto;padding-top:16px}
+.card .n{font-size:38px;font-weight:700;line-height:1;font-variant-numeric:lining-nums}
+.card .u{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--grigio)}
+.card .ar{margin-left:auto;color:var(--vr);font-size:22px}
+.scala{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scala .card{min-height:250px}
+.scala .card .step{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--vr);margin-bottom:12px}
+.scala .card.dest{border-color:var(--vr-scuro);background:linear-gradient(180deg,#1b2522,var(--foglio))}
+
+.metodo{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea)}
+.metodo div{padding:22px 22px 4px 0;border-right:1px solid var(--linea);margin-right:22px}
+.metodo div:last-child{border:0;margin:0}
+.metodo .n{font-size:54px;font-weight:300;line-height:1;color:var(--vr)}
+.metodo h4{font-size:20px;margin:14px 0 6px}
+.metodo p{color:var(--grigio);font-size:15.5px}
+
+.casi{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.casi .card.big{grid-row:span 2}
+.shot{background:#20262300;border:1px dashed var(--linea);border-radius:4px;height:180px;display:grid;place-items:center;color:#5d625d;font-size:13px;margin-bottom:20px;font-family:system-ui}
+.big .shot{height:280px}
+.tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--linea);padding:3px 9px;border-radius:3px;color:var(--grigio)}
+
+.offer{border:1px solid var(--vr-scuro);border-radius:var(--r);background:var(--foglio);display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden}
+.offer .l{padding:40px}
+.offer .l h2{font-size:38px;line-height:1.12;font-weight:700;margin:10px 0 14px}
+.offer .l p{color:var(--grigio);max-width:470px}
+.offer .r{padding:40px;border-left:1px solid var(--linea);display:flex;flex-direction:column;gap:16px}
+.price{font-size:58px;font-weight:700;line-height:1}
+.price small{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--grigio);margin-left:10px}
+.offer ul{list-style:none;padding:0;display:grid;gap:8px;color:var(--inchiostro);font-size:16.5px}
+.offer li::before{content:"→ ";color:var(--vr)}
+.offer .alt{font-size:14.5px;color:var(--grigio)}
+
+footer{border-top:1px solid var(--linea);margin-top:56px;padding:36px 0;font-size:14.5px;color:var(--grigio);background:var(--carta)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer b{display:block;color:var(--inchiostro);font-size:17px;margin:6px 0 12px}
+
+/* lezione */
+.lez{display:grid;grid-template-columns:230px 1fr;gap:56px;padding:44px 0 20px}
+.toc{font-size:15px;position:sticky;top:20px;align-self:start}
+.toc .eyebrow{margin-bottom:12px;display:block}
+.toc ol{list-style:none;padding:0}
+.toc li{padding:7px 0;border-bottom:1px solid var(--linea);color:var(--grigio)}
+.toc li.now{color:var(--inchiostro);font-weight:700}
+.toc li.now::before{content:"→ ";color:var(--vr)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 18px}
+.prog i{height:4px;background:var(--linea)}.prog i.on{background:var(--vr)}
+.art{max-width:720px}
+.art .crumb{font-size:14px;color:var(--grigio)}
+.art h1{font-size:50px;line-height:1.08;font-weight:700;letter-spacing:-.015em;margin:12px 0 16px}
+.art .sub{font-size:20px;color:var(--grigio);margin-bottom:26px}
+.facts{display:flex;gap:28px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:12px 0;margin-bottom:30px;font-size:15px}
+.facts dt{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--grigio)}
+.art p{margin-bottom:18px;font-size:18.5px}
+.art h2{font-size:28px;margin:34px 0 12px}
+.blk{border:1px solid var(--linea);border-radius:var(--r);padding:22px 24px 14px;margin:26px 0;position:relative;background:var(--foglio)}
+.blk>.eyebrow{position:absolute;top:-9px;left:18px;background:var(--carta);padding:0 8px}
+.blk.verifica{border-color:var(--vr-scuro)}
+.blk ol{padding-left:22px}.blk li{margin-bottom:8px}
+.ck{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--linea)}
+.ck:last-child{border:0}
+.ck i{flex:0 0 18px;height:18px;border:1.5px solid var(--vr);border-radius:3px;margin-top:4px}
+.blk.trappola{border-color:#8a4f4f}.blk.trappola>.eyebrow{color:#e08b84}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:#232a27;padding:1px 6px;border-radius:3px}
+.navlez{display:flex;justify-content:space-between;border-top:1px solid var(--linea);padding-top:18px;margin-top:36px}
+.navlez a{text-decoration:none}.navlez small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio)}
+.navlez b{font-size:19px}
+</style>
+</head>
+<body>
+
+<div class="board-label">Direzione A · Fratello di filoconduttore: home (1280px), copy segnaposto</div>
+<div class="board">
+  <header class="top"><div class="wrap">
+    <a class="logo" href="#">[no<em>me]</em></a>
+    <div class="search">⌕ cerca una lezione…</div>
+    <nav><a href="#">percorso</a><a href="#">casi studio</a><a href="#">quaderno</a><a href="#">lavoriamo insieme</a></nav>
+    <span class="lang"><b>IT</b> · ES · EN</span>
+  </div></header>
+
+  <div class="wrap hero">
+    <h1>Impara a costruire i tuoi strumenti <em>con Claude</em></h1>
+    <p>È un percorso per chi non programma, che parte da claude.ai e arriva a Claude Code passando per Cowork, e che segue lo stesso metodo che uso sui miei progetti, cioè decidere prima quando il lavoro è finito e solo dopo costruire.</p>
+    <div class="actions"><a class="btn pieno" href="#">Inizia il percorso →</a><a class="btn vuoto" href="#">Porta il tuo progetto</a></div>
+  </div>
+
+  <div class="marquee"><span>claude.ai</span>✦<span>cowork</span>✦<span>claude code</span>✦<span>prima la verifica</span>✦<span>casi studio</span>✦<span>claude.ai</span>✦<span>cowork</span>✦<span>claude code</span>✦<span>prima la verifica</span></div>
+
+  <div class="wrap sec">
+    <div class="sec-h"><div><span class="eyebrow">il percorso</span><h2>Tre strumenti</h2></div>
+      <p>Non serve partire da Claude Code: ogni gradino ti dice quando quello che hai ti basta e quando invece conviene salire.</p></div>
+    <div class="scala">
+      <a class="card" href="#"><div class="step">gradino 1</div><h3>claude.ai</h3><p>Per scrivere, ragionare e fare i primi prototipi in una chat, e ti basta finché il lavoro ci sta dentro.</p>
+        <div class="foot"><span class="n">2</span><span class="u">lezioni</span><span class="ar">→</span></div></a>
+      <a class="card" href="#"><div class="step">gradino 2</div><h3>Cowork</h3><p>Claude lavora sui tuoi file e sulle tue attività, e ti basta finché non ti serve un'app tutta tua.</p>
+        <div class="foot"><span class="n">2</span><span class="u">lezioni</span><span class="ar">→</span></div></a>
+      <a class="card dest" href="#"><div class="step">gradino 3</div><h3>Claude Code</h3><p>Per costruire strumenti e siti veri, che restano e che puoi pubblicare.</p>
+        <div class="foot"><span class="n">2</span><span class="u">lezioni</span><span class="ar">→</span></div></a>
+    </div>
+  </div>
+
+  <div class="wrap sec" style="padding-top:20px">
+    <div class="sec-h"><div><span class="eyebrow">il metodo</span><h2>Quattro passi</h2></div>
+      <p>Sono i passi che ripeto su ogni progetto, piccolo o grande che sia, e il percorso li insegna uno alla volta.</p></div>
+    <div class="metodo">
+      <div><span class="n">1</span><h4>Allinea</h4><p>Claude ti fa le domande prima di scrivere una riga.</p></div>
+      <div><span class="n">2</span><h4>Fissa il traguardo</h4><p>Scrivi come saprai che è finito, con prove che puoi controllare da solo.</p></div>
+      <div><span class="n">3</span><h4>Costruisci e verifica</h4><p>Claude lavora a giri e ogni giro si misura sulle prove.</p></div>
+      <div><span class="n">4</span><h4>Rivedi e pubblica</h4><p>Una seconda lettura prima di dire che è finito.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-h"><div><span class="eyebrow">casi studio</span><h2>I miei progetti</h2></div>
+      <p>Cosa ho chiesto, cosa è andato storto e quanto è costato, con il rimando alle lezioni che spiegano ogni passaggio.</p></div>
+    <div class="casi">
+      <a class="card big" href="#"><div class="shot">screenshot progetto</div><h3>[caso 1]</h3><p>Una riga su cosa fa e per chi.</p><div class="tags"><span>claude code</span><span>lezioni 3 e 5</span></div></a>
+      <a class="card" href="#"><h3>[caso 2]</h3><p>Una riga su cosa fa e per chi.</p><div class="tags"><span>cowork</span><span>lezione 4</span></div></a>
+      <a class="card" href="#"><h3>[caso 3]</h3><p>Una riga su cosa fa e per chi.</p><div class="tags"><span>claude.ai</span><span>lezione 1</span></div></a>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="offer">
+      <div class="l"><span class="eyebrow">lavoriamo insieme</span><h2>Costruiamo insieme il tuo progetto</h2>
+        <p>Porti un'idea e ne esci con uno strumento che funziona, e con il metodo per farne altri da solo.</p></div>
+      <div class="r">
+        <div class="price">€ —<small>pacchetto</small></div>
+        <ul><li>4 sessioni da 90 minuti</li><li>lavorando sul tuo progetto vero</li><li>le prove di fine scritte insieme</li></ul>
+        <a class="btn pieno" href="#" style="align-self:start">Prenota →</a>
+        <span class="alt">oppure una call gratuita di 15 minuti, o una sessione singola di prova a € —</span>
+      </div>
+    </div>
+  </div>
+
+  <footer><div class="wrap">
+    <div><span class="eyebrow">lavoriamo insieme</span><b>Costruiamo insieme il tuo progetto</b></div>
+    <div><span class="eyebrow" style="color:var(--grigio)">sezioni</span><br>percorso<br>casi studio<br>quaderno</div>
+    <div><span class="eyebrow" style="color:var(--grigio)">[nome]</span><br>© 2026 Alberto Di Maria<br>sito indipendente, non affiliato ad Anthropic</div>
+  </div></footer>
+</div>
+
+<div class="board-label">Direzione A · Fratello di filoconduttore: lezione</div>
+<div class="board">
+  <header class="top"><div class="wrap">
+    <a class="logo" href="#">[no<em>me]</em></a>
+    <div class="search">⌕ cerca una lezione…</div>
+    <nav><a href="#">percorso</a><a href="#">casi studio</a><a href="#">quaderno</a><a href="#">lavoriamo insieme</a></nav>
+    <span class="lang"><b>IT</b> · ES · EN</span>
+  </div></header>
+  <div class="wrap lez">
+    <aside class="toc">
+      <span class="eyebrow">gradino 3 · claude code</span>
+      <div class="prog"><i class="on"></i><i class="on"></i><i class="on" style="background:linear-gradient(90deg,var(--vr) 50%,var(--linea) 50%)"></i></div>
+      <ol>
+        <li>Una chat che lavora per te</li><li>Progetti e artifact</li><li>Cowork sui tuoi file</li><li>Quando salire di gradino</li>
+        <li class="now">Il primo progetto in Claude Code</li><li>Pubblicarlo</li>
+      </ol>
+    </aside>
+    <article class="art">
+      <div class="crumb">percorso / claude code / lezione 5</div>
+      <h1>Il primo progetto in Claude Code</h1>
+      <p class="sub">Si parte da una cartella vuota e da tre prove scritte prima di costruire.</p>
+      <dl class="facts"><div><dt>tempo</dt><dd>40 min</dd></div><div><dt>serve</dt><dd>Claude Pro e un terminale</dd></div><div><dt>prima</dt><dd>lezione 4</dd></div></dl>
+      <p>Testo segnaposto della lezione, dove va la spiegazione con la voce di Alberto: perché si comincia da una cartella vuota, cosa chiedere per primo e perché la prima richiesta non è «fammi un sito».</p>
+      <div class="blk"><span class="eyebrow">procedura</span>
+        <ol><li>Apri il terminale nella cartella del progetto e avvia <code>claude</code>.</li>
+        <li>Chiedi a Claude di farti le domande prima di costruire, e rispondi una alla volta.</li>
+        <li>Scrivete insieme tre prove che potrai controllare da solo.</li>
+        <li>Solo a questo punto costruisci, e a ogni giro chiedi di mostrarti la prova.</li></ol></div>
+      <div class="blk verifica"><span class="eyebrow">le prove di fine</span>
+        <div class="ck"><i></i>La pagina si apre nel browser e l'hai vista con i tuoi occhi</div>
+        <div class="ck"><i></i>Le tre prove le hai scritte prima di costruire, in un file nella cartella</div>
+        <div class="ck"><i></i>Sai rifarlo senza rileggere la lezione</div></div>
+      <div class="blk trappola"><span class="eyebrow">errore tipico</span><p style="font-size:17px;margin:0 0 8px">Accettare un «fatto!» senza prova: se Claude non ti mostra uno screenshot o un comando che passa, non è fatto.</p></div>
+      <div class="navlez"><a href="#"><small>← precedente</small><b>Quando salire di gradino</b></a><a href="#" style="text-align:right"><small>successiva →</small><b>Pubblicarlo</b></a></div>
+    </article>
+  </div>
+  <footer><div class="wrap">
+    <div><span class="eyebrow">lavoriamo insieme</span><b>Costruiamo insieme il tuo progetto</b></div>
+    <div></div>
+    <div>© 2026 Alberto Di Maria<br>sito indipendente, non affiliato ad Anthropic</div>
+  </div></footer>
+</div>
+</body>
+</html>

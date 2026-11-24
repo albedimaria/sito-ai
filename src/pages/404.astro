@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../i18n';
+---
+
+<Base titolo="404" lang="it">
+  <div class="wrap page-h">
+    <span class="eyebrow">404</span>
+    <h1>Questa pagina non esiste.</h1>
+    <p><a href={url.home('it')}>Torna alla home</a></p>
+  </div>
+</Base>

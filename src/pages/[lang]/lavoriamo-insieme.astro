@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Offerta from '../../components/Offerta.astro';
+import { TESTI, pathsLingue, type Lingua } from '../../i18n';
+import { pacchettoDi } from '../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const p = await pacchettoDi(lang);
+const Content = p ? (await render(p)).Content : null;
+---
+
+<Base titolo={p?.data.titolo ?? t.menu.insieme} descrizione={p?.data.descrizione} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.insieme}</span>
+    <h1>{p?.data.titolo ?? t.inPreparazione}</h1>
+  </div>
+  {p && Content && (
+    <>
+      <section class="wrap sec">
+        {p.data.segnaposto && <p class="avviso">{t.segnaposto}</p>}
+        <Offerta lang={lang} inPagina />
+      </section>
+      <section class="wrap" data-pagefind-body>
+        <div class="art testo"><Content /></div>
+      </section>
+    </>
+  )}
+</Base>

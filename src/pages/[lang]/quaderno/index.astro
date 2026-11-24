@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, type Lingua } from '../../../i18n';
+import { domandeDi, slugDi } from '../../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const domande = await domandeDi(lang);
+
+/* Raggruppate per tema, nell'ordine in cui il tema compare la prima volta. */
+const temi = new Map<string, { domanda: (typeof domande)[number]; Content: any }[]>();
+for (const domanda of domande) {
+  const { Content } = await render(domanda);
+  const lista = temi.get(domanda.data.tema) ?? [];
+  lista.push({ domanda, Content });
+  temi.set(domanda.data.tema, lista);
+}
+---
+
+<Base titolo={t.menu.quaderno} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.quaderno}</span>
+    <h1>{lang === 'it' ? 'Il quaderno delle domande da colloquio' : t.menu.quaderno}</h1>
+  </div>
+  <div class="wrap sec" data-pagefind-body>
+    {domande.length === 0 && <p class="text-grigio">{t.inPreparazione}</p>}
+    {[...temi].map(([tema, lista]) => (
+      <section class="mb-10">
+        <h2 class="eyebrow mb-2">{tema}</h2>
+        {lista.map(({ domanda, Content }) => (
+          <details class="domanda" id={slugDi(domanda.id)}>
+            <summary>
+              {domanda.data.domanda}
+              {domanda.data.segnaposto && <span class="tag tag-segnaposto ml-auto self-center">{t.segnaposto}</span>}
+            </summary>
+            <div class="testo"><Content /></div>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>

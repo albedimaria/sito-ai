@@ -1,0 +1,52 @@
+# sito-ai (nome di lavoro, il .com è da scegliere)
+
+> SPEC approvata da Alberto il 23/11/2026.
+
+## Obiettivo
+Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non programma a costruire con Claude seguendo un metodo, e porta clienti al pacchetto di training 1:1 di Alberto. È anche il suo quaderno di studio sull'AI.
+
+## Decisioni prese (grilling del 19-21/11/2026)
+- **Cliente**: professionisti che non programmano (founder, PM, consulenti, designer, insegnanti). Perché: è la storia di Alberto, che è un vibe coder con prodotti spediti, e la doc ufficiale di Anthropic li serve male.
+- **Home su Claude.** Le domande da colloquio AI engineer stanno nella sezione secondaria "quaderno". Perché: servono allo studio di Alberto, alla SEO IT/ES e alla credibilità, ma non sono il prodotto.
+- **Sezione Claude = percorso sul metodo**, cioè lezioni in ordine. Il metodo è il loop di Alberto: allineamento, pass bar, build e verifica, review. Ogni lezione è ancorata a un suo progetto vero. Perché: chi non programma ha bisogno di una strada, il metodo invecchia meno delle feature, e il percorso fa da programma del pacchetto 1:1.
+- **Scala degli strumenti**: claude.ai, poi Cowork, poi Claude Code. Ogni gradino dice quando basta e quando conviene salire. Perché: per chi non programma Claude Code da solo è troppo, e la scala lo prende da dove arriva, cioè claude.ai.
+- **Casi studio** in una sezione a parte, "per i curiosi". Ogni caso rimanda alle lezioni del percorso che lo spiegano. Non deve fare doppione con le card di albertodimaria.com: là c'è la scheda per il cliente, qui il racconto del metodo, con un link fra le due.
+- **Lingue**: prima IT, poi ES (per la Spagna e per l'America Latina che paga in USD), poi EN solo per il quaderno e i casi. Il prezzo resta in EUR/USD per tutti (regola: prezzi EU/US).
+- **Offerta**: un pacchetto 1:1 costruito sul progetto del cliente, più una sessione singola di prova e una call gratuita da 15'. **Prezzo visibile sul sito**, ancorato al listino. Questa scelta vale solo per questo sito: su albertodimaria.com resta il preventivo. Le cifre le decide Alberto.
+- **Il sito non monetizza da solo**: niente corso a pagamento, perché lì vincono Platzi e i corsi gratuiti. Analisi in `D:\Personale\freelance\research\sito-ai-concorrenti.md`.
+- **Base tecnica**: repo nuovo, con lo scheletro copiato da `D:\Projects\filoconduttore` (Astro, content collections, Pagefind, Tailwind, Cloudflare Pages). **Non è un fork**: la history di filoconduttore contiene nomi di studenti (dal commit `afd138a`).
+- **Tempi**: la build parte a gennaio 2027. Fino al lancio il sito resta `noindex`.
+
+- **Direzione estetica A, "fratello di filoconduttore"** (scelta il 23/11/2026). Riferimento: `design/a-fratello.html` e `design/a-fratello-full.png`. Usa la grammatica di FC: fondo scuro con quadretti, Literata, etichette in maiuscoletto spaziato, marquee, card con il numero grande, blocchi con l'etichetta sul bordo. L'accento è il **verderame** `#6cc0ad` al posto del rame. Niente palette Anthropic, e in fondo la riga "non affiliato ad Anthropic". Scartata la B "banco" (`design/b-banco.html`). Refs e token in `refs/NOTES.md`.
+- **Copy, anche quello segnaposto**: titoli di una sola frase, senza code dopo la virgola e senza antitesi. È la memoria `copy-one-tight-sentence-no-trailing-qualifier`.
+
+## Decisioni aperte (da chiudere prima della build)
+- **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
+- **Rifinitura estetica**: la versione mobile del mock A, il corsivo colorato nel titolo (tenerlo o toglierlo), `/frontend-radar` prima della build.
+- **Cifre del pacchetto e della prova**, in mano ad Alberto.
+- **Strumento di prenotazione e pagamento** (Cal.com, Stripe…): va deciso, verificando i prezzi aggiornati.
+- **Copy**: è la voce di Alberto, nessuna frase inventata.
+
+## Fuori scope v1
+- Simulatore di colloquio a voce (agente ElevenLabs). Il pubblico principale non è più il candidato. Si può ripensare in seguito, per esempio come simulatore di una prima call con un cliente.
+- Contenuti ES ed EN: le route ci sono, i contenuti arrivano dopo il lancio IT.
+- Area riservata, login, corso a pagamento.
+
+## File e interfacce coinvolti
+- `D:\Projects\sito-ai\`, il repo nuovo (oggi contiene solo questa SPEC).
+- Sorgente dello scheletro: `D:\Projects\filoconduttore`, solo in lettura.
+- Collegamento in uscita verso albertodimaria.com per i casi studio.
+
+## Pass bar v1 (definition of done)
+- [ ] `npm run build` esce 0.
+- [ ] Gate contenuti, script `npm run check:content`, che esce ≠0 se manca anche un solo requisito. **Con 0 elementi deve fallire**, mai dare verde:
+  - ≥ 6 lezioni IT pubblicate nel percorso, almeno 2 per ciascun gradino (claude.ai, Cowork, Claude Code);
+  - ≥ 2 casi studio IT, ognuno con almeno 1 link a una lezione esistente;
+  - ≥ 20 domande nel quaderno;
+  - pagina del pacchetto con il prezzo numerico presente e nessun segnaposto (`TBD`, `XX`, `€?`).
+- [ ] Nessun link interno rotto: un link checker sul `dist/` esce 0.
+- [ ] Il `noindex` è presente su tutte le pagine finché il gate contenuti non passa, e sparisce solo quando si lancia (verifica con grep sul `dist/`).
+- [ ] `git log --all` non contiene nomi di studenti: il repo nasce pulito, con gitleaks o un grep sulla lista dei nomi, che esce 0.
+- [ ] Screenshot desktop e mobile di home, una lezione e la pagina del pacchetto, confrontati con `refs/` (criteri da fissare dopo la fase estetica).
+- [ ] Verifica end-to-end in preview: home → percorso → lezione → caso studio → pagina del pacchetto → il link di prenotazione apre lo strumento scelto.
+- [ ] `/code-review` sul diff prima di dire finito.

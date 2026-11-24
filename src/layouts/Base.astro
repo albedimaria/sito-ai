@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { SITO } from '../config/sito.mjs';
+import { LINGUE, TESTI, url, type Lingua } from '../i18n';
+import Logo from '../components/Logo.astro';
+import { pacchettoDi } from '../lib/contenuti';
+
+interface Props {
+  titolo: string;
+  descrizione?: string;
+  lang: Lingua;
+}
+
+const { titolo, descrizione, lang } = Astro.props;
+const t = TESTI[lang];
+
+/**
+ * Indicizzazione: SPENTA finché non si lancia (SPEC, pass bar).
+ *
+ * Stesso schema di filoconduttore: il default è `noindex`, che è il valore che non fa
+ * danni se qualcuno dimentica la variabile. Si accende solo con `SITO_PUBBLICO=true`
+ * nelle variabili di build di Cloudflare Pages, e solo quando `npm run check:content`
+ * passa. `npm run check:noindex` controlla che il tag sia in tutto il dist/.
+ */
+const indicizzabile = import.meta.env.SITO_PUBBLICO === 'true';
+
+const canonico = new URL(Astro.url.pathname, Astro.site).href;
+const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nome}`;
+
+/* La stessa pagina nelle altre lingue: si cambia solo il prefisso. Le pagine che
+   esistono in una lingua sola (le lezioni IT) portano alla home dell'altra lingua. */
+const resto = Astro.url.pathname.replace(/^\/(it|es|en)\//, '');
+const sezione = resto.split('/')[0];
+const sezioniComuni = ['', 'percorso', 'casi', 'quaderno', 'lavoriamo-insieme', 'cerca'];
+const profonda = resto.split('/').filter(Boolean).length > 1;
+const versione = (l: Lingua) =>
+  !profonda && sezioniComuni.includes(sezione) ? `/${l}/${resto}` : url.home(l);
+
+const menu = [
+  { href: url.percorso(lang), testo: t.menu.percorso, sez: 'percorso' },
+  { href: url.casi(lang), testo: t.menu.casi, sez: 'casi' },
+  { href: url.quaderno(lang), testo: t.menu.quaderno, sez: 'quaderno' },
+  { href: url.insieme(lang), testo: t.menu.insieme, sez: 'lavoriamo-insieme' },
+];
+const anno = new Date().getFullYear();
+// Nel piede va il titolo del pacchetto, come nel mock; senza pacchetto, la voce di menu.
+const pacchetto = await pacchettoDi(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloPagina}</title>
+    {descrizione && <meta name="description" content={descrizione} />}
+    {!indicizzabile && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonico} />
+    {LINGUE.map((l) => <link rel="alternate" hreflang={l} href={new URL(versione(l), Astro.site).href} />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITO.nome} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:title" content={titoloPagina} />
+    {descrizione && <meta property="og:description" content={descrizione} />}
+    <meta name="theme-color" content="#121514" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="top" data-pagefind-ignore>
+      <div class="wrap">
+        <a class="logo" href={url.home(lang)}><Logo /></a>
+        <form class="search" action={url.cerca(lang)} method="get" role="search">
+          <input type="search" name="q" placeholder={`⌕ ${t.cerca.segnaposto}`} aria-label={t.cerca.titolo} />
+        </form>
+        <nav aria-label="principale">
+          {menu.map((m) => (
+            <a href={m.href} aria-current={sezione === m.sez ? 'page' : undefined}>{m.testo}</a>
+          ))}
+        </nav>
+        <span class="lang">
+          {LINGUE.map((l, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={versione(l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+            </>
+          ))}
+        </span>
+      </div>
+    </header>
+
+    <main id="contenuto" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="piede" data-pagefind-ignore>
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">{t.offerta?.eyebrow ?? t.menu.insieme}</span>
+          <b><a href={url.insieme(lang)}>{pacchetto?.data.titolo ?? t.menu.insieme}</a></b>
+        </div>
+        <div>
+          <span class="eyebrow text-grigio">{t.piede.sezioni}</span>
+          <ul>{menu.slice(0, 3).map((m) => <li><a href={m.href}>{m.testo}</a></li>)}</ul>
+        </div>
+        <div>
+          <span class="eyebrow text-grigio">{SITO.nome}</span>
+          <p class="mt-1">© {anno} {SITO.autore}<br />{t.piede.indipendente}</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

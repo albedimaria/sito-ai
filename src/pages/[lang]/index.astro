@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import Offerta from '../../components/Offerta.astro';
+import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../i18n';
+import { casiDi, lezioniPerGradino, slugDi } from '../../lib/contenuti';
+import { SITO } from '../../config/sito.mjs';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const h = t.home;
+const perGradino = await lezioniPerGradino(lang);
+const casi = await casiDi(lang);
+const copie = 4;
+---
+
+<Base titolo={SITO.nome} descrizione={h?.intro} lang={lang}>
+  {h ? (
+    <>
+      <div class="wrap hero">
+        <h1>{h.titolo} <em>{h.titoloAccento}</em></h1>
+        <p>{h.intro}</p>
+        <div class="actions">
+          <a class="btn btn-pieno" href={url.percorso(lang)}>{h.inizia}</a>
+          <a class="btn btn-vuoto" href={url.insieme(lang)}>{h.porta}</a>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" style={`--copie:${copie}`}>
+          {Array.from({ length: copie }, () => (
+            <div class="marquee-gruppo">
+              {h.marquee.map((voce) => (<><span>{voce}</span>✦</>))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section class="wrap sec">
+        <div class="sec-h">
+          <div><span class="eyebrow">{h.percorso.eyebrow}</span><h2>{h.percorso.titolo}</h2></div>
+          <p>{h.percorso.testo}</p>
+        </div>
+        <div class="scala">
+          {GRADINI.map((g, i) => (
+            <a class:list={['card', { dest: i === GRADINI.length - 1 }]} href={`${url.percorso(lang)}#${g}`}>
+              <div class="step">{t.gradino} {i + 1}</div>
+              <h3>{NOME_GRADINO[g]}</h3>
+              <p>{h.descrizioniGradini[g]}</p>
+              <div class="foot">
+                <span class="n">{perGradino[g].length}</span><span class="u">{perGradino[g].length === 1 ? t.unaLezione : t.lezioni}</span><span class="ar">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="wrap sec" style="padding-top:20px">
+        <div class="sec-h">
+          <div><span class="eyebrow">{h.metodo.eyebrow}</span><h2>{h.metodo.titolo}</h2></div>
+          <p>{h.metodo.testo}</p>
+        </div>
+        <div class="metodo">
+          {h.metodo.passi.map((p, i) => (
+            <div><span class="n">{i + 1}</span><h3>{p.titolo}</h3><p>{p.testo}</p></div>
+          ))}
+        </div>
+      </section>
+
+      {casi.length > 0 && (
+        <section class="wrap sec">
+          <div class="sec-h">
+            <div><span class="eyebrow">{h.casi.eyebrow}</span><h2>{h.casi.titolo}</h2></div>
+            <p>{h.casi.testo}</p>
+          </div>
+          <div class="casi">
+            {casi.slice(0, 3).map((c, i) => (
+              <a class:list={['card', { big: i === 0 }]} href={url.caso(lang, slugDi(c.id))}>
+                {i === 0 && <div class="shot">screenshot progetto</div>}
+                <h3>{c.data.titolo}</h3>
+                <p>{c.data.descrizione}</p>
+                <div class="tags">
+                  {c.data.segnaposto && <span class="tag-segnaposto">{t.segnaposto}</span>}
+                  {c.data.gradino && <span>{NOME_GRADINO[c.data.gradino]}</span>}
+                  {c.data.lezioni.length > 0 && <span>{c.data.lezioni.length} {c.data.lezioni.length === 1 ? t.unaLezione : t.lezioni}</span>}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="wrap sec">
+        <Offerta lang={lang} />
+      </section>
+    </>
+  ) : (
+    <div class="wrap page-h">
+      <span class="eyebrow">{SITO.nome}</span>
+      <h1>{t.inPreparazione}</h1>
+    </div>
+  )}
+</Base>

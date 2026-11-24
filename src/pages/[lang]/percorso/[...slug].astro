@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { GRADINI, LINGUE, NOME_GRADINO, TESTI, url, type Lingua } from '../../../i18n';
+import { lezioniDi, slugDi } from '../../../lib/contenuti';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LINGUE) {
+    const lezioni = await lezioniDi(lang);
+    for (const [i, lezione] of lezioni.entries()) {
+      paths.push({
+        params: { lang, slug: slugDi(lezione.id) },
+        props: { lezione, indice: i, tutte: lezioni },
+      });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lingua;
+const { lezione, indice, tutte } = Astro.props;
+const t = TESTI[lang];
+const d = lezione.data;
+const { Content } = await render(lezione);
+
+const prima = tutte[indice - 1];
+const dopo = tutte[indice + 1];
+const posGradino = GRADINI.indexOf(d.gradino);
+
+/* La barra dei tre gradini: pieni quelli prima, a metà quello corrente in proporzione
+   a dove sta la lezione dentro il suo gradino. */
+const delGradino = tutte.filter((l) => l.data.gradino === d.gradino);
+const quota = Math.round(((delGradino.indexOf(lezione) + 1) / delGradino.length) * 100);
+const fatti = [
+  d.tempo && { dt: t.lezione?.tempo, dd: d.tempo },
+  d.serve && { dt: t.lezione?.serve, dd: d.serve },
+  prima && { dt: t.lezione?.prima, dd: `${t.lezione?.lezione} ${prima.data.ordine}` },
+].filter(Boolean) as { dt: string; dd: string }[];
+---
+
+<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
+  <div class="wrap lez">
+    <aside class="toc" data-pagefind-ignore>
+      <span class="eyebrow">{t.gradino} {posGradino + 1} · {NOME_GRADINO[d.gradino]}</span>
+      <div class="prog" aria-hidden="true">
+        {GRADINI.map((_, i) => (
+          <i
+            class:list={{ on: i < posGradino || (i === posGradino && quota === 100) }}
+            style={i === posGradino && quota < 100 ? `background:linear-gradient(90deg,var(--color-vr) ${quota}%,var(--color-linea) ${quota}%)` : undefined}
+          />
+        ))}
+      </div>
+      <ol>
+        {tutte.map((l) => (
+          <li class:list={{ now: l.id === lezione.id }}>
+            {l.id === lezione.id ? l.data.titolo : <a href={url.lezione(lang, slugDi(l.id))}>{l.data.titolo}</a>}
+          </li>
+        ))}
+      </ol>
+    </aside>
+
+    <article class="art" data-pagefind-body data-pagefind-filter={`gradino:${NOME_GRADINO[d.gradino]}`}>
+      {d.segnaposto && <p class="avviso" data-pagefind-ignore>{t.segnaposto}</p>}
+      <div class="crumb" data-pagefind-ignore>
+        <a href={url.percorso(lang)}>{t.lezione?.percorso}</a> / {NOME_GRADINO[d.gradino]} / {t.lezione?.lezione} {d.ordine}
+      </div>
+      <h1>{d.titolo}</h1>
+      <p class="sub">{d.descrizione}</p>
+      {fatti.length > 0 && (
+        <dl class="facts" data-pagefind-ignore>
+          {fatti.map((f) => <div><dt>{f.dt}</dt><dd>{f.dd}</dd></div>)}
+        </dl>
+      )}
+      <div class="testo"><Content /></div>
+
+      <nav class="navlez" data-pagefind-ignore>
+        {prima ? <a href={url.lezione(lang, slugDi(prima.id))}><small>{t.precedente}</small><b>{prima.data.titolo}</b></a> : <span />}
+        {dopo && <a href={url.lezione(lang, slugDi(dopo.id))} class="text-right"><small>{t.successiva}</small><b>{dopo.data.titolo}</b></a>}
+      </nav>
+    </article>
+  </div>
+</Base>

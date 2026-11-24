@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direzione B · Banco</title>
+<!-- MOCK di direzione. Tutto il copy è SEGNAPOSTO: la voce è di Alberto. Nome sito = [nome]. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --banco:#e8e8e3;      /* grigio piano di lavoro, freddo-neutro: NON crema */
+  --foglio:#f6f6f2;
+  --ink:#121214;
+  --grigio:#56565a;
+  --filo:#c9c9c2;       /* linee */
+  --tappetino:#1f5a45;  /* verde tappetino da taglio */
+  --tappetino-2:#2a6d55;
+  --griglia:#7fb39a;    /* righe del tappetino */
+  --su-tappetino:#eef5ef;
+  --segnale:#f2b705;    /* giallo metro: SOLO per stati "verificato" */
+  --r:6px;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#cfcfca;font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);font-size:17px;line-height:1.55;padding:40px 24px}
+.board-label{max-width:1280px;margin:0 auto 10px;font-size:13px;color:#444;font-weight:600}
+.board{max-width:1280px;margin:0 auto 56px;background:var(--banco);border-radius:4px;overflow:hidden;box-shadow:0 1px 0 #0001,0 20px 50px -30px #0006}
+a{color:inherit}
+.wide{font-variation-settings:"wdth" 125}
+.narrow{font-variation-settings:"wdth" 75}
+.num{font-variant-numeric:tabular-nums}
+
+/* testata */
+.top{display:flex;align-items:center;gap:32px;padding:18px 48px;border-bottom:1px solid var(--filo)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-variation-settings:"wdth" 125;font-size:18px;text-decoration:none}
+.logo i{width:26px;height:26px;border:2px solid var(--ink);border-radius:3px;position:relative;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 5px) bottom/100% 6px no-repeat}
+.top nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.lang{display:flex;border:1px solid var(--filo);border-radius:var(--r);font-size:13px;font-weight:600}
+.lang span{padding:4px 9px}.lang span.on{background:var(--ink);color:var(--banco)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--foglio);padding:13px 20px;border-radius:var(--r);font-weight:650;text-decoration:none;font-size:16px}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:88px 48px 72px;align-items:end}
+.hero h1{font-weight:180;font-size:76px;line-height:.98;letter-spacing:-.025em;font-variation-settings:"wdth" 88}
+.hero h1 b{font-weight:800;font-variation-settings:"wdth" 88}
+.hero p.lead{font-size:20px;color:var(--grigio);max-width:520px;margin:28px 0 34px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.spec{background:var(--foglio);border:1px solid var(--filo);border-radius:var(--r);padding:26px 26px 22px}
+.spec h3{font-size:14px;font-weight:700;color:var(--grigio);display:flex;justify-content:space-between}
+.spec .q{font-size:23px;font-weight:600;line-height:1.25;margin:12px 0 18px;font-variation-settings:"wdth" 92}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--filo);font-size:16px}
+.box{flex:0 0 20px;height:20px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px;display:grid;place-items:center;font-size:13px;font-weight:900}
+.box.ok{background:var(--segnale);border-color:var(--segnale)}
+.check small{display:block;color:var(--grigio);font-size:13.5px}
+
+/* scala sul tappetino */
+.mat{background:var(--tappetino);color:var(--su-tappetino);position:relative;padding:56px 48px 60px;
+  background-image:
+   linear-gradient(var(--griglia) 1px,transparent 1px),
+   linear-gradient(90deg,var(--griglia) 1px,transparent 1px),
+   linear-gradient(#ffffff10 1px,transparent 1px),
+   linear-gradient(90deg,#ffffff10 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-blend-mode:normal}
+.mat::before{content:"";position:absolute;inset:0;background:var(--tappetino);opacity:.78;pointer-events:none}
+.mat>*{position:relative}
+.mat .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.mat h2{font-weight:200;font-size:46px;line-height:1;font-variation-settings:"wdth" 88}
+.mat h2 b{font-weight:800}
+.mat .head p{max-width:400px;color:#cfe3d7;font-size:16px}
+.ruler{position:relative;height:34px;border-top:2px solid var(--su-tappetino);margin:0 0 26px;
+  background:repeating-linear-gradient(90deg,var(--su-tappetino) 0 1.5px,transparent 1.5px 24px) top/100% 10px no-repeat,
+             repeating-linear-gradient(90deg,var(--su-tappetino) 0 2px,transparent 2px 120px) top/100% 20px no-repeat}
+.ruler span{position:absolute;top:24px;font-size:12px;font-weight:600;transform:translateX(-50%)}
+.gradini{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gradino{border:1.5px solid #cfe3d766;border-radius:var(--r);padding:22px;background:#123d2e88;backdrop-filter:blur(1px)}
+.gradino .tool{font-size:28px;font-weight:750;font-variation-settings:"wdth" 110;letter-spacing:-.01em}
+.gradino .when{margin:10px 0 18px;color:#d9eadf}
+.gradino dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;border-top:1px solid #cfe3d744;padding-top:12px}
+.gradino dt{color:#9cc6b0}
+.gradino.dest{background:var(--su-tappetino);color:var(--ink);border-color:var(--su-tappetino)}
+.gradino.dest .when{color:var(--grigio)}.gradino.dest dl{border-color:var(--filo)}.gradino.dest dt{color:var(--grigio)}
+
+/* metodo = tabella procedura */
+.sec{padding:80px 48px}
+.sec-h{display:grid;grid-template-columns:1fr 2fr;gap:56px;margin-bottom:34px;align-items:end}
+.sec-h h2{font-weight:200;font-size:46px;line-height:1;font-variation-settings:"wdth" 88}
+.sec-h h2 b{font-weight:800}
+.sec-h p{color:var(--grigio);max-width:560px}
+table.proc{width:100%;border-collapse:collapse;font-size:16px}
+table.proc th{font-size:13px;font-weight:650;color:var(--grigio);text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink)}
+table.proc td{padding:20px 14px;border-bottom:1px solid var(--filo);vertical-align:top}
+table.proc td.step{font-size:40px;font-weight:150;line-height:1;width:80px;font-variation-settings:"wdth" 75}
+table.proc td.nome{font-size:21px;font-weight:700;width:26%;font-variation-settings:"wdth" 92}
+table.proc td.out{font-weight:600}
+table.proc tr:hover td{background:var(--foglio)}
+
+/* casi = catalogo */
+.casi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.caso{background:var(--foglio);border:1px solid var(--filo);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.caso .shot{height:150px;background:#d7d7d1;display:grid;place-items:center;color:#8a8a86;font-size:13px;border-bottom:1px solid var(--filo)}
+.caso .b{padding:20px}
+.caso h3{font-size:21px;font-weight:700;line-height:1.2;font-variation-settings:"wdth" 92}
+.caso p{color:var(--grigio);font-size:15.5px;margin:8px 0 14px}
+.caso dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px;border-top:1px dashed var(--filo);padding-top:12px}
+.caso dt{color:var(--grigio)}
+.caso dd{font-weight:600}
+
+/* 1:1 */
+.offer{margin:0 48px 80px;display:grid;grid-template-columns:1.2fr 1fr;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.offer .l{padding:40px}
+.offer .l h2{font-weight:200;font-size:44px;line-height:1.02;font-variation-settings:"wdth" 88}
+.offer .l h2 b{font-weight:800}
+.offer .l p{color:var(--grigio);margin:16px 0 26px;max-width:460px}
+.offer .r{background:var(--ink);color:var(--foglio);padding:40px;display:flex;flex-direction:column;gap:18px}
+.price{font-size:64px;font-weight:200;line-height:1;font-variation-settings:"wdth" 80}
+.price small{font-size:17px;font-weight:500;color:#b9b9b4;margin-left:8px}
+.offer ul{list-style:none;padding:0;display:grid;gap:9px;font-size:16px}
+.offer li::before{content:"";display:inline-block;width:12px;height:2px;background:var(--segnale);vertical-align:middle;margin-right:10px}
+.offer .r .cta{background:var(--segnale);color:var(--ink);align-self:start}
+.offer .r .alt{font-size:14px;color:#b9b9b4}
+
+footer{padding:26px 48px;border-top:1px solid var(--filo);display:flex;justify-content:space-between;font-size:13.5px;color:var(--grigio)}
+
+/* LEZIONE */
+.lesson{display:grid;grid-template-columns:280px 1fr 240px;gap:48px;padding:48px 48px 80px}
+.rail{position:sticky;top:20px;align-self:start;font-size:15px}
+.rail .where{font-size:13px;font-weight:650;color:var(--grigio);margin-bottom:10px}
+.minimat{background:var(--tappetino);border-radius:var(--r);padding:14px;color:var(--su-tappetino);margin-bottom:22px}
+.minimat .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 6px}
+.minimat .bar i{height:6px;border-radius:2px;background:#ffffff33}
+.minimat .bar i.on{background:var(--su-tappetino)}
+.minimat .bar i.half{background:linear-gradient(90deg,var(--su-tappetino) 50%,#ffffff33 50%)}
+.rail ol{list-style:none;padding:0;border-left:1.5px solid var(--filo)}
+.rail li{padding:7px 0 7px 16px;margin-left:-1.5px;border-left:1.5px solid transparent;color:var(--grigio)}
+.rail li.done{color:var(--ink)}
+.rail li.now{border-color:var(--ink);color:var(--ink);font-weight:700}
+.rail li span{font-variant-numeric:tabular-nums;margin-right:8px;color:var(--grigio);font-weight:500}
+.art .crumb{font-size:14px;color:var(--grigio)}
+.art h1{font-weight:200;font-size:58px;line-height:1.02;letter-spacing:-.02em;margin:10px 0 20px;font-variation-settings:"wdth" 88}
+.art h1 b{font-weight:800}
+.meta{display:flex;gap:0;border:1px solid var(--filo);border-radius:var(--r);background:var(--foglio);margin-bottom:34px}
+.meta div{padding:12px 18px;border-right:1px solid var(--filo);font-size:14px}
+.meta div:last-child{border:0}
+.meta dt{color:var(--grigio);font-size:12.5px}
+.meta dd{font-weight:650}
+.art p{max-width:66ch;margin-bottom:18px;font-size:18px}
+.art h2{font-size:26px;font-weight:750;margin:38px 0 14px;font-variation-settings:"wdth" 92}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:66ch;margin-bottom:24px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--filo)}
+.steps li::before{content:counter(s);font-size:30px;font-weight:150;line-height:1;font-variation-settings:"wdth" 75}
+.steps code,.art code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;background:#dcdcd6;padding:1px 6px;border-radius:3px}
+.verify{background:var(--tappetino);color:var(--su-tappetino);border-radius:var(--r);padding:26px 28px;max-width:66ch;margin:28px 0;
+  background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:24px 24px}
+.verify h3{font-size:14px;font-weight:700;color:#9cc6b0;margin-bottom:8px}
+.verify .check{border-color:#cfe3d755}
+.verify .box{border-color:var(--su-tappetino)}
+.verify .check small{color:#b5d3c3}
+.trap{border-left:4px solid var(--ink);padding:6px 0 6px 20px;max-width:66ch;margin:24px 0}
+.trap strong{display:block;font-size:14px;margin-bottom:4px}
+.side{font-size:14.5px;color:var(--grigio)}
+.side .box2{border:1px solid var(--filo);border-radius:var(--r);padding:16px;background:var(--foglio);margin-bottom:16px}
+.side h4{font-size:13px;color:var(--ink);margin-bottom:6px}
+.next{display:flex;justify-content:space-between;max-width:66ch;margin-top:40px;padding-top:20px;border-top:2px solid var(--ink)}
+.next a{text-decoration:none}.next small{display:block;color:var(--grigio);font-size:13px}.next b{font-size:19px}
+</style>
+</head>
+<body>
+
+<div class="board-label">Direzione B · Banco da lavoro: home (1280px), copy segnaposto</div>
+<div class="board">
+  <header class="top">
+    <a class="logo" href="#"><i></i>[nome]</a>
+    <nav><a href="#">Percorso</a><a href="#">Casi studio</a><a href="#">Quaderno</a><a href="#">Lavoriamo insieme</a></nav>
+    <div class="lang"><span class="on">IT</span><span>ES</span><span>EN</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Impara a costruire i tuoi strumenti con <b>Claude</b></h1>
+      <p class="lead">È un percorso pensato per chi non programma, che parte da claude.ai e arriva a Claude Code passando per Cowork, e che segue lo stesso metodo che uso sui miei progetti, cioè decidere prima quando il lavoro è finito e solo dopo costruire.</p>
+      <div class="actions"><a class="cta" href="#">Inizia il percorso →</a><a class="cta ghost" href="#">Porta il tuo progetto</a></div>
+    </div>
+    <aside class="spec">
+      <h3><span>Prima di costruire</span><span class="num">scheda 01</span></h3>
+      <div class="q">Prima di costruire scrivo come saprò che il lavoro è finito, e faccio lavorare Claude finché quelle prove non tornano tutte</div>
+      <div class="check"><span class="box ok">✓</span><div>La pagina si apre dal telefono<small>verificato con uno screenshot</small></div></div>
+      <div class="check"><span class="box ok">✓</span><div>Il modulo arriva nella mia mail<small>provato con un invio vero</small></div></div>
+      <div class="check"><span class="box"></span><div>Nessun dato inventato nei testi<small>riletto riga per riga</small></div></div>
+    </aside>
+  </section>
+
+  <section class="mat">
+    <div class="head">
+      <h2>Tre <b>strumenti</b></h2>
+      <p>Non serve partire da Claude Code: ogni gradino ti dice quando quello che hai ti basta e quando invece conviene salire.</p>
+    </div>
+    <div class="ruler"><span style="left:0;transform:none">0</span><span style="left:33.3%">1</span><span style="left:66.6%">2</span><span style="left:100%;transform:translateX(-100%)">3</span></div>
+    <div class="gradini">
+      <div class="gradino"><div class="tool">claude.ai</div><div class="when">Per scrivere, ragionare e fare i primi prototipi in una chat, e ti basta finché il lavoro ci sta dentro.</div>
+        <dl class="num"><dt>lezioni</dt><dd>2</dd><dt>serve</dt><dd>un account</dd></dl></div>
+      <div class="gradino"><div class="tool">Cowork</div><div class="when">Claude lavora sui tuoi file e sulle tue attività, e ti basta finché non ti serve un'app tutta tua.</div>
+        <dl class="num"><dt>lezioni</dt><dd>2</dd><dt>serve</dt><dd>l'app desktop</dd></dl></div>
+      <div class="gradino dest"><div class="tool">Claude Code</div><div class="when">Per costruire strumenti e siti veri, che restano e che puoi pubblicare.</div>
+        <dl class="num"><dt>lezioni</dt><dd>2</dd><dt>serve</dt><dd>un terminale, e un metodo</dd></dl></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Il <b>metodo</b></h2><p>Sono quattro passi che ripeto su ogni progetto, piccolo o grande che sia, e il percorso li insegna uno alla volta.</p></div>
+    <table class="proc">
+      <thead><tr><th>passo</th><th>cosa fai</th><th>perché</th><th>esce</th></tr></thead>
+      <tbody>
+        <tr><td class="step num">1</td><td class="nome">Allinea</td><td>Claude ti fa le domande prima di scrivere una riga.</td><td class="out">decisioni scritte</td></tr>
+        <tr><td class="step num">2</td><td class="nome">Fissa il traguardo</td><td>Scrivi come saprai che è finito, con prove che puoi controllare da solo.</td><td class="out">la scheda di fine</td></tr>
+        <tr><td class="step num">3</td><td class="nome">Costruisci e verifica</td><td>Claude lavora a giri e ogni giro si misura sulla scheda.</td><td class="out">qualcosa che funziona</td></tr>
+        <tr><td class="step num">4</td><td class="nome">Rivedi e pubblica</td><td>Una seconda lettura prima di dire che è finito.</td><td class="out">online</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="sec-h"><h2>Casi <b>studio</b></h2><p>Sono progetti veri raccontati dal lato del metodo, cioè cosa ho chiesto, cosa è andato storto e quanto è costato.</p></div>
+    <div class="casi">
+      <article class="caso"><div class="shot">screenshot progetto</div><div class="b"><h3>[caso 1]</h3><p>Una riga su cosa fa e per chi.</p>
+        <dl class="num"><dt>gradino</dt><dd>Claude Code</dd><dt>tempo</dt><dd>—</dd><dt>lezioni</dt><dd>3 · 5</dd></dl></div></article>
+      <article class="caso"><div class="shot">screenshot progetto</div><div class="b"><h3>[caso 2]</h3><p>Una riga su cosa fa e per chi.</p>
+        <dl class="num"><dt>gradino</dt><dd>Cowork</dd><dt>tempo</dt><dd>—</dd><dt>lezioni</dt><dd>2 · 4</dd></dl></div></article>
+      <article class="caso"><div class="shot">screenshot progetto</div><div class="b"><h3>[caso 3]</h3><p>Una riga su cosa fa e per chi.</p>
+        <dl class="num"><dt>gradino</dt><dd>claude.ai</dd><dt>tempo</dt><dd>—</dd><dt>lezioni</dt><dd>1</dd></dl></div></article>
+    </div>
+  </section>
+
+  <section class="offer">
+    <div class="l"><h2>Costruiamo insieme <b>il tuo progetto</b></h2><p>Porti un'idea e ne esci con uno strumento che funziona, e con il metodo per farne altri da solo.</p>
+      <a class="cta ghost" href="#">Call gratuita di 15 minuti</a></div>
+    <div class="r">
+      <div class="price num">€ —<small>pacchetto</small></div>
+      <ul><li>4 sessioni da 90 minuti</li><li>lavorando sul tuo progetto vero</li><li>la scheda di fine scritta insieme</li><li>registrazioni e note di ogni sessione</li></ul>
+      <a class="cta" href="#">Prenota →</a>
+      <span class="alt">oppure una sessione singola di prova · € —</span>
+    </div>
+  </section>
+
+  <footer><span>[nome] · Alberto Di Maria</span><span>Sito indipendente, non affiliato ad Anthropic.</span></footer>
+</div>
+
+<div class="board-label">Direzione B · Banco da lavoro: lezione</div>
+<div class="board">
+  <header class="top">
+    <a class="logo" href="#"><i></i>[nome]</a>
+    <nav><a href="#">Percorso</a><a href="#">Casi studio</a><a href="#">Quaderno</a><a href="#">Lavoriamo insieme</a></nav>
+    <div class="lang"><span class="on">IT</span><span>ES</span><span>EN</span></div>
+  </header>
+  <div class="lesson">
+    <aside class="rail">
+      <div class="where">Sei qui</div>
+      <div class="minimat"><div style="font-weight:700">Gradino 3 · Claude Code</div><div class="bar"><i class="on"></i><i class="on"></i><i class="half"></i></div><div style="font-size:13px;color:#cfe3d7">lezione 5 di 6</div></div>
+      <ol>
+        <li class="done"><span>1</span>Una chat che lavora per te</li>
+        <li class="done"><span>2</span>Progetti e artifact</li>
+        <li class="done"><span>3</span>Cowork sui tuoi file</li>
+        <li class="done"><span>4</span>Quando salire di gradino</li>
+        <li class="now"><span>5</span>Il primo progetto in Claude Code</li>
+        <li><span>6</span>Pubblicarlo</li>
+      </ol>
+    </aside>
+    <article class="art">
+      <div class="crumb">Percorso / Claude Code / lezione 5</div>
+      <h1>Il primo progetto <b>in Claude Code</b></h1>
+      <dl class="meta num"><div><dt>tempo</dt><dd>40 min</dd></div><div><dt>serve</dt><dd>Claude Pro, un terminale</dd></div><div><dt>prima</dt><dd>lezione 4</dd></div><div><dt>esce</dt><dd>una pagina online</dd></div></dl>
+      <p>Testo segnaposto della lezione, dove va la spiegazione con la voce di Alberto: perché si comincia da una cartella vuota, cosa chiedere per primo e perché la prima richiesta non è «fammi un sito».</p>
+      <h2>Procedura</h2>
+      <ol class="steps">
+        <li><div>Apri il terminale nella cartella del progetto e avvia <code>claude</code>.</div></li>
+        <li><div>Chiedi a Claude di farti le domande prima di costruire. Rispondi una alla volta.</div></li>
+        <li><div>Fate insieme la scheda di fine: tre prove che potrai controllare da solo.</div></li>
+        <li><div>Solo a questo punto costruisci, e a ogni giro chiedi di mostrarti la prova.</div></li>
+      </ol>
+      <div class="verify">
+        <h3>Scheda di fine di questa lezione</h3>
+        <div class="check"><span class="box"></span><div>La pagina si apre nel browser<small>l'hai vista con i tuoi occhi</small></div></div>
+        <div class="check"><span class="box"></span><div>Hai scritto tu le tre prove prima di costruire<small>sono in un file nella cartella</small></div></div>
+        <div class="check"><span class="box"></span><div>Sai rifarlo senza rileggere la lezione</div></div>
+      </div>
+      <div class="trap"><strong>Errore tipico</strong>Accettare un «fatto!» senza prova: se Claude non ti mostra uno screenshot o un comando che passa, non è fatto.</div>
+      <div class="next"><a href="#"><small>← precedente</small><b>Quando salire di gradino</b></a><a href="#" style="text-align:right"><small>successiva →</small><b>Pubblicarlo</b></a></div>
+    </article>
+    <aside class="side">
+      <div class="box2"><h4>Dal caso studio</h4>Come è andata questa procedura su un progetto vero, errori compresi → [caso 1]</div>
+      <div class="box2"><h4>Bloccato?</h4>Una sessione singola sul tuo problema → Lavoriamo insieme</div>
+    </aside>
+  </div>
+  <footer><span>[nome] · Alberto Di Maria</span><span>Sito indipendente, non affiliato ad Anthropic.</span></footer>
+</div>
+</body>
+</html>

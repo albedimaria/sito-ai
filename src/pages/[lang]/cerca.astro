@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TESTI, pathsLingue, type Lingua } from '../../i18n';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+---
+
+<Base titolo={t.cerca.titolo} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.cerca.titolo}</span>
+  </div>
+  <div class="wrap sec">
+    <div id="ricerca" data-segnaposto={t.cerca.segnaposto} data-nessuno={t.cerca.nessuno}></div>
+  </div>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    // Pagefind sceglie da solo l'indice della lingua della pagina (<html lang>).
+    // ?q= nell'URL avvia la ricerca: è quello che manda il campo in testata.
+    window.addEventListener('DOMContentLoaded', () => {
+      const el = document.getElementById('ricerca');
+      if (typeof PagefindUI === 'undefined') {
+        el.textContent = 'La ricerca funziona solo sul sito buildato (npm run build).';
+        return;
+      }
+      const ui = new PagefindUI({
+        element: '#ricerca',
+        showSubResults: true,
+        showImages: false,
+        translations: { placeholder: el.dataset.segnaposto, zero_results: el.dataset.nessuno },
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+  <style is:global>
+    :root:root {
+      --pagefind-ui-primary: var(--color-vr);
+      --pagefind-ui-text: var(--color-inchiostro);
+      --pagefind-ui-background: var(--color-foglio);
+      --pagefind-ui-border: var(--color-linea);
+      --pagefind-ui-tag: var(--color-linea);
+      --pagefind-ui-border-width: 1px;
+      --pagefind-ui-border-radius: 6px;
+      --pagefind-ui-font: inherit;
+    }
+  </style>
+</Base>

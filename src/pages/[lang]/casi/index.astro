@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+import { casiDi, slugDi } from '../../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const casi = await casiDi(lang);
+---
+
+<Base titolo={t.menu.casi} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.casi}</span>
+    <h1>{t.home?.casi.titolo ?? t.menu.casi}</h1>
+    {t.home && <p>{t.home.casi.testo}</p>}
+  </div>
+  <section class="wrap sec">
+    {casi.length === 0 ? (
+      <p class="text-grigio">{t.inPreparazione}</p>
+    ) : (
+      <div class="scala">
+        {casi.map((c) => (
+          <a class="card" href={url.caso(lang, slugDi(c.id))}>
+            <h3>{c.data.titolo}</h3>
+            <p>{c.data.descrizione}</p>
+            <div class="tags">
+              {c.data.segnaposto && <span class="tag-segnaposto">{t.segnaposto}</span>}
+              {c.data.gradino && <span>{NOME_GRADINO[c.data.gradino]}</span>}
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

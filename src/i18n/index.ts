@@ -1,0 +1,155 @@
+/**
+ * Testi dell'interfaccia per lingua.
+ *
+ * SEGNAPOSTO: i testi lunghi della home (hero, gradini, metodo) vengono dal mock della
+ * direzione A e vanno riscritti da Alberto, con la sua voce, prima del lancio.
+ * Le etichette brevi (menu, piede) possono restare.
+ *
+ * Si popola solo IT. ES ed EN hanno le route e le etichette di base, e una riga
+ * neutra che dice che quella versione è in preparazione.
+ */
+
+export const LINGUE = ['it', 'es', 'en'] as const;
+export type Lingua = (typeof LINGUE)[number];
+
+export const GRADINI = ['claude-ai', 'cowork', 'claude-code'] as const;
+export type Gradino = (typeof GRADINI)[number];
+
+/** Il nome dello strumento, uguale in tutte le lingue. */
+export const NOME_GRADINO: Record<Gradino, string> = {
+  'claude-ai': 'claude.ai',
+  cowork: 'Cowork',
+  'claude-code': 'Claude Code',
+};
+
+type Testi = {
+  locale: string;
+  menu: { percorso: string; casi: string; quaderno: string; insieme: string };
+  cerca: { segnaposto: string; titolo: string; nessuno: string };
+  inPreparazione: string;
+  piede: { sezioni: string; indipendente: string };
+  gradino: string;
+  lezioni: string;
+  /** Singolare, per «1 lezione». */
+  unaLezione: string;
+  precedente: string;
+  successiva: string;
+  segnaposto: string;
+  home?: {
+    titolo: string;
+    titoloAccento: string;
+    intro: string;
+    inizia: string;
+    porta: string;
+    marquee: string[];
+    percorso: { eyebrow: string; titolo: string; testo: string };
+    descrizioniGradini: Record<Gradino, string>;
+    metodo: { eyebrow: string; titolo: string; testo: string; passi: { titolo: string; testo: string }[] };
+    casi: { eyebrow: string; titolo: string; testo: string };
+  };
+  offerta?: {
+    eyebrow: string;
+    pacchetto: string;
+    prenota: string;
+    /** `{prova}` diventa il prezzo della sessione di prova. */
+    alternativa: string;
+  };
+  lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
+  caso?: { lezioniCollegate: string; scheda: string };
+};
+
+export const TESTI: Record<Lingua, Testi> = {
+  it: {
+    locale: 'it_IT',
+    menu: { percorso: 'percorso', casi: 'casi studio', quaderno: 'quaderno', insieme: 'lavoriamo insieme' },
+    cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
+    inPreparazione: 'Questa sezione è in preparazione.',
+    piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
+    gradino: 'gradino',
+    lezioni: 'lezioni',
+    unaLezione: 'lezione',
+    precedente: '← precedente',
+    successiva: 'successiva →',
+    segnaposto: 'contenuto segnaposto',
+    home: {
+      titolo: 'Impara a costruire i tuoi strumenti',
+      titoloAccento: 'con Claude',
+      intro:
+        'È un percorso per chi non programma, che parte da claude.ai e arriva a Claude Code passando per Cowork, e che segue lo stesso metodo che uso sui miei progetti.',
+      inizia: 'Inizia il percorso →',
+      porta: 'Porta il tuo progetto',
+      marquee: ['claude.ai', 'cowork', 'claude code', 'il metodo', 'casi studio', 'quaderno'],
+      percorso: {
+        eyebrow: 'il percorso',
+        titolo: 'I gradini del percorso',
+        testo: 'Ogni gradino dice quando lo strumento che hai ti basta e quando conviene passare a quello dopo.',
+      },
+      descrizioniGradini: {
+        'claude-ai': 'Per scrivere, ragionare e fare i primi prototipi in una chat, finché il lavoro ci sta dentro.',
+        cowork: 'Claude lavora sui tuoi file e sulle tue attività, finché non ti serve un’app tutta tua.',
+        'claude-code': 'Per costruire strumenti e siti che restano e che puoi pubblicare.',
+      },
+      metodo: {
+        eyebrow: 'il metodo',
+        titolo: 'Il metodo in quattro passi',
+        testo: 'Sono i passi che ripeto su ogni progetto, e il percorso li insegna uno alla volta.',
+        passi: [
+          { titolo: 'Allinea', testo: 'Claude ti fa le domande prima di scrivere una riga.' },
+          { titolo: 'Fissa il traguardo', testo: 'Scrivi come saprai che è finito, con prove che puoi controllare da solo.' },
+          { titolo: 'Costruisci e verifica', testo: 'Claude lavora a giri e ogni giro si misura sulle prove.' },
+          { titolo: 'Rivedi e pubblica', testo: 'Una seconda lettura prima di dire che è finito.' },
+        ],
+      },
+      casi: {
+        eyebrow: 'casi studio',
+        titolo: 'I casi studio',
+        testo: 'Ogni caso racconta un progetto e rimanda alle lezioni che spiegano i suoi passaggi.',
+      },
+    },
+    offerta: { eyebrow: 'lavoriamo insieme', pacchetto: 'pacchetto', prenota: 'Prenota →',
+      alternativa: 'oppure una call gratuita di 15 minuti, o una sessione singola di prova a {prova}',
+    },
+    lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
+    caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
+  },
+  es: {
+    locale: 'es_ES',
+    menu: { percorso: 'recorrido', casi: 'casos', quaderno: 'cuaderno', insieme: 'trabajemos juntos' },
+    cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
+    inPreparazione: 'Esta versión del sitio está en preparación.',
+    piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
+    gradino: 'peldaño',
+    lezioni: 'lecciones',
+    unaLezione: 'lección',
+    precedente: '← anterior',
+    successiva: 'siguiente →',
+    segnaposto: 'contenido provisional',
+  },
+  en: {
+    locale: 'en_US',
+    menu: { percorso: 'path', casi: 'case studies', quaderno: 'notebook', insieme: 'work with me' },
+    cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
+    inPreparazione: 'This version of the site is in preparation.',
+    piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
+    gradino: 'step',
+    lezioni: 'lessons',
+    unaLezione: 'lesson',
+    precedente: '← previous',
+    successiva: 'next →',
+    segnaposto: 'placeholder content',
+  },
+};
+
+/** Percorsi delle sezioni, uguali in tutte le lingue: cambia solo il prefisso. */
+export const url = {
+  home: (l: Lingua) => `/${l}/`,
+  percorso: (l: Lingua) => `/${l}/percorso/`,
+  lezione: (l: Lingua, slug: string) => `/${l}/percorso/${slug}/`,
+  casi: (l: Lingua) => `/${l}/casi/`,
+  caso: (l: Lingua, slug: string) => `/${l}/casi/${slug}/`,
+  quaderno: (l: Lingua) => `/${l}/quaderno/`,
+  insieme: (l: Lingua) => `/${l}/lavoriamo-insieme/`,
+  cerca: (l: Lingua) => `/${l}/cerca/`,
+};
+
+export const pathsLingue = () => LINGUE.map((lang) => ({ params: { lang } }));

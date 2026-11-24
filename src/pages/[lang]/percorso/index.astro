@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+import { lezioniPerGradino, slugDi } from '../../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const perGradino = await lezioniPerGradino(lang);
+const vuoto = GRADINI.every((g) => perGradino[g].length === 0);
+---
+
+<Base titolo={t.menu.percorso} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.percorso}</span>
+    <h1>{t.home?.percorso.titolo ?? t.menu.percorso}</h1>
+    {t.home && <p>{t.home.percorso.testo}</p>}
+  </div>
+
+  {vuoto ? (
+    <div class="wrap sec"><p class="text-grigio">{t.inPreparazione}</p></div>
+  ) : (
+    GRADINI.map((g, i) => (
+      <section class="wrap sec" id={g}>
+        <div class="sec-h">
+          <div><span class="eyebrow">{t.gradino} {i + 1}</span><h2>{NOME_GRADINO[g]}</h2></div>
+          {t.home && <p>{t.home.descrizioniGradini[g]}</p>}
+        </div>
+        {perGradino[g].length === 0 ? (
+          <p class="text-grigio">{t.inPreparazione}</p>
+        ) : (
+          <div class="scala">
+            {perGradino[g].map((l) => (
+              <a class="card" href={url.lezione(lang, slugDi(l.id))}>
+                <div class="step">{t.lezione?.lezione ?? ''} {l.data.ordine}</div>
+                <h3>{l.data.titolo}</h3>
+                <p>{l.data.descrizione}</p>
+                <div class="foot">
+                  {l.data.segnaposto ? <span class="tag tag-segnaposto">{t.segnaposto}</span> : <span class="u">{l.data.tempo}</span>}
+                  <span class="ar">→</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    ))
+  )}
+</Base>
