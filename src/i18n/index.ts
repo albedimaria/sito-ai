@@ -126,7 +126,7 @@ export const TESTI: Record<Lingua, Testi> = {
       eyebrow: 'lavoriamo insieme',
       pacchetto: 'pacchetto',
       prenota: 'Prenota →',
-      lancio: 'prezzo di lancio',
+      lancio: 'prezzo di lancio per i primi 10 clienti',
       listino: 'prezzo di listino',
       allOra: 'all’ora',
       sessioni: '{n} sessioni da {m} minuti',
