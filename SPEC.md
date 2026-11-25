@@ -9,7 +9,7 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 - **Cliente**: professionisti che non programmano (founder, PM, consulenti, designer, insegnanti). Perché: è la storia di Alberto, che è un vibe coder con prodotti spediti, e la doc ufficiale di Anthropic li serve male.
 - **Home su Claude.** Le domande da colloquio AI engineer stanno nella sezione secondaria "quaderno". Perché: servono allo studio di Alberto, alla SEO IT/ES e alla credibilità, ma non sono il prodotto.
 - **Sezione Claude = percorso sul metodo**, cioè lezioni in ordine. Il metodo è il loop di Alberto: allineamento, pass bar, build e verifica, review. Ogni lezione è ancorata a un suo progetto vero. Perché: chi non programma ha bisogno di una strada, il metodo invecchia meno delle feature, e il percorso fa da programma del pacchetto 1:1.
-- **Scala degli strumenti**: claude.ai, poi Cowork, poi Claude Code. Ogni gradino dice quando basta e quando conviene salire. Perché: per chi non programma Claude Code da solo è troppo, e la scala lo prende da dove arriva, cioè claude.ai.
+- **Scala per azione** (decisa il 24/11/2026): i gradini si chiamano per quello che fai, cioè **chiedere** (chat, progetti, artifact), **affidare un compito** (cartelle, permessi, attività programmate) e **costruire** (Claude Code). Valori del campo `gradino`: `chiedere`, `affidare`, `costruire`. Ogni gradino dice quando basta e quando conviene salire. Perché: dal 16/09/2026 Cowork e la chat sono un solo Claude, quindi i nomi dei prodotti cambiano e le azioni restano. Le risorse ufficiali da citare per lezione sono in `D:\Personalereelanceesearch\sito-ai-anthropic-map.md`. Si linka con un riassunto proprio, non si traduce.
 - **Casi studio** in una sezione a parte, "per i curiosi". Ogni caso rimanda alle lezioni del percorso che lo spiegano. Non deve fare doppione con le card di albertodimaria.com: là c'è la scheda per il cliente, qui il racconto del metodo, con un link fra le due.
 - **Lingue**: prima IT, poi ES (per la Spagna e per l'America Latina che paga in USD), poi EN solo per il quaderno e i casi. Il prezzo resta in EUR/USD per tutti (regola: prezzi EU/US).
 - **Offerta**: un pacchetto 1:1 costruito sul progetto del cliente, più una sessione singola di prova e una call gratuita da 15'. **Prezzo visibile sul sito**, ancorato al listino. Questa scelta vale solo per questo sito: su albertodimaria.com resta il preventivo. Le cifre le decide Alberto.
@@ -40,7 +40,7 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 ## Pass bar v1 (definition of done)
 - [ ] `npm run build` esce 0.
 - [ ] Gate contenuti, script `npm run check:content`, che esce ≠0 se manca anche un solo requisito. **Con 0 elementi deve fallire**, mai dare verde:
-  - ≥ 6 lezioni IT pubblicate nel percorso, almeno 2 per ciascun gradino (claude.ai, Cowork, Claude Code);
+  - ≥ 6 lezioni IT pubblicate nel percorso, almeno 2 per ciascun gradino (`chiedere`, `affidare`, `costruire`);
   - ≥ 2 casi studio IT, ognuno con almeno 1 link a una lezione esistente;
   - ≥ 20 domande nel quaderno;
   - pagina del pacchetto con il prezzo numerico presente e nessun segnaposto (`TBD`, `XX`, `€?`).
