@@ -118,7 +118,7 @@ export const TESTI: Record<Lingua, Testi> = {
       },
     },
     offerta: { eyebrow: 'lavoriamo insieme', pacchetto: 'pacchetto', prenota: 'Prenota →',
-      alternativa: 'oppure una call gratuita di 15 minuti, o una sessione singola di prova a {prova}',
+      alternativa: 'oppure una prima call gratuita di 30 minuti o una sessione singola di prova a {prova}',
     },
     lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },

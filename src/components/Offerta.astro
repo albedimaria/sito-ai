@@ -1,6 +1,7 @@
 ---
 import { TESTI, url, type Lingua } from '../i18n';
 import { pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
+import { CAL_URL } from '../config/sito.mjs';
 
 interface Props {
   lang: Lingua;
@@ -23,7 +24,7 @@ const p = await pacchettoDi(lang);
     <div class="r">
       <div class="price">{prezzoLeggibile(p.data.prezzo, p.data.valuta)}<small>{t.offerta.pacchetto}</small></div>
       <ul>{p.data.include.map((voce) => <li>{voce}</li>)}</ul>
-      <a class="btn btn-pieno self-start" href={p.data.prenotazione ?? url.insieme(lang)}>{t.offerta.prenota}</a>
+      <a class="btn btn-pieno self-start" href={CAL_URL}>{t.offerta.prenota}</a>
       <span class="alt">{t.offerta.alternativa.replace('{prova}', prezzoLeggibile(p.data.prezzoProva, p.data.valuta))}</span>
     </div>
   </div>

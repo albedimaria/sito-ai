@@ -99,8 +99,6 @@ const pacchetto = defineCollection({
     prezzoProva: prezzo,
     valuta: z.enum(['EUR', 'USD']).default('EUR'),
     include: z.array(z.string()).default([]),
-    /** Il link allo strumento di prenotazione (Cal.com o simile), da decidere. */
-    prenotazione: z.string().optional(),
     segnaposto,
   }),
 });

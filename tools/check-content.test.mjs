@@ -25,8 +25,23 @@ function sitoCompleto() {
   for (const i of [1, 2])
     scrivi(root, `casi/it/c${i}.md`, `titolo: C${i}\ndescrizione: d\nlingua: it\nlezioni: [it/l0]\nstato: pubblicato`);
   scrivi(root, 'pacchetto/it.md', 'titolo: P\ndescrizione: d\nlingua: it\nprezzo: 480\nprezzoProva: 90');
+  scriviCal(root, 'https://cal.com/esempio');
   return root;
 }
+
+function scriviCal(root, valore) {
+  const p = join(root, 'src', 'config', 'sito.mjs');
+  mkdirSync(join(p, '..'), { recursive: true });
+  writeFileSync(p, `export const CAL_URL = '${valore}';\n`);
+}
+
+test('un CAL_URL segnaposto fallisce', () => {
+  const root = sitoCompleto();
+  scriviCal(root, 'https://cal.com/[utente]');
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /`CAL_URL` è ancora un segnaposto/);
+});
 
 test('con 0 elementi fallisce', () => {
   const r = gira(mkdtempSync(join(tmpdir(), 'check-vuoto-')));

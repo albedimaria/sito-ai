@@ -5,7 +5,8 @@
  *  - ≥ 6 lezioni IT pubblicate, almeno 2 per gradino (chiedere, affidare, costruire);
  *  - ≥ 2 casi studio IT pubblicati, ognuno con almeno 1 link a una lezione IT pubblicata;
  *  - pacchetto IT con `prezzo` e `prezzoProva` numerici e nessun segnaposto
- *    (`TBD`, `XX`, `€?`) nel file.
+ *    (`TBD`, `XX`, `€?`) nel file;
+ *  - `CAL_URL` in src/config/sito.mjs è un link https vero, senza `[…]` segnaposto.
  *
  * Le schede della sezione "Capire" restano fuori dal gate di lancio (SPEC, 24/11/2026):
  * qui non si leggono, e quante siano non cambia l'esito.
@@ -104,6 +105,14 @@ if (!pacchetto) {
     if (m) errori.push(`${pacchetto.file}: contiene il segnaposto «${m[0]}»`);
   }
 }
+
+// Prenotazione: l'unico link dei bottoni «Prenota», in src/config/sito.mjs.
+// Si legge con una regex invece di importare il modulo, così il gate non esegue codice.
+const CONFIG = join(ROOT, 'src', 'config', 'sito.mjs');
+const cal = existsSync(CONFIG) ? readFileSync(CONFIG, 'utf8').match(/export const CAL_URL\s*=\s*['"`]([^'"`]*)['"`]/) : null;
+if (!cal) errori.push('src/config/sito.mjs: `CAL_URL` mancante');
+else if (!/^https:\/\/\S+$/.test(cal[1]) || /\[[^\]]*\]/.test(cal[1]))
+  errori.push(`src/config/sito.mjs: \`CAL_URL\` è ancora un segnaposto («${cal[1]}»)`);
 
 const esclusi = [tutteLezioni, tuttiCasi].flat().filter((x) => !vero(x)).length;
 if (esclusi) note.push(`${esclusi} elementi segnaposto esclusi dal conteggio`);
