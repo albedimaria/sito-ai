@@ -22,12 +22,14 @@ esearch\sito-ai-anthropic-map.md`. Si linka con un riassunto proprio, non si tra
 - **Direzione estetica A, "fratello di filoconduttore"** (scelta il 23/11/2026). Riferimento: `design/a-fratello.html` e `design/a-fratello-full.png`. Usa la grammatica di FC: fondo scuro con quadretti, Literata, etichette in maiuscoletto spaziato, marquee, card con il numero grande, blocchi con l'etichetta sul bordo. L'accento è il **verderame** `#6cc0ad` al posto del rame. Niente palette Anthropic, e in fondo la riga "non affiliato ad Anthropic". Scartata la B "banco" (`design/b-banco.html`). Refs e token in `refs/NOTES.md`.
 - **Copy, anche quello segnaposto**: titoli di una sola frase, senza code dopo la virgola e senza antitesi. È la memoria `copy-one-tight-sentence-no-trailing-qualifier`.
 
-- **Prenotazione e pagamento** (deciso il 24/11/2026): **Cal.com Free solo per le disponibilità**, senza pagamenti online. Fattura privata come sempre (Fiscozen, marca da bollo al cliente, anche cumulativa a fine mese), preparata con l'invoice agent o con Claude. Perché: volumi da tutor (≤30 studenti a settimana), zero commissioni e nessun account in più, e la call da 30' fa da filtro. Il pagamento online (Stripe o TidyCal) si aggiunge solo se compaiono buchi o insoluti. Ricerca in `D:\Personalereelanceesearch\sito-ai-prenotazione.md`.
+- **Prenotazione e pagamento** (deciso il 24/11/2026): **Cal.com Free solo per le disponibilità**, senza pagamenti online. Fattura privata come sempre (Fiscozen, marca da bollo al cliente, anche cumulativa a fine mese), preparata con l'invoice agent o con Claude. Perché: volumi da tutor (≤30 studenti a settimana), zero commissioni e nessun account in più, e la call da 30' fa da filtro. Il pagamento online (Stripe o TidyCal) si aggiunge solo se compaiono buchi o insoluti. Ricerca in `D:\Personalereelance
+esearch\sito-ai-prenotazione.md`.
+
+- **Prezzi** (decisi il 24/11/2026): training 1:1 a **listino €60/h, prezzo di lancio €40/h**. Sul sito si vedono tutti e due, il listino barrato e il lancio. Il pacchetto è il formato consigliato di 4 sessioni da 90' (6 h: listino €360, lancio €240). La call iniziale da 30' è gratuita, la sessione di prova sparisce perché la call fa già da prova. **Gli interventi di Alberto sul progetto del cliente sono a preventivo**, senza tariffa oraria sul sito. Fatturazione mensile come per le lezioni. Aperto: quando finisce il lancio (una data o un numero di clienti).
 
 ## Decisioni aperte (da chiudere prima della build)
 - **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
 - **Rifinitura estetica**: la versione mobile del mock A, il corsivo colorato nel titolo (tenerlo o toglierlo), `/frontend-radar` prima della build.
-- **Cifre del pacchetto e della prova**, in mano ad Alberto.
 - **Copy**: è la voce di Alberto, nessuna frase inventata.
 
 ## Fuori scope v1
