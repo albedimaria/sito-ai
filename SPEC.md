@@ -3,15 +3,16 @@
 > SPEC approvata da Alberto il 23/11/2026.
 
 ## Obiettivo
-Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non programma a costruire con Claude seguendo un metodo, e porta clienti al pacchetto di training 1:1 di Alberto. È anche il suo quaderno di studio sull'AI.
+Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non programma a costruire con Claude seguendo un metodo, e porta clienti al pacchetto di training 1:1 di Alberto. Ha anche una sezione "Capire" per chi fa vibe coding e vuole capire cosa ha costruito, che cresce con lo studio di Alberto.
 
 ## Decisioni prese (grilling del 19-21/11/2026)
 - **Cliente**: professionisti che non programmano (founder, PM, consulenti, designer, insegnanti). Perché: è la storia di Alberto, che è un vibe coder con prodotti spediti, e la doc ufficiale di Anthropic li serve male.
-- **Home su Claude.** Le domande da colloquio AI engineer stanno nella sezione secondaria "quaderno". Perché: servono allo studio di Alberto, alla SEO IT/ES e alla credibilità, ma non sono il prodotto.
+- **Home su Claude.** Accanto al percorso c'è la sezione **"Capire"** (decisa il 24/11/2026, sostituisce il "quaderno" di sole domande), per chi fa vibe coding e vuole capire cosa ha costruito. È il metodo `/study-guide` di Alberto. Contiene due tipi di schede: (1) i concetti che si incontrano costruendo, cioè API, database, deploy, segreti e variabili d'ambiente, git, build che fallisce, contesto e token; (2) il metodo study guide applicato a un progetto, con le domande per difenderlo davanti a un cliente o a un colloquio. Le domande da colloquio diventano gli esercizi in fondo alle schede. Perché: è lo stesso cliente un passo dopo "costruire", ed è anche un servizio 1:1 ("la study guide del tuo progetto"). In IT non è stato trovato nulla di dedicato (`D:\Personalereelanceesearch\sito-ai-concorrenti.md`, §6). **Resta fuori dal gate di lancio** e cresce solo come effetto dello studio di Alberto.
 - **Sezione Claude = percorso sul metodo**, cioè lezioni in ordine. Il metodo è il loop di Alberto: allineamento, pass bar, build e verifica, review. Ogni lezione è ancorata a un suo progetto vero. Perché: chi non programma ha bisogno di una strada, il metodo invecchia meno delle feature, e il percorso fa da programma del pacchetto 1:1.
-- **Scala per azione** (decisa il 24/11/2026): i gradini si chiamano per quello che fai, cioè **chiedere** (chat, progetti, artifact), **affidare un compito** (cartelle, permessi, attività programmate) e **costruire** (Claude Code). Valori del campo `gradino`: `chiedere`, `affidare`, `costruire`. Ogni gradino dice quando basta e quando conviene salire. Perché: dal 16/09/2026 Cowork e la chat sono un solo Claude, quindi i nomi dei prodotti cambiano e le azioni restano. Le risorse ufficiali da citare per lezione sono in `D:\Personalereelanceesearch\sito-ai-anthropic-map.md`. Si linka con un riassunto proprio, non si traduce.
+- **Scala per azione** (decisa il 24/11/2026): i gradini si chiamano per quello che fai, cioè **chiedere** (chat, progetti, artifact), **affidare un compito** (cartelle, permessi, attività programmate) e **costruire** (Claude Code). Valori del campo `gradino`: `chiedere`, `affidare`, `costruire`. Ogni gradino dice quando basta e quando conviene salire. Perché: dal 16/09/2026 Cowork e la chat sono un solo Claude, quindi i nomi dei prodotti cambiano e le azioni restano. Le risorse ufficiali da citare per lezione sono in `D:\Personalereelance
+esearch\sito-ai-anthropic-map.md`. Si linka con un riassunto proprio, non si traduce.
 - **Casi studio** in una sezione a parte, "per i curiosi". Ogni caso rimanda alle lezioni del percorso che lo spiegano. Non deve fare doppione con le card di albertodimaria.com: là c'è la scheda per il cliente, qui il racconto del metodo, con un link fra le due.
-- **Lingue**: prima IT, poi ES (per la Spagna e per l'America Latina che paga in USD), poi EN solo per il quaderno e i casi. Il prezzo resta in EUR/USD per tutti (regola: prezzi EU/US).
+- **Lingue**: prima IT, poi ES (per la Spagna e per l'America Latina che paga in USD), poi EN solo per "Capire" e i casi. Il prezzo resta in EUR/USD per tutti (regola: prezzi EU/US).
 - **Offerta**: un pacchetto 1:1 costruito sul progetto del cliente, più una sessione singola di prova e una call gratuita da 15'. **Prezzo visibile sul sito**, ancorato al listino. Questa scelta vale solo per questo sito: su albertodimaria.com resta il preventivo. Le cifre le decide Alberto.
 - **Il sito non monetizza da solo**: niente corso a pagamento, perché lì vincono Platzi e i corsi gratuiti. Analisi in `D:\Personale\freelance\research\sito-ai-concorrenti.md`.
 - **Base tecnica**: repo nuovo, con lo scheletro copiato da `D:\Projects\filoconduttore` (Astro, content collections, Pagefind, Tailwind, Cloudflare Pages). **Non è un fork**: la history di filoconduttore contiene nomi di studenti (dal commit `afd138a`).
@@ -42,7 +43,6 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 - [ ] Gate contenuti, script `npm run check:content`, che esce ≠0 se manca anche un solo requisito. **Con 0 elementi deve fallire**, mai dare verde:
   - ≥ 6 lezioni IT pubblicate nel percorso, almeno 2 per ciascun gradino (`chiedere`, `affidare`, `costruire`);
   - ≥ 2 casi studio IT, ognuno con almeno 1 link a una lezione esistente;
-  - ≥ 20 domande nel quaderno;
   - pagina del pacchetto con il prezzo numerico presente e nessun segnaposto (`TBD`, `XX`, `€?`).
 - [ ] Nessun link interno rotto: un link checker sul `dist/` esce 0.
 - [ ] Il `noindex` è presente su tutte le pagine finché il gate contenuti non passa, e sparisce solo quando si lancia (verifica con grep sul `dist/`).
