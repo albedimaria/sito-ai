@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('./check-content.mjs', import.meta.url));
+const PACCHETTO = 'titolo: P\ndescrizione: d\nlingua: it\nprezzoOraListino: 60\nprezzoOraLancio: 40\nsessioni: 4\nminutiSessione: 90';
 const gira = (root) => spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' });
 
 const scrivi = (root, file, fm, corpo = 'testo') => {
@@ -24,7 +25,7 @@ function sitoCompleto() {
   );
   for (const i of [1, 2])
     scrivi(root, `casi/it/c${i}.md`, `titolo: C${i}\ndescrizione: d\nlingua: it\nlezioni: [it/l0]\nstato: pubblicato`);
-  scrivi(root, 'pacchetto/it.md', 'titolo: P\ndescrizione: d\nlingua: it\nprezzo: 480\nprezzoProva: 90');
+  scrivi(root, 'pacchetto/it.md', PACCHETTO);
   scriviCal(root, 'https://cal.com/esempio');
   return root;
 }
@@ -50,14 +51,16 @@ test('con 0 elementi fallisce', () => {
   assert.match(r.stderr, /pacchetto IT mancante/);
 });
 
-test('con 0 schede fallisce solo per lezioni, casi e prezzo', () => {
+test('con 0 schede e prezzi validi fallisce solo per lezioni, casi e CAL_URL', () => {
   const root = mkdtempSync(join(tmpdir(), 'check-senza-schede-'));
-  scrivi(root, 'pacchetto/it.md', 'titolo: P\ndescrizione: d\nlingua: it\nprezzo: TBD\nprezzoProva: 90');
+  scrivi(root, 'pacchetto/it.md', PACCHETTO);
+  scriviCal(root, 'https://cal.com/[utente]');
   const r = gira(root);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /lezioni IT pubblicate: 0/);
   assert.match(r.stderr, /casi studio IT pubblicati: 0/);
-  assert.match(r.stderr, /`prezzo` deve essere un numero/);
+  assert.match(r.stderr, /CAL_URL/);
+  assert.doesNotMatch(r.stderr, /pacchetto/);
   // "Capire" è fuori dal gate: nessun errore parla di schede o domande.
   assert.doesNotMatch(r.stderr, /schede|domande|quaderno/i);
 });
@@ -85,7 +88,7 @@ test('un caso con un link rotto fallisce', () => {
 
 test('un prezzo segnaposto fallisce', () => {
   const root = sitoCompleto();
-  scrivi(root, 'pacchetto/it.md', 'titolo: P\ndescrizione: d\nlingua: it\nprezzo: 480\nprezzoProva: 90', 'La prova costa € ?');
+  scrivi(root, 'pacchetto/it.md', PACCHETTO, 'Il pacchetto costa € ?');
   const r = gira(root);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /segnaposto «€ \?»/);
@@ -93,8 +96,24 @@ test('un prezzo segnaposto fallisce', () => {
 
 test('un segnaposto in un titolo del corpo fallisce', () => {
   const root = sitoCompleto();
-  scrivi(root, 'pacchetto/it.md', '# commento\ntitolo: P\ndescrizione: d\nlingua: it\nprezzo: 480\nprezzoProva: 90', '## Prova a TBD');
+  scrivi(root, 'pacchetto/it.md', '# commento\n' + PACCHETTO, '## Prezzo TBD');
   const r = gira(root);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /segnaposto «TBD»/);
+});
+
+test('un prezzo orario non numerico fallisce', () => {
+  const root = sitoCompleto();
+  scrivi(root, 'pacchetto/it.md', PACCHETTO.replace('prezzoOraLancio: 40', 'prezzoOraLancio: TBD'));
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /`prezzoOraLancio` deve essere un numero/);
+});
+
+test('un lancio non minore del listino fallisce', () => {
+  const root = sitoCompleto();
+  scrivi(root, 'pacchetto/it.md', PACCHETTO.replace('prezzoOraLancio: 40', 'prezzoOraLancio: 60'));
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /lancio \(60\) deve essere minore del listino \(60\)/);
 });

@@ -55,8 +55,13 @@ type Testi = {
     eyebrow: string;
     pacchetto: string;
     prenota: string;
-    /** `{prova}` diventa il prezzo della sessione di prova. */
+    lancio: string;
+    listino: string;
+    allOra: string;
+    /** `{n}` e `{m}` diventano il numero di sessioni e i minuti di ciascuna. */
+    sessioni: string;
     alternativa: string;
+    preventivo: string;
   };
   lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
   caso?: { lezioniCollegate: string; scheda: string };
@@ -117,8 +122,16 @@ export const TESTI: Record<Lingua, Testi> = {
         testo: 'Ogni caso racconta un progetto e rimanda alle lezioni che spiegano i suoi passaggi.',
       },
     },
-    offerta: { eyebrow: 'lavoriamo insieme', pacchetto: 'pacchetto', prenota: 'Prenota →',
-      alternativa: 'oppure una prima call gratuita di 30 minuti o una sessione singola di prova a {prova}',
+    offerta: {
+      eyebrow: 'lavoriamo insieme',
+      pacchetto: 'pacchetto',
+      prenota: 'Prenota →',
+      lancio: 'prezzo di lancio',
+      listino: 'prezzo di listino',
+      allOra: 'all’ora',
+      sessioni: '{n} sessioni da {m} minuti',
+      alternativa: 'oppure una prima call gratuita di 30 minuti per organizzarci',
+      preventivo: 'Gli interventi diretti sul tuo progetto sono a preventivo.',
     },
     lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },

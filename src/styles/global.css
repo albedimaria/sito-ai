@@ -151,6 +151,12 @@ a { color: inherit; }
   .offer .l p { color: var(--color-grigio); max-width: 470px; }
   .offer .r { padding: 40px; border-left: 1px solid var(--color-linea); display: flex; flex-direction: column; gap: 16px; }
   .price { font-size: 58px; font-weight: 700; line-height: 1; }
+  /* il lancio grande, il listino barrato accanto (SPEC, 24/11/2026) */
+  .prezzi { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; }
+  .barrato { color: var(--color-grigio); font-size: 22px; text-decoration-thickness: 1.5px; }
+  .prezzi.ora { font-size: 22px; font-weight: 700; }
+  .prezzi.ora .barrato { font-size: 17px; font-weight: 400; }
+  .offer .u { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-grigio); }
   .price small { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-grigio); margin-left: 10px; }
   .offer ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 16.5px; }
   .offer li::before { content: "→ "; color: var(--color-vr); }

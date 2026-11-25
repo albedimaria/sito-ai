@@ -85,8 +85,11 @@ const schede = defineCollection({
 
 /**
  * La pagina del pacchetto 1:1, un file per lingua (src/content/pacchetto/<lingua>.md).
- * `prezzo` accetta anche una stringa solo perché il segnaposto possa esistere: il gate
- * pretende un numero, e finché c'è `TBD` fallisce.
+ * Prezzi decisi il 24/11/2026 (SPEC): tariffa oraria di listino e di lancio, e il formato
+ * consigliato in `sessioni` da `minutiSessione`. Il totale del pacchetto NON si scrive:
+ * lo calcola `totaliPacchetto` (src/lib/contenuti.ts), così non può andare fuori sincrono.
+ * I prezzi accettano una stringa solo perché una lingua nuova possa nascere con `TBD`:
+ * il gate pretende numeri, con il lancio minore del listino.
  */
 const prezzo = z.union([z.number().positive(), z.string()]);
 const pacchetto = defineCollection({
@@ -95,8 +98,10 @@ const pacchetto = defineCollection({
     titolo: z.string().min(1),
     descrizione: z.string().min(1),
     lingua,
-    prezzo,
-    prezzoProva: prezzo,
+    prezzoOraListino: prezzo,
+    prezzoOraLancio: prezzo,
+    sessioni: z.number().int().positive(),
+    minutiSessione: z.number().int().positive(),
     valuta: z.enum(['EUR', 'USD']).default('EUR'),
     include: z.array(z.string()).default([]),
     segnaposto,
