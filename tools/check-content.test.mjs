@@ -18,7 +18,7 @@ const scrivi = (root, file, fm, corpo = 'testo') => {
 
 function sitoCompleto() {
   const root = mkdtempSync(join(tmpdir(), 'check-content-'));
-  const gradini = ['claude-ai', 'claude-ai', 'cowork', 'cowork', 'claude-code', 'claude-code'];
+  const gradini = ['chiedere', 'chiedere', 'affidare', 'affidare', 'costruire', 'costruire'];
   gradini.forEach((g, i) =>
     scrivi(root, `lezioni/it/l${i}.md`, `titolo: L${i}\ndescrizione: d\nlingua: it\ngradino: ${g}\nordine: ${i + 1}\nstato: pubblicato`),
   );
@@ -43,10 +43,10 @@ test('con tutte le soglie passa', () => {
 
 test('i segnaposto non contano', () => {
   const root = sitoCompleto();
-  scrivi(root, 'lezioni/it/l0.md', 'titolo: L0\ndescrizione: d\nlingua: it\ngradino: claude-ai\nordine: 1\nstato: pubblicato\nsegnaposto: true');
+  scrivi(root, 'lezioni/it/l0.md', 'titolo: L0\ndescrizione: d\nlingua: it\ngradino: chiedere\nordine: 1\nstato: pubblicato\nsegnaposto: true');
   const r = gira(root);
   assert.notEqual(r.status, 0);
-  assert.match(r.stderr, /gradino claude-ai: 1/);
+  assert.match(r.stderr, /gradino chiedere: 1/);
 });
 
 test('un caso con un link rotto fallisce', () => {

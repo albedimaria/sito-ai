@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 /*
  * Ogni collezione vive in src/content/<collezione>/<lingua>/<slug>.md, quindi l'id di
- * un elemento è "<lingua>/<slug>" (es. "it/primo-progetto-claude-code").
+ * un elemento è "<lingua>/<slug>" (es. "it/primo-progetto").
  *
  * Due campi comuni a tutte:
  *  - `stato`: solo `pubblicato` finisce sul sito;
@@ -15,14 +15,18 @@ const lingua = z.enum(['it', 'es', 'en']);
 const stato = z.enum(['bozza', 'pubblicato']).default('bozza');
 const segnaposto = z.boolean().default(false);
 
-/** Una lezione del percorso. `gradino` dice su quale strumento della scala sta. */
+/**
+ * Una lezione del percorso. `gradino` dice su quale azione della scala sta: chiedere
+ * (chat, progetti, artifact), affidare un compito (cartelle, permessi, attività
+ * programmate), costruire (Claude Code). Nomi per azione, non per prodotto (SPEC, 24/11).
+ */
 const lezioni = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/lezioni' }),
   schema: z.object({
     titolo: z.string().min(1),
     descrizione: z.string().min(1),
     lingua,
-    gradino: z.enum(['claude-ai', 'cowork', 'claude-code']),
+    gradino: z.enum(['chiedere', 'affidare', 'costruire']),
     /** Posizione nel percorso, unica per lingua: le lezioni si leggono in quest'ordine. */
     ordine: z.number().int().positive(),
     /** Le righe della scheda in testa alla lezione. */
@@ -44,7 +48,7 @@ const casi = defineCollection({
     titolo: z.string().min(1),
     descrizione: z.string().min(1),
     lingua,
-    gradino: z.enum(['claude-ai', 'cowork', 'claude-code']).optional(),
+    gradino: z.enum(['chiedere', 'affidare', 'costruire']).optional(),
     lezioni: z.array(z.string()).default([]),
     /** La scheda per il cliente su albertodimaria.com, se c'è. */
     scheda: z.string().url().optional(),

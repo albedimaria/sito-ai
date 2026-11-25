@@ -4,7 +4,7 @@
 titolo: Caso studio di esempio
 descrizione: Una riga su cosa fa il progetto e per chi.
 lingua: it
-gradino: claude-code
+gradino: costruire
 lezioni:
   - it/esempio-primo-progetto
 stato: pubblicato

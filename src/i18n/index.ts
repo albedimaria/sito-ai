@@ -12,14 +12,18 @@
 export const LINGUE = ['it', 'es', 'en'] as const;
 export type Lingua = (typeof LINGUE)[number];
 
-export const GRADINI = ['claude-ai', 'cowork', 'claude-code'] as const;
+export const GRADINI = ['chiedere', 'affidare', 'costruire'] as const;
 export type Gradino = (typeof GRADINI)[number];
 
-/** Il nome dello strumento, uguale in tutte le lingue. */
+/**
+ * L'etichetta visibile del gradino. I gradini si chiamano per azione, non per prodotto:
+ * dal 16/09/2026 chat e Cowork sono un solo Claude, i nomi dei prodotti cambiano e le
+ * azioni restano (SPEC, 24/11/2026). Per ora solo IT: ES ed EN non hanno lezioni.
+ */
 export const NOME_GRADINO: Record<Gradino, string> = {
-  'claude-ai': 'claude.ai',
-  cowork: 'Cowork',
-  'claude-code': 'Claude Code',
+  chiedere: 'Chiedere',
+  affidare: 'Affidare un compito',
+  costruire: 'Costruire',
 };
 
 type Testi = {
@@ -75,19 +79,19 @@ export const TESTI: Record<Lingua, Testi> = {
       titolo: 'Impara a costruire i tuoi strumenti',
       titoloAccento: 'con Claude',
       intro:
-        'È un percorso per chi non programma, che parte da claude.ai e arriva a Claude Code passando per Cowork, e che segue lo stesso metodo che uso sui miei progetti.',
+        'È un percorso per chi non programma che parte dalle domande in chat e arriva agli strumenti costruiti su misura, e segue lo stesso metodo che uso sui miei progetti.',
       inizia: 'Inizia il percorso →',
       porta: 'Porta il tuo progetto',
-      marquee: ['claude.ai', 'cowork', 'claude code', 'il metodo', 'casi studio', 'quaderno'],
+      marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'quaderno'],
       percorso: {
         eyebrow: 'il percorso',
         titolo: 'I gradini del percorso',
-        testo: 'Ogni gradino dice quando lo strumento che hai ti basta e quando conviene passare a quello dopo.',
+        testo: 'Ogni gradino dice quando quello che fai ti basta e quando conviene passare a quello dopo.',
       },
       descrizioniGradini: {
-        'claude-ai': 'Per scrivere, ragionare e fare i primi prototipi dentro una chat.',
-        cowork: 'Claude lavora sui tuoi file e sulle attività che fai ogni giorno sul computer.',
-        'claude-code': 'Per costruire strumenti e siti che restano e che puoi pubblicare.',
+        chiedere: 'Scrivi a Claude in chat, nei progetti e negli artifact per ragionare, scrivere e fare i primi prototipi.',
+        affidare: 'Dai a Claude una cartella e i permessi che servono perché porti a termine un compito da solo o a un orario programmato.',
+        costruire: 'Con Claude Code costruisci strumenti e siti che restano e che puoi pubblicare.',
       },
       metodo: {
         eyebrow: 'il metodo',

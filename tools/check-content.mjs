@@ -2,7 +2,7 @@
 /**
  * Gate dei contenuti (SPEC, pass bar v1): esce ≠0 se manca anche una sola soglia.
  *
- *  - ≥ 6 lezioni IT pubblicate, almeno 2 per gradino (claude-ai, cowork, claude-code);
+ *  - ≥ 6 lezioni IT pubblicate, almeno 2 per gradino (chiedere, affidare, costruire);
  *  - ≥ 2 casi studio IT pubblicati, ognuno con almeno 1 link a una lezione IT pubblicata;
  *  - ≥ 20 domande IT pubblicate nel quaderno;
  *  - pacchetto IT con `prezzo` e `prezzoProva` numerici e nessun segnaposto
@@ -19,7 +19,7 @@ import { join, relative, sep } from 'node:path';
 import { parse } from 'yaml';
 
 const SOGLIE = { lezioni: 6, perGradino: 2, casi: 2, domande: 20 };
-const GRADINI = ['claude-ai', 'cowork', 'claude-code'];
+const GRADINI = ['chiedere', 'affidare', 'costruire'];
 const SEGNAPOSTO = [/\bTBD\b/i, /\bXX\b/i, /€\s*\?/];
 
 const iRoot = process.argv.indexOf('--root');
