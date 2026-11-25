@@ -25,9 +25,9 @@ export async function casiDi(lang: Lingua) {
   return casi.sort((a, b) => a.data.ordine - b.data.ordine);
 }
 
-export async function domandeDi(lang: Lingua) {
-  const domande = await getCollection('domande', (d) => d.data.lingua === lang && d.data.stato === 'pubblicato');
-  return domande.sort((a, b) => a.data.ordine - b.data.ordine);
+export async function schedeDi(lang: Lingua) {
+  const schede = await getCollection('schede', (s) => s.data.lingua === lang && s.data.stato === 'pubblicato');
+  return schede.sort((a, b) => a.data.ordine - b.data.ordine);
 }
 
 /** Il pacchetto della lingua, se esiste (ES ed EN arrivano dopo il lancio IT). */

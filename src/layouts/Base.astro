@@ -33,14 +33,14 @@ const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nom
 const conPrefisso = Astro.url.pathname.match(/^\/(?:it|es|en)\/(.*)$/);
 const resto = conPrefisso ? conPrefisso[1] : null;
 const sezione = resto?.split('/')[0] ?? '';
-const sezioniComuni = ['', 'percorso', 'casi', 'quaderno', 'lavoriamo-insieme', 'cerca'];
+const sezioniComuni = ['', 'percorso', 'casi', 'capire', 'lavoriamo-insieme', 'cerca'];
 const tradotta = resto !== null && resto.split('/').filter(Boolean).length <= 1 && sezioniComuni.includes(sezione);
 const versione = (l: Lingua) => (tradotta ? `/${l}/${resto}` : url.home(l));
 
 const menu = [
   { href: url.percorso(lang), testo: t.menu.percorso, sez: 'percorso' },
   { href: url.casi(lang), testo: t.menu.casi, sez: 'casi' },
-  { href: url.quaderno(lang), testo: t.menu.quaderno, sez: 'quaderno' },
+  { href: url.capire(lang), testo: t.menu.capire, sez: 'capire' },
   { href: url.insieme(lang), testo: t.menu.insieme, sez: 'lavoriamo-insieme' },
 ];
 const anno = new Date().getFullYear();

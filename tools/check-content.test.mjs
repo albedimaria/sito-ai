@@ -1,4 +1,4 @@
-// Il gate deve fallire sul vuoto e passare solo quando ogni soglia è rispettata.
+// Il gate deve fallire sul vuoto e passare solo quando ogni soglia è rispettata. Le schede di "Capire" non contano.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -24,7 +24,6 @@ function sitoCompleto() {
   );
   for (const i of [1, 2])
     scrivi(root, `casi/it/c${i}.md`, `titolo: C${i}\ndescrizione: d\nlingua: it\nlezioni: [it/l0]\nstato: pubblicato`);
-  for (let i = 0; i < 20; i++) scrivi(root, `domande/it/d${i}.md`, `domanda: D${i}\nlingua: it\ntema: t\nstato: pubblicato`);
   scrivi(root, 'pacchetto/it.md', 'titolo: P\ndescrizione: d\nlingua: it\nprezzo: 480\nprezzoProva: 90');
   return root;
 }
@@ -36,7 +35,19 @@ test('con 0 elementi fallisce', () => {
   assert.match(r.stderr, /pacchetto IT mancante/);
 });
 
-test('con tutte le soglie passa', () => {
+test('con 0 schede fallisce solo per lezioni, casi e prezzo', () => {
+  const root = mkdtempSync(join(tmpdir(), 'check-senza-schede-'));
+  scrivi(root, 'pacchetto/it.md', 'titolo: P\ndescrizione: d\nlingua: it\nprezzo: TBD\nprezzoProva: 90');
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /lezioni IT pubblicate: 0/);
+  assert.match(r.stderr, /casi studio IT pubblicati: 0/);
+  assert.match(r.stderr, /`prezzo` deve essere un numero/);
+  // "Capire" è fuori dal gate: nessun errore parla di schede o domande.
+  assert.doesNotMatch(r.stderr, /schede|domande|quaderno/i);
+});
+
+test('con tutte le soglie e 0 schede passa', () => {
   const r = gira(sitoCompleto());
   assert.equal(r.status, 0, r.stderr);
 });

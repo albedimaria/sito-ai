@@ -217,13 +217,9 @@ a { color: inherit; }
   .blk-errore { border-color: var(--color-trappola); }
   .blk-errore > .eyebrow { color: var(--color-trappola-testo); }
 
-  /* quaderno */
-  .domanda { border-bottom: 1px solid var(--color-linea); }
-  .domanda summary { cursor: pointer; padding: 16px 0; font-size: 19px; font-weight: 600; list-style: none; display: flex; gap: 14px; }
-  .domanda summary::-webkit-details-marker { display: none; }
-  .domanda summary::before { content: "+"; color: var(--color-vr); font-weight: 700; width: 14px; flex: none; }
-  .domanda[open] summary::before { content: "−"; }
-  .domanda .testo { padding: 0 0 12px 28px; }
+  /* capire: gli esercizi in fondo alla scheda sono un blocco con l'etichetta sul bordo */
+  .blk-esercizi ol { list-style: decimal; padding-left: 22px; }
+  .blk-esercizi li { margin-bottom: 8px; }
 
   .avviso { border: 1px dashed var(--color-trappola); color: var(--color-trappola-testo); border-radius: var(--radius-card); padding: 10px 16px; font-size: 14.5px; margin: 0 0 24px; }
 }

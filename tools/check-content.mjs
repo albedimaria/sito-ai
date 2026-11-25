@@ -4,9 +4,11 @@
  *
  *  - ≥ 6 lezioni IT pubblicate, almeno 2 per gradino (chiedere, affidare, costruire);
  *  - ≥ 2 casi studio IT pubblicati, ognuno con almeno 1 link a una lezione IT pubblicata;
- *  - ≥ 20 domande IT pubblicate nel quaderno;
  *  - pacchetto IT con `prezzo` e `prezzoProva` numerici e nessun segnaposto
  *    (`TBD`, `XX`, `€?`) nel file.
+ *
+ * Le schede della sezione "Capire" restano fuori dal gate di lancio (SPEC, 24/11/2026):
+ * qui non si leggono, e quante siano non cambia l'esito.
  *
  * Gli elementi con `segnaposto: true` non contano MAI: sono gli esempi dello scheletro.
  * Con 0 elementi il gate fallisce, perché ogni soglia è un minimo > 0.
@@ -18,7 +20,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { parse } from 'yaml';
 
-const SOGLIE = { lezioni: 6, perGradino: 2, casi: 2, domande: 20 };
+const SOGLIE = { lezioni: 6, perGradino: 2, casi: 2 };
 const GRADINI = ['chiedere', 'affidare', 'costruire'];
 const SEGNAPOSTO = [/\bTBD\b/i, /\bXX\b/i, /€\s*\?/];
 
@@ -82,12 +84,6 @@ for (const c of casi) {
   if (validi.length === 0) errori.push(`${c.file}: nessun link a una lezione IT pubblicata`);
 }
 
-// Quaderno
-const tutteDomande = leggi('domande');
-const domande = tutteDomande.filter((d) => it(d) && pubblicato(d) && vero(d));
-if (domande.length < SOGLIE.domande)
-  errori.push(`domande IT pubblicate nel quaderno: ${domande.length}, ne servono almeno ${SOGLIE.domande}`);
-
 // Pacchetto
 const pacchetto = leggi('pacchetto').find(it);
 if (!pacchetto) {
@@ -109,12 +105,10 @@ if (!pacchetto) {
   }
 }
 
-const esclusi = [tutteLezioni, tuttiCasi, tutteDomande].flat().filter((x) => !vero(x)).length;
+const esclusi = [tutteLezioni, tuttiCasi].flat().filter((x) => !vero(x)).length;
 if (esclusi) note.push(`${esclusi} elementi segnaposto esclusi dal conteggio`);
 
-console.log(
-  `check:content · lezioni ${lezioni.length}/${SOGLIE.lezioni} · casi ${casi.length}/${SOGLIE.casi} · domande ${domande.length}/${SOGLIE.domande}`,
-);
+console.log(`check:content · lezioni ${lezioni.length}/${SOGLIE.lezioni} · casi ${casi.length}/${SOGLIE.casi}`);
 for (const n of note) console.log(`  nota: ${n}`);
 if (errori.length) {
   console.error(`\nFALLITO, ${errori.length} requisiti mancanti:`);

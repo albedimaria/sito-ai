@@ -28,7 +28,7 @@ export const NOME_GRADINO: Record<Gradino, string> = {
 
 type Testi = {
   locale: string;
-  menu: { percorso: string; casi: string; quaderno: string; insieme: string };
+  menu: { percorso: string; casi: string; capire: string; insieme: string };
   cerca: { segnaposto: string; titolo: string; nessuno: string };
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
@@ -60,12 +60,19 @@ type Testi = {
   };
   lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
   caso?: { lezioniCollegate: string; scheda: string };
+  capire?: {
+    titolo: string;
+    tipi: Record<'concetto' | 'study-guide', string>;
+    livelli: Record<'base' | 'avanzato', string>;
+    esercizi: string;
+    lezioniCollegate: string;
+  };
 };
 
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', casi: 'casi studio', quaderno: 'quaderno', insieme: 'lavoriamo insieme' },
+    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', insieme: 'lavoriamo insieme' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -82,7 +89,7 @@ export const TESTI: Record<Lingua, Testi> = {
         'È un percorso per chi non programma che parte dalle domande in chat e arriva agli strumenti costruiti su misura, e segue lo stesso metodo che uso sui miei progetti.',
       inizia: 'Inizia il percorso →',
       porta: 'Porta il tuo progetto',
-      marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'quaderno'],
+      marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
       percorso: {
         eyebrow: 'il percorso',
         titolo: 'I gradini del percorso',
@@ -115,10 +122,18 @@ export const TESTI: Record<Lingua, Testi> = {
     },
     lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
+    capire: {
+      // Una frase sola e piatta: SEGNAPOSTO finché Alberto non la riscrive.
+      titolo: 'Schede per capire cosa hai costruito con Claude',
+      tipi: { concetto: 'concetti', 'study-guide': 'study guide' },
+      livelli: { base: 'base', avanzato: 'avanzato' },
+      esercizi: 'esercizi',
+      lezioniCollegate: 'le lezioni collegate',
+    },
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', casi: 'casos', quaderno: 'cuaderno', insieme: 'trabajemos juntos' },
+    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', insieme: 'trabajemos juntos' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -131,7 +146,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', casi: 'case studies', quaderno: 'notebook', insieme: 'work with me' },
+    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', insieme: 'work with me' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
@@ -151,7 +166,8 @@ export const url = {
   lezione: (l: Lingua, slug: string) => `/${l}/percorso/${slug}/`,
   casi: (l: Lingua) => `/${l}/casi/`,
   caso: (l: Lingua, slug: string) => `/${l}/casi/${slug}/`,
-  quaderno: (l: Lingua) => `/${l}/quaderno/`,
+  capire: (l: Lingua) => `/${l}/capire/`,
+  scheda: (l: Lingua, slug: string) => `/${l}/capire/${slug}/`,
   insieme: (l: Lingua) => `/${l}/lavoriamo-insieme/`,
   cerca: (l: Lingua) => `/${l}/cerca/`,
 };

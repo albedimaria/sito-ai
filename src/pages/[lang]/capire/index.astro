@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+import { schedeDi, slugDi } from '../../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const schede = await schedeDi(lang);
+const TIPI = ['concetto', 'study-guide'] as const;
+const perTipo = TIPI.map((tipo) => ({ tipo, schede: schede.filter((s) => s.data.tipo === tipo) })).filter(
+  (g) => g.schede.length > 0,
+);
+---
+
+<Base titolo={t.menu.capire} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.capire}</span>
+    <h1>{t.capire?.titolo ?? t.inPreparazione}</h1>
+  </div>
+
+  {schede.length === 0 ? (
+    <div class="wrap sec"><p class="text-grigio">{t.inPreparazione}</p></div>
+  ) : (
+    perTipo.map((g) => (
+      <section class="wrap sec" id={g.tipo}>
+        <div class="sec-h"><div><span class="eyebrow">{t.capire?.tipi[g.tipo]}</span></div></div>
+        <div class="scala">
+          {g.schede.map((s) => (
+            <a class="card" href={url.scheda(lang, slugDi(s.id))}>
+              <div class="step">{t.capire?.livelli[s.data.livello]}</div>
+              <h3>{s.data.titolo}</h3>
+              {s.data.descrizione && <p>{s.data.descrizione}</p>}
+              <div class="foot">
+                {s.data.segnaposto ? (
+                  <span class="tag tag-segnaposto">{t.segnaposto}</span>
+                ) : (
+                  <span class="u">{s.data.esercizi?.length ?? 0} {t.capire?.esercizi}</span>
+                )}
+                <span class="ar">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  )}
+</Base>

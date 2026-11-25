@@ -58,13 +58,25 @@ const casi = defineCollection({
   }),
 });
 
-/** Una domanda del quaderno (colloqui AI engineer). Il corpo è la risposta. */
-const domande = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/domande' }),
+/**
+ * Una scheda della sezione "Capire" (SPEC, 24/11/2026), per chi fa vibe coding e vuole
+ * capire cosa ha costruito. Il corpo è la spiegazione.
+ *  - `tipo`: `concetto` (API, database, deploy, segreti, git, token…) oppure
+ *    `study-guide` (il metodo study guide applicato a un progetto);
+ *  - `esercizi`: le domande in fondo alla scheda (le ex domande da colloquio);
+ *  - `lezioniCollegate`: id "<lingua>/<slug>" di lezioni del percorso.
+ * "Capire" resta fuori dal gate di lancio: `check:content` non conta le schede.
+ */
+const schede = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/schede' }),
   schema: z.object({
-    domanda: z.string().min(1),
+    titolo: z.string().min(1),
+    descrizione: z.string().optional(),
     lingua,
-    tema: z.string().min(1),
+    tipo: z.enum(['concetto', 'study-guide']),
+    livello: z.enum(['base', 'avanzato']),
+    esercizi: z.array(z.string().min(1)).optional(),
+    lezioniCollegate: z.array(z.string()).optional(),
     ordine: z.number().int().default(0),
     stato,
     segnaposto,
@@ -93,4 +105,4 @@ const pacchetto = defineCollection({
   }),
 });
 
-export const collections = { lezioni, casi, domande, pacchetto };
+export const collections = { lezioni, casi, schede, pacchetto };
