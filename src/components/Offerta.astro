@@ -1,6 +1,6 @@
 ---
 import { TESTI, url, type Lingua } from '../i18n';
-import { pacchettoDi, prezzoLeggibile, totaliPacchetto } from '../lib/contenuti';
+import { orarioPacchetto, pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
 import { CAL_URL } from '../config/sito.mjs';
 
 interface Props {
@@ -12,41 +12,52 @@ const { lang, inPagina = false } = Astro.props;
 const t = TESTI[lang];
 const p = await pacchettoDi(lang);
 
-/* Il listino si vede sempre barrato accanto al lancio (SPEC, 24/11/2026), sia per il
-   totale del pacchetto sia per l'ora. Il totale si calcola, non si scrive. */
+/* Due formule affiancate, ognuna col listino barrato accanto al lancio (SPEC, 24/11/2026).
+   Il pacchetto si distingue solo con il bordo verderame: niente badge, niente urgenza.
+   L'etichetta del prezzo di lancio compare una volta sola, sopra le due formule. */
 const d = p?.data;
-const tot = d ? totaliPacchetto(d) : null;
+const orario = d ? orarioPacchetto(d.pacchetto4h) : null;
 const euro = (x: number | string) => prezzoLeggibile(x, d?.valuta ?? 'EUR');
 ---
 
-{p && d && tot && t.offerta && (
+{p && d && orario && t.offerta && (
   <div class="offer">
     <div class="l">
       <span class="eyebrow">{t.offerta.eyebrow}</span>
       {!inPagina && <h2><a href={url.insieme(lang)} class="no-underline">{d.titolo}</a></h2>}
       <p class:list={{ 'mt-3': inPagina }}>{d.descrizione}</p>
+      {d.include.length > 0 && <ul class="mt-5">{d.include.map((voce) => <li>{voce}</li>)}</ul>}
       {d.segnaposto && !inPagina && <p class="mt-4"><span class="tag tag-segnaposto">{t.segnaposto}</span></p>}
+      <div class="mt-6 grid gap-2">
+        <span class="alt">{t.offerta.alternativa}</span>
+        <span class="alt">{t.offerta.preventivo}</span>
+      </div>
     </div>
     <div class="r">
-      <div>
-        <div class="prezzi">
-          <span class="price">{euro(tot.lancio)}</span>
-          <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(tot.listino)}</s>
+      <span class="u">{t.offerta.lancio}</span>
+      <div class="formule">
+        <div class="formula">
+          <span class="step">{t.offerta.oraSingola}</span>
+          <div class="prezzi">
+            <span class="price">{euro(d.oraSingola.lancio)}</span>
+            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(d.oraSingola.listino)}</s>
+          </div>
+          <a class="btn btn-vuoto self-start mt-auto" href={CAL_URL}>{t.offerta.prenota}</a>
         </div>
-        <div class="u mt-2">{t.offerta.pacchetto} · {t.offerta.lancio}</div>
+        <div class="formula dest">
+          <span class="step">{t.offerta.pacchetto.replace('{ore}', String(d.pacchetto4h.ore))}</span>
+          <div class="prezzi">
+            <span class="price">{euro(d.pacchetto4h.lancio)}</span>
+            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(d.pacchetto4h.listino)}</s>
+          </div>
+          <div class="prezzi ora">
+            <span>{euro(orario.lancio)}</span>
+            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(orario.listino)}</s>
+            <span class="u">{t.offerta.allOra}</span>
+          </div>
+          <a class="btn btn-pieno self-start mt-auto" href={CAL_URL}>{t.offerta.prenota}</a>
+        </div>
       </div>
-      <div class="prezzi ora">
-        <span>{euro(d.prezzoOraLancio)}</span>
-        <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(d.prezzoOraListino)}</s>
-        <span class="u">{t.offerta.allOra}</span>
-      </div>
-      <ul>
-        <li>{t.offerta.sessioni.replace('{n}', String(d.sessioni)).replace('{m}', String(d.minutiSessione))}</li>
-        {d.include.map((voce) => <li>{voce}</li>)}
-      </ul>
-      <a class="btn btn-pieno self-start" href={CAL_URL}>{t.offerta.prenota}</a>
-      <span class="alt">{t.offerta.alternativa}</span>
-      <span class="alt">{t.offerta.preventivo}</span>
     </div>
   </div>
 )}

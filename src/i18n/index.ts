@@ -53,13 +53,14 @@ type Testi = {
   };
   offerta?: {
     eyebrow: string;
+    oraSingola: string;
+    /** `{ore}` diventa il numero di ore del pacchetto. */
     pacchetto: string;
     prenota: string;
+    /** Si mostra una volta sola per tutto il blocco. */
     lancio: string;
     listino: string;
     allOra: string;
-    /** `{n}` e `{m}` diventano il numero di sessioni e i minuti di ciascuna. */
-    sessioni: string;
     alternativa: string;
     preventivo: string;
   };
@@ -124,12 +125,12 @@ export const TESTI: Record<Lingua, Testi> = {
     },
     offerta: {
       eyebrow: 'lavoriamo insieme',
-      pacchetto: 'pacchetto',
+      oraSingola: 'ora singola',
+      pacchetto: 'pacchetto da {ore} ore',
       prenota: 'Prenota →',
       lancio: 'prezzo di lancio per i primi 10 clienti',
       listino: 'prezzo di listino',
       allOra: 'all’ora',
-      sessioni: '{n} sessioni da {m} minuti',
       alternativa: 'oppure una prima call gratuita di 30 minuti per organizzarci',
       preventivo: 'Gli interventi diretti sul tuo progetto sono a preventivo.',
     },

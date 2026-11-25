@@ -145,7 +145,7 @@ a { color: inherit; }
   .tag-segnaposto { border-style: dashed; color: var(--color-trappola-testo); border-color: var(--color-trappola); }
 
   /* blocco offerta */
-  .offer { border: 1px solid var(--color-vr-scuro); border-radius: var(--radius-card); background: var(--color-foglio); display: grid; grid-template-columns: 1.3fr 1fr; overflow: hidden; }
+  .offer { border: 1px solid var(--color-vr-scuro); border-radius: var(--radius-card); background: var(--color-foglio); display: grid; grid-template-columns: 1fr 1.35fr; overflow: hidden; }
   .offer .l { padding: 40px; }
   .offer .l h2 { font-size: 38px; line-height: 1.12; font-weight: 700; margin: 10px 0 14px; }
   .offer .l p { color: var(--color-grigio); max-width: 470px; }
@@ -157,6 +157,12 @@ a { color: inherit; }
   .prezzi.ora { font-size: 22px; font-weight: 700; }
   .prezzi.ora .barrato { font-size: 17px; font-weight: 400; }
   .offer .u { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-grigio); }
+  /* le due formule affiancate; il pacchetto si nota solo col bordo verderame */
+  .formule { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .formula { border: 1px solid var(--color-linea); border-radius: var(--radius-card); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 250px; }
+  .formula.dest { border-color: var(--color-vr); background: linear-gradient(180deg, #1b2522, var(--color-foglio)); }
+  .formula .step { margin: 0; }
+  .formula .price { font-size: 46px; }
   .price small { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-grigio); margin-left: 10px; }
   .offer ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 16.5px; }
   .offer li::before { content: "→ "; color: var(--color-vr); }
@@ -244,7 +250,8 @@ a { color: inherit; }
   .sec-h { flex-direction: column; align-items: start; gap: 10px; }
   .sec-h h2, .offer .l h2 { font-size: 30px; }
   .page-h h1, .art h1 { font-size: 36px; }
-  .scala, .casi, .offer, .piede .wrap { grid-template-columns: 1fr; }
+  .scala, .casi, .offer, .formule, .piede .wrap { grid-template-columns: 1fr; }
+  .formula { min-height: 0; }
   .casi .card.big { grid-row: auto; }
   .metodo { grid-template-columns: 1fr 1fr; }
   .metodo > div { border: 0; margin: 0; padding-right: 16px; }
@@ -252,4 +259,7 @@ a { color: inherit; }
   .offer .l, .offer .r { padding: 28px 22px; }
   .lez { grid-template-columns: 1fr; gap: 28px; }
   .toc { position: static; order: 2; }
+  /* .sec, .hero, .page-h e .lez ridefiniscono padding con la shorthand e azzerano i 16px
+     laterali di .wrap: senza questa riga le sezioni toccano il bordo del telefono. */
+  .wrap.sec, .wrap.hero, .wrap.page-h, .wrap.lez { padding-inline: 16px; }
 }

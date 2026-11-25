@@ -85,11 +85,12 @@ const schede = defineCollection({
 
 /**
  * La pagina del pacchetto 1:1, un file per lingua (src/content/pacchetto/<lingua>.md).
- * Prezzi decisi il 24/11/2026 (SPEC): tariffa oraria di listino e di lancio, e il formato
- * consigliato in `sessioni` da `minutiSessione`. Il totale del pacchetto NON si scrive:
- * lo calcola `totaliPacchetto` (src/lib/contenuti.ts), così non può andare fuori sincrono.
- * I prezzi accettano una stringa solo perché una lingua nuova possa nascere con `TBD`:
- * il gate pretende numeri, con il lancio minore del listino.
+ * Prezzi decisi il 24/11/2026 (SPEC): due formule, entrambe prenotabili, ciascuna con
+ * listino e lancio. `oraSingola` è il prezzo di un'ora; `pacchetto4h` è il prezzo totale
+ * di `ore` ore, e il suo prezzo orario NON si scrive: lo calcola `orarioPacchetto`
+ * (src/lib/contenuti.ts). I prezzi accettano una stringa solo perché una lingua nuova
+ * possa nascere con `TBD`: il gate pretende numeri, lancio < listino, e il pacchetto
+ * più conveniente dell'ora singola.
  */
 const prezzo = z.union([z.number().positive(), z.string()]);
 const pacchetto = defineCollection({
@@ -98,10 +99,8 @@ const pacchetto = defineCollection({
     titolo: z.string().min(1),
     descrizione: z.string().min(1),
     lingua,
-    prezzoOraListino: prezzo,
-    prezzoOraLancio: prezzo,
-    sessioni: z.number().int().positive(),
-    minutiSessione: z.number().int().positive(),
+    oraSingola: z.object({ listino: prezzo, lancio: prezzo }),
+    pacchetto4h: z.object({ ore: z.number().int().positive(), listino: prezzo, lancio: prezzo }),
     valuta: z.enum(['EUR', 'USD']).default('EUR'),
     include: z.array(z.string()).default([]),
     segnaposto,

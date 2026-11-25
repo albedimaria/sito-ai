@@ -8,7 +8,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('./check-content.mjs', import.meta.url));
-const PACCHETTO = 'titolo: P\ndescrizione: d\nlingua: it\nprezzoOraListino: 60\nprezzoOraLancio: 40\nsessioni: 4\nminutiSessione: 90';
+const PACCHETTO = [
+  'titolo: P', 'descrizione: d', 'lingua: it',
+  'oraSingola:', '  listino: 60', '  lancio: 45',
+  'pacchetto4h:', '  ore: 4', '  listino: 200', '  lancio: 160',
+].join('\n');
 const gira = (root) => spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' });
 
 const scrivi = (root, file, fm, corpo = 'testo') => {
@@ -102,18 +106,40 @@ test('un segnaposto in un titolo del corpo fallisce', () => {
   assert.match(r.stderr, /segnaposto «TBD»/);
 });
 
-test('un prezzo orario non numerico fallisce', () => {
+const conPrezzi = (sost) => sost.reduce((s, [a, b]) => s.replace(a, b), PACCHETTO);
+
+test('un prezzo non numerico fallisce', () => {
   const root = sitoCompleto();
-  scrivi(root, 'pacchetto/it.md', PACCHETTO.replace('prezzoOraLancio: 40', 'prezzoOraLancio: TBD'));
+  scrivi(root, 'pacchetto/it.md', conPrezzi([['  lancio: 45', '  lancio: TBD']]));
   const r = gira(root);
   assert.notEqual(r.status, 0);
-  assert.match(r.stderr, /`prezzoOraLancio` deve essere un numero/);
+  assert.match(r.stderr, /`oraSingola\.lancio` deve essere un numero/);
 });
 
-test('un lancio non minore del listino fallisce', () => {
+test('un lancio non minore del listino fallisce, per ciascuna formula', () => {
   const root = sitoCompleto();
-  scrivi(root, 'pacchetto/it.md', PACCHETTO.replace('prezzoOraLancio: 40', 'prezzoOraLancio: 60'));
-  const r = gira(root);
+  scrivi(root, 'pacchetto/it.md', conPrezzi([['  lancio: 45', '  lancio: 60']]));
+  let r = gira(root);
   assert.notEqual(r.status, 0);
-  assert.match(r.stderr, /lancio \(60\) deve essere minore del listino \(60\)/);
+  assert.match(r.stderr, /in `oraSingola` il lancio \(60\) deve essere minore del listino \(60\)/);
+
+  scrivi(root, 'pacchetto/it.md', conPrezzi([['  lancio: 160', '  lancio: 200']]));
+  r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /in `pacchetto4h` il lancio \(200\) deve essere minore del listino \(200\)/);
+});
+
+test('un pacchetto che non conviene sull’ora singola fallisce, a listino e al lancio', () => {
+  const root = sitoCompleto();
+  // 240 / 4 = 60 €/h a listino, uguale all'ora singola.
+  scrivi(root, 'pacchetto/it.md', conPrezzi([['  listino: 200', '  listino: 240']]));
+  let r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /al listino il pacchetto costa 60 €\/h/);
+
+  // 180 / 4 = 45 €/h al lancio, uguale all'ora singola.
+  scrivi(root, 'pacchetto/it.md', conPrezzi([['  lancio: 160', '  lancio: 180']]));
+  r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /al lancio il pacchetto costa 45 €\/h/);
 });

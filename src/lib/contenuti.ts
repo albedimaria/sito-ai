@@ -37,18 +37,12 @@ export async function pacchettoDi(lang: Lingua) {
 }
 
 /**
- * Ore e totali del pacchetto, calcolati dai campi del frontmatter. Se un prezzo è ancora
- * un segnaposto (stringa) il totale resta stringa e `prezzoLeggibile` lo mostra «€ —».
+ * Il prezzo orario del pacchetto, calcolato dal totale e dalle ore. Se un prezzo è ancora
+ * un segnaposto (stringa) resta stringa e `prezzoLeggibile` lo mostra «€ —».
  */
-export function totaliPacchetto(d: {
-  prezzoOraListino: number | string;
-  prezzoOraLancio: number | string;
-  sessioni: number;
-  minutiSessione: number;
-}) {
-  const ore = (d.sessioni * d.minutiSessione) / 60;
-  const per = (x: number | string) => (typeof x === 'number' ? Math.round(x * ore) : x);
-  return { ore, listino: per(d.prezzoOraListino), lancio: per(d.prezzoOraLancio) };
+export function orarioPacchetto(p: { ore: number; listino: number | string; lancio: number | string }) {
+  const per = (x: number | string) => (typeof x === 'number' ? Math.round((x / p.ore) * 100) / 100 : x);
+  return { listino: per(p.listino), lancio: per(p.lancio) };
 }
 
 /** Il prezzo come si legge sul sito: un numero diventa «€ 480», un segnaposto «€ —». */
