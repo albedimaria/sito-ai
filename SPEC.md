@@ -27,6 +27,8 @@ esearch\sito-ai-prenotazione.md`.
 
 - **Prezzi** (decisi il 24/11/2026, struttura delegata a Claude): due formule, entrambe prenotabili. **Ora singola**: listino €60, lancio €45, per chi vuole un'ora e basta. **Pacchetto da 4 ore**: listino €200 (€50/h), lancio €160 (€40/h), conviene rispetto all'ora singola sia a listino sia al lancio. Sul sito, per entrambe, il listino barrato accanto al prezzo di lancio. La call iniziale da 30' è gratuita, senza sessione di prova. **Gli interventi di Alberto sul progetto del cliente sono a preventivo**, senza tariffa oraria sul sito. Fatturazione mensile come per le lezioni. Il lancio vale per i primi 10 clienti: l'etichetta sul sito lo dice, senza contatori, poi si passa al listino.
 
+- **Priorità delle lezioni** (24/11/2026): **la prima da scrivere è «fare le slide con Claude»**, perché i clienti la chiedono già (un cliente l'ha chiesta il 24/11). Va nel gradino `affidare`: Claude Slides (beta sui piani a pagamento dal 16/09/2026), artifact e skill pptx per il file da scaricare. Le altre lezioni seguono la mappa in `D:\Personalereelanceesearch\sito-ai-anthropic-map.md` §3.
+
 ## Decisioni aperte (da chiudere prima della build)
 - **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
 - **Rifinitura estetica**: la versione mobile del mock A, il corsivo colorato nel titolo (tenerlo o toglierlo), `/frontend-radar` prima della build.
