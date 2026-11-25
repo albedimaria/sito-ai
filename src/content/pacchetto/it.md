@@ -11,6 +11,6 @@ sessioni: 4
 minutiSessione: 90
 valuta: EUR
 include:
-  - lavorando sul tuo progetto vero
+  - sul tuo progetto
   - le prove di fine scritte insieme
 ---
