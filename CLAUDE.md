@@ -1,16 +1,16 @@
 # sito-ai ([nome])
 
-Sito che insegna a chi non programma a costruire con Claude (claude.ai, poi Cowork, poi Claude Code) e porta al pacchetto 1:1 di Alberto. Decisioni in `SPEC.md`, direzione estetica A in `design/a-fratello.html`. Astro 7, Tailwind 4, Pagefind, Cloudflare Pages.
+Sito che insegna a chi non programma a costruire con Claude (gradini per azione: chiedere, affidare, costruire), con la sezione "Capire" per chi vuole capire cosa ha costruito, e porta al pacchetto 1:1 di Alberto. Decisioni in `SPEC.md`, direzione estetica A in `design/a-fratello.html`. Astro 7, Tailwind 4, Pagefind, Cloudflare Pages.
 
 ## Comandi del pass bar
 - `npm run build`: build Astro e indice Pagefind, deve uscire 0.
-- `npm run check:content`: gate dei contenuti della SPEC. Oggi fallisce, ed è giusto: passa solo con ≥6 lezioni IT (≥2 per gradino), ≥2 casi con link a lezioni esistenti, ≥20 domande e un prezzo numerico. I file con `segnaposto: true` non contano.
+- `npm run check:content`: gate dei contenuti della SPEC. Oggi fallisce, ed è giusto: passa solo con ≥6 lezioni IT (≥2 per gradino), ≥2 casi con link a lezioni esistenti e un prezzo numerico. "Capire" è fuori dal gate. I file con `segnaposto: true` non contano.
 - `npm run check:noindex` (dopo la build): ogni pagina del `dist/` ha il `noindex`. Si toglie solo al lancio, con `SITO_PUBBLICO=true` nel build di Cloudflare.
 - `npm test`: i test del gate dei contenuti.
 
 ## Dove sta cosa
 - Il nome del sito è solo in `src/config/sito.mjs` (`SITO.nome`, oggi `[nome]`).
-- Contenuti in `src/content/<collezione>/<lingua>/`: `lezioni` (campo `gradino`), `casi` (campo `lezioni` con id `it/<slug>`), `domande`, `pacchetto/<lingua>.md` (campo `prezzo`).
+- Contenuti in `src/content/<collezione>/<lingua>/`: `lezioni` (campo `gradino`: `chiedere` | `affidare` | `costruire`), `casi` (campo `lezioni` con id `it/<slug>`), `schede` (sezione Capire, campi `tipo` e `livello`), `pacchetto/<lingua>.md` (campo `prezzo`).
 - Blocchi delle lezioni: `> [!procedura]`, `> [!verifica]` (con `- [ ]`), `> [!errore]` (vedi `src/lib/remark-blocchi.mjs`).
 - Testi dell'interfaccia in `src/i18n/index.ts`. Si popola solo IT; ES ed EN hanno le route.
 
