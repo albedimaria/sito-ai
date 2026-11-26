@@ -38,6 +38,8 @@ esearch\sito-ai-prenotazione.md`.
   - **Regole visive**: la direzione viene dalle refs del cliente, e senza refs ci sono due direzioni con una slide di prova ciascuna; vietati gradienti viola, emoji come icone, tre card centrate, slide di soli elenchi e foto stock, e al massimo due font. Dal deck di un colloquio vengono l'etichetta sopra il titolo, i numeri grandi, il piè di pagina n/N, due toni di fondo con un accento e le note del relatore per intero.
   - I sorgenti delle skill stanno in `skills/` e gli zip si generano in `public/scarica/` alla build. Il caricamento si fa da Customize > Skills > + > Create skill > Upload a skill, e lo zip ha la cartella della skill al primo livello ([Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
 
+- **Lezione sulla migrazione** (richiesta da Alberto il 26/11/2026): come passare a Claude da ChatGPT o Gemini, portandosi dietro memoria, istruzioni e conversazioni. Gradino `chiedere`. La ricerca è in `D:\Personale\freelance\research\sito-ai-migrazione.md`: c'è l'import ufficiale della memoria su tutti i piani, mentre le conversazioni non si importano.
+
 ## Decisioni aperte (da chiudere prima della build)
 - **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
 - **Rifinitura estetica**: la versione mobile del mock A, il corsivo colorato nel titolo (tenerlo o toglierlo), `/frontend-radar` prima della build.
