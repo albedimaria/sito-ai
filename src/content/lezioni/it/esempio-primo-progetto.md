@@ -5,7 +5,7 @@ titolo: Il primo progetto in Claude Code
 descrizione: Lezione di esempio che mostra il formato, con la scheda in testa e i tre tipi di blocco.
 lingua: it
 gradino: costruire
-ordine: 1
+ordine: 9
 tempo: 40 min
 serve: Claude Pro e un terminale
 stato: pubblicato

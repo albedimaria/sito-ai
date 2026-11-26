@@ -6,7 +6,8 @@
   "description": "[nome]: imparare a costruire con Claude, per chi non programma",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node tools/zip-skills.mjs && astro build && pagefind --site dist",
+    "zip:skills": "node tools/zip-skills.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check:content": "node tools/check-content.mjs",
