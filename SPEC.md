@@ -45,6 +45,12 @@ esearch\sito-ai-prenotazione.md`.
 - **Rifinitura estetica**: la versione mobile del mock A, il corsivo colorato nel titolo (tenerlo o toglierlo), `/frontend-radar` prima della build.
 - **Copy**: è la voce di Alberto, nessuna frase inventata.
 
+## Da fare (prove rimandate)
+- Alberto carica `kickoff.zip` e `slide.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
+- Provare gli script di ui-ux-pro-max con l'esecuzione del codice di claude.ai.
+- Trovare il nome esatto del menu di Slides per scaricare in PDF o pptx.
+- Lezione sulla migrazione: provare il prompt di export della memoria su Gemini.
+
 ## Fuori scope v1
 - Simulatore di colloquio a voce (agente ElevenLabs). Il pubblico principale non è più il candidato. Si può ripensare in seguito, per esempio come simulatore di una prima call con un cliente.
 - Contenuti ES ed EN: le route ci sono, i contenuti arrivano dopo il lancio IT.
