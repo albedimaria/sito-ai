@@ -26,7 +26,7 @@ Le conversazioni simulate eseguono gli strumenti dell'agente, e una volta hanno 
 
 ## Il tester
 
-Per non dipendere dalle simulazioni ho costruito Collaudio, un tester che fa telefonate vere all'agente, le registra e incrocia quattro prove: l'audio, la trascrizione, quello che l'agente ha scritto nel database e il giudizio di un modello. Su un agente con dieci difetti inseriti apposta ne ha trovati nove, con zero falsi allarmi su dodici giri senza difetti, a circa un decimo del costo al minuto di uno strumento commerciale.
+Per non dipendere dalle simulazioni ho costruito Collaudio, un tester che telefona all'agente, le registra e incrocia quattro prove: l'audio, la trascrizione, quello che l'agente ha scritto nel database e il giudizio di un modello. Su un agente con dieci difetti inseriti apposta ne ha trovati nove, con zero falsi allarmi su dodici giri senza difetti, a circa un decimo del costo al minuto di uno strumento commerciale.
 
 ## Cosa ho cambiato nel metodo
 
