@@ -18,7 +18,7 @@ Ogni chat nuova con Claude parte senza sapere niente di te, e un second brain è
 - **Le correzioni restano.** Quello che correggi su come Claude lavora finisce nel file `chi-sono.md` e vale in tutte le chat dopo.
 - **Le domande attraversano i progetti.** Dopo qualche settimana puoi chiedere cosa hai già deciso su un tema in un altro progetto, e la risposta arriva dalle tue pagine invece che dalla tua memoria.
 
-Il metodo viene da uno schema di Andrej Karpathy, l'LLM Wiki: l'AI non cerca ogni volta nei documenti grezzi, scrive e tiene aggiornate delle pagine che si accumulano. Io lo uso da giugno 2026 con circa cento pagine e duecento sessioni salvate.
+Il metodo viene da uno schema di Andrej Karpathy, l'LLM Wiki: l'AI scrive e tiene aggiornate delle pagine che si accumulano, e legge quelle al posto dei documenti grezzi. Io lo uso da giugno 2026 con circa cento pagine e duecento sessioni salvate.
 
 ## Com'è fatta la cartella
 
@@ -53,7 +53,7 @@ Le frasi che servono sono tre:
 All'inizio della chat dopo, basta «riprendiamo».
 
 > [!errore]
-> Se `oggi.md` si allunga a ogni salvataggio, dopo qualche settimana Claude impiega metà della chat a leggerlo, quindi va riscritto da capo ogni volta, ed è quello che fa la skill. A me è arrivato a 149 KB prima di accorgermene.
+> Se `oggi.md` si allunga a ogni salvataggio, dopo qualche settimana Claude impiega metà della chat a leggerlo, quindi va riscritto da capo, ed è quello che fa la skill. A me è arrivato a 149 KB prima di accorgermene.
 
 ## Guardarlo
 

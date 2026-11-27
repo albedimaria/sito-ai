@@ -14,7 +14,7 @@ Il lavoro è finito quando ogni controllo della pass bar è stato eseguito e pas
 
 ## Il giro
 
-Scrivi «Usa la skill verifica e costruisci il progetto seguendo la SPEC», e Claude lavora a pezzi piccoli: fa un pezzo, esegue i controlli che quel pezzo tocca, segna cosa passa con la prova e sistema quello che non passa. Tu guardi le prove, non il codice.
+Scrivi «Usa la skill verifica e costruisci il progetto seguendo la SPEC», e Claude lavora a pezzi piccoli: fa un pezzo, esegue i controlli che quel pezzo tocca, segna cosa passa con la prova e sistema quello che non passa. Tu guardi le prove.
 
 ## Le trappole
 
@@ -25,7 +25,7 @@ Scrivi «Usa la skill verifica e costruisci il progetto seguendo la SPEC», e Cl
 > **Le chiavi nel codice.** Una chiave o una password salvata nei file finisce su git e da lì online, quindi va in un file `.env` escluso da git, e se è già finita su git va cambiata nel servizio da cui viene.
 
 > [!errore]
-> **Il sito online diverso da quello sul computer.** Dopo la pubblicazione i controlli vanno rifatti sul link vero, perché la versione online può servire file vecchi o avere impostazioni diverse.
+> **Il sito online diverso da quello sul computer.** Dopo la pubblicazione i controlli vanno rifatti sul link pubblico, perché la versione online può servire file vecchi o avere impostazioni diverse.
 
 ## La review
 

@@ -20,11 +20,11 @@ Gira da solo sul mio computer a orari fissi. Legge Google Calendar, aggiorna un 
 
 ## Cosa è andato storto
 
-I problemi veri non sono stati gli errori, ma i casi in cui il programma sbagliava senza dare errori.
+I problemi più seri sono stati i casi in cui il programma sbagliava senza dare errori.
 
 **Partiva senza vedere niente.** L'attività programmata di Windows girava come utente di sistema, che non ha accesso al desktop, quindi il browser automatico non si apriva, le prenotazioni del mattino non partivano e il programma finiva senza segnalare niente.
 
-**A computer spento perdeva giorni interi.** Windows recupera un'attività saltata una volta sola, non una per ogni giorno perso, quindi dopo più giorni a computer spento le prenotazioni dei giorni in mezzo sparivano in silenzio. Adesso il programma legge dal suo registro l'ultimo giorno fatto e ripassa tutti quelli mancanti.
+**A computer spento perdeva giorni interi.** Windows recupera un solo giorno di un'attività saltata, quindi dopo più giorni a computer spento le prenotazioni dei giorni in mezzo sparivano in silenzio. Adesso il programma legge dal suo registro l'ultimo giorno fatto e ripassa tutti quelli mancanti.
 
 **Il registro diceva «confermato» anche quando non aveva fatto niente.** Se una prenotazione esisteva già, il sito rispondeva che l'orario era occupato e il programma lo contava come un successo, quindi il registro raccontava più lavoro di quello fatto.
 

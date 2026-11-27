@@ -10,7 +10,7 @@ serve: un account Claude, meglio se a pagamento
 stato: bozza
 ---
 
-Ogni lezione del percorso ti dà una skill da scaricare, cioè un file che insegna a Claude come fare un lavoro preciso, e tutte partono dalla stessa skill, il kickoff, che prima di iniziare ti fa le domande giuste una alla volta.
+Ogni lezione del percorso ti dà una skill da scaricare, cioè un file che insegna a Claude come fare un lavoro preciso, e tutte partono dalla stessa skill, il kickoff, che ti fa le domande giuste prima di iniziare.
 
 ## Il piano
 
