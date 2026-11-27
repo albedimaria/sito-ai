@@ -81,5 +81,9 @@ for (const nome of readdirSync(SRC)) {
     data: readFileSync(f),
   }));
   writeFileSync(join(OUT, `${nome}.zip`), zip(entries));
-  console.log(`public/scarica/${nome}.zip (${entries.length} file)`);
+  // Per Claude Code basta il file: le lezioni del gradino costruire danno il link a
+  // /scarica/<nome>/SKILL.md e Claude Code lo installa da solo in ~/.claude/skills/.
+  mkdirSync(join(OUT, nome), { recursive: true });
+  writeFileSync(join(OUT, nome, 'SKILL.md'), readFileSync(join(dir, 'SKILL.md')));
+  console.log(`public/scarica/${nome}.zip (${entries.length} file) + ${nome}/SKILL.md`);
 }

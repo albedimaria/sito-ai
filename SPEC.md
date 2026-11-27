@@ -50,6 +50,7 @@ esearch\sito-ai-anthropic-map.md` §3.
   - Decisioni del 27/11: gradino `affidare`, ordine 4. È una cartella di markdown sul computer (`chi-sono.md`, `oggi.md`, `diario.md`, `indice.md`, `fonti/`, `pagine/`), aperta dall'app desktop di Claude con l'accesso alla cartella, e Obsidian è facoltativo per guardarla. La skill **second-brain** crea la cartella, aggiunge le fonti, risponde e salva la sessione. Tre usi: ripartire da dove eri, le correzioni che restano, le domande fra progetti. La versione con Claude Code e `claude-obsidian` va nel gradino `costruire`.
 
 - **Lezione sulle attività programmate** (intervista del 27/11/2026): gradino `affidare`, ordine 5. Il caso è il triage serale delle offerte di lavoro di Alberto, generalizzato in «ogni sera Claude legge le mail di un tipo e lascia un riassunto». Ci sono tre blocchi errore: computer spento (la soluzione sono le attività nel cloud sui piani a pagamento), la fonte che non si raggiunge (fermarsi e dirlo, mai un riassunto vuoto) e l'attività che agisce da sola (solo leggere e preparare). La skill **attivita** scrive le istruzioni con queste tre regole già dentro.
+- **Lezioni del gradino costruire** (intervista del 27/11/2026): «Il primo progetto nella scheda Code» (ordine 6: app desktop senza terminale, skill **progetto** che scrive `SPEC.md` con la pass bar) e «Verificare e mettere online» (ordine 7: skill **verifica**, con il verde bugiardo, i segreti, il controllo sul link online, la review e l'hosting gratuito). Il caso è questo sito. Per Claude Code non serve lo zip: la build pubblica anche `/scarica/<skill>/SKILL.md` e la lezione fa installare il file a Claude Code. Per claude.ai lo zip resta obbligatorio, perché un `SKILL.md` da solo non si carica ([claude.com/docs/skills/how-to](https://claude.com/docs/skills/how-to)). La versione completa di Alberto (radar, shadcn, `/design`) si cita, non si scarica.
 - **Caso studio: l'invoice agent** (Alberto, 27/11/2026), collegato alla lezione sulle attività programmate. Racconto e numeri da intervistare.
 
 ## Decisioni aperte (da chiudere prima della build)
@@ -62,6 +63,7 @@ esearch\sito-ai-anthropic-map.md` §3.
 - Provare gli script di ui-ux-pro-max con l'esecuzione del codice di claude.ai.
 - Trovare il nome esatto del menu di Slides per scaricare in PDF o pptx.
 - Lezione sulla migrazione: provare il prompt di export della memoria su Gemini.
+- Lezioni costruire: provare che Claude Code installi le skill progetto e verifica dal link, e controllare il nome della scheda Code nell'app.
 - Lezione sulle attività programmate: provare la skill attivita e controllare i nomi «Scheduled» e «New task» e la modalità di approvazione nell'app.
 - Lezione sul second brain: trovare il nome esatto del comando dell'app desktop per dare accesso a una cartella, e provare la skill second-brain su una cartella vera.
 
