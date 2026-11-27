@@ -27,7 +27,8 @@ esearch\sito-ai-prenotazione.md`.
 
 - **Prezzi** (decisi il 24/11/2026, struttura delegata a Claude): due formule, entrambe prenotabili. **Ora singola**: listino €60, lancio €45, per chi vuole un'ora e basta. **Pacchetto da 4 ore**: listino €200 (€50/h), lancio €160 (€40/h), conviene rispetto all'ora singola sia a listino sia al lancio. Sul sito, per entrambe, il listino barrato accanto al prezzo di lancio. La call iniziale da 30' è gratuita, senza sessione di prova. **Gli interventi di Alberto sul progetto del cliente sono a preventivo**, senza tariffa oraria sul sito. Fatturazione mensile come per le lezioni. Il lancio vale per i primi 10 clienti: l'etichetta sul sito lo dice, senza contatori, poi si passa al listino.
 
-- **Priorità delle lezioni** (24/11/2026): **la prima da scrivere è «fare le slide con Claude»**, perché i clienti la chiedono già (un cliente l'ha chiesta il 24/11). Va nel gradino `affidare`: Claude Slides (beta sui piani a pagamento dal 16/09/2026), artifact e skill pptx per il file da scaricare. Le altre lezioni seguono la mappa in `D:\Personalereelanceesearch\sito-ai-anthropic-map.md` §3.
+- **Priorità delle lezioni** (24/11/2026): **la prima da scrivere è «fare le slide con Claude»**, perché i clienti la chiedono già (un cliente l'ha chiesta il 24/11). Va nel gradino `affidare`: Claude Slides (beta sui piani a pagamento dal 16/09/2026), artifact e skill pptx per il file da scaricare. Le altre lezioni seguono la mappa in `D:\Personalereelance
+esearch\sito-ai-anthropic-map.md` §3.
 
 - **Lezione 0 e lezione 1** (intervista del 25/11/2026). La lezione sulle slide non insegna a fare un deck: insegna a usare una **skill per le slide** che si scarica dal sito, come fa Alberto con `/filo-materiale`, cioè dai il materiale e la skill sa già cosa fare.
   - **Lezione 0, «Prerequisiti»** (gradino `chiedere`, ordine 1): piano a pagamento consigliato (il Free funziona ma i limiti interrompono l'intervista), esecuzione del codice attiva, e la skill **kickoff** per claude.ai da installare una volta sola. La kickoff fa le domande una alla volta (scopo, pubblico, materiale, tono con le refs, vincoli, formato, altro) e la richiamano tutte le lezioni dopo. ui-ux-pro-max (MIT) è un prerequisito facoltativo con il link al repo, solo per palette e coppie di font. shadcn no: si usa da terminale in un progetto React, e una slide non ne ha bisogno.
@@ -46,6 +47,7 @@ esearch\sito-ai-prenotazione.md`.
     - la lezione chiude rimandando al second brain. Gradino `chiedere`, ordine 3.
 
 - **Lezione sul second brain** (richiesta da Alberto il 26/11/2026): cos'è, a cosa serve e come si costruisce. La fonte è il vault di Alberto (`D:\Personale\claude\obsidian vault`), che è il suo second brain. Senza nomi di studenti o clienti e senza dati privati.
+  - Decisioni del 27/11: gradino `affidare`, ordine 4. È una cartella di markdown sul computer (`chi-sono.md`, `oggi.md`, `diario.md`, `indice.md`, `fonti/`, `pagine/`), aperta dall'app desktop di Claude con l'accesso alla cartella, e Obsidian è facoltativo per guardarla. La skill **second-brain** crea la cartella, aggiunge le fonti, risponde e salva la sessione. Tre usi: ripartire da dove eri, le correzioni che restano, le domande fra progetti. La versione con Claude Code e `claude-obsidian` va nel gradino `costruire`.
 
 ## Decisioni aperte (da chiudere prima della build)
 - **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
@@ -53,10 +55,11 @@ esearch\sito-ai-prenotazione.md`.
 - **Copy**: è la voce di Alberto, nessuna frase inventata.
 
 ## Da fare (prove rimandate)
-- Alberto carica `kickoff.zip`, `slide.zip` e `profilo.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
+- Alberto carica `kickoff.zip`, `slide.zip`, `profilo.zip` e `second-brain.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
 - Provare gli script di ui-ux-pro-max con l'esecuzione del codice di claude.ai.
 - Trovare il nome esatto del menu di Slides per scaricare in PDF o pptx.
 - Lezione sulla migrazione: provare il prompt di export della memoria su Gemini.
+- Lezione sul second brain: trovare il nome esatto del comando dell'app desktop per dare accesso a una cartella, e provare la skill second-brain su una cartella vera.
 
 ## Fuori scope v1
 - Simulatore di colloquio a voce (agente ElevenLabs). Il pubblico principale non è più il candidato. Si può ripensare in seguito, per esempio come simulatore di una prima call con un cliente.
