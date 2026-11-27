@@ -53,7 +53,7 @@ esearch\sito-ai-prenotazione.md`.
 - **Copy**: è la voce di Alberto, nessuna frase inventata.
 
 ## Da fare (prove rimandate)
-- Alberto carica `kickoff.zip` e `slide.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
+- Alberto carica `kickoff.zip`, `slide.zip` e `profilo.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
 - Provare gli script di ui-ux-pro-max con l'esecuzione del codice di claude.ai.
 - Trovare il nome esatto del menu di Slides per scaricare in PDF o pptx.
 - Lezione sulla migrazione: provare il prompt di export della memoria su Gemini.
