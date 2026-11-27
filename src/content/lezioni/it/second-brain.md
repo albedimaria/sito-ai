@@ -7,7 +7,7 @@ gradino: affidare
 ordine: 4
 tempo: 40 min
 serve: l'app desktop di Claude, la lezione Prima di iniziare, e meglio la lezione sulla migrazione
-stato: bozza
+stato: pubblicato
 ---
 
 Ogni chat nuova con Claude parte senza sapere niente di te, e un second brain è una cartella di file sul tuo computer che Claude legge prima di rispondere e aggiorna quando finisci, così il contesto non va rispiegato e quello che decidi resta.

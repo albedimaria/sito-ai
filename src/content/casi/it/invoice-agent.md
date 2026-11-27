@@ -9,7 +9,7 @@ lezioni:
   - it/attivita-programmate
   - it/verificare-e-pubblicare
 ordine: 1
-stato: bozza
+stato: pubblicato
 ---
 
 Faccio ripetizioni a una trentina di studenti, e a fine mese dovevo ricontare le ore di ognuno, compilare le fatture su Fiscozen e mandarle una per una, quindi con Claude Code ho costruito un programma che ogni giorno legge il calendario, segna le lezioni su Notion, prenota le aule, prepara le fatture e scrive le mail.

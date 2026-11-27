@@ -7,7 +7,7 @@ gradino: chiedere
 ordine: 3
 tempo: 30 min
 serve: la lezione Prima di iniziare e l'accesso all'AI che usavi prima
-stato: bozza
+stato: pubblicato
 ---
 
 Le AI non si passano la memoria fra loro e non esiste ancora uno standard che lo faccia, quindi il modo più solido per cambiare è tenere le tue informazioni in un file tuo, `chi-sono.md`, che incolli dove ti serve e che resta tuo anche se un giorno cambi di nuovo.

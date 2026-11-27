@@ -7,7 +7,7 @@ gradino: costruire
 ordine: 7
 tempo: 60 min
 serve: la lezione Il primo progetto nella scheda Code, con una SPEC approvata
-stato: bozza
+stato: pubblicato
 ---
 
 Il lavoro è finito quando ogni controllo della pass bar è stato eseguito e passa, e la skill **verifica** fa costruire Claude a giri brevi, controllando a ogni giro, finché succede.

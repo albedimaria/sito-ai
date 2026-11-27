@@ -7,7 +7,7 @@ gradino: costruire
 ordine: 6
 tempo: 45 min
 serve: l'app desktop di Claude con un piano a pagamento
-stato: bozza
+stato: pubblicato
 ---
 
 Con Claude Code, Claude non ti dà più un testo da copiare: scrive i file del tuo progetto in una cartella del computer, e per questo prima di farlo partire conviene decidere cosa costruire e scrivere i controlli che diranno quando è finito.

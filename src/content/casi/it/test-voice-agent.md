@@ -9,7 +9,7 @@ lezioni:
   - it/verificare-e-pubblicare
   - it/primo-progetto
 ordine: 2
-stato: bozza
+stato: pubblicato
 ---
 
 Costruisco agenti che rispondono al telefono per conto di aziende, e il problema più grosso è stato capire se funzionano, perché ogni modifica al prompt voleva dire rifare a mano decine di telefonate.

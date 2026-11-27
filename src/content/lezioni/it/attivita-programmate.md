@@ -7,7 +7,7 @@ gradino: affidare
 ordine: 5
 tempo: 30 min
 serve: l'app desktop di Claude e la lezione Prima di iniziare
-stato: bozza
+stato: pubblicato
 ---
 
 Un'attività programmata è un compito che Claude fa da solo a un orario fisso, come leggere le mail arrivate nella giornata e lasciarti un riassunto con le cose urgenti in cima, e il punto della lezione è scriverla in modo che faccia la cosa giusta proprio quando tu non stai guardando.

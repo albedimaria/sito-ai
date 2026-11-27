@@ -7,7 +7,7 @@ gradino: chiedere
 ordine: 1
 tempo: 10 min
 serve: un account Claude, meglio se a pagamento
-stato: bozza
+stato: pubblicato
 ---
 
 Ogni lezione del percorso ti dà una skill da scaricare, cioè un file che insegna a Claude come fare un lavoro preciso, e tutte partono dalla stessa skill, il kickoff, che ti fa le domande giuste prima di iniziare.

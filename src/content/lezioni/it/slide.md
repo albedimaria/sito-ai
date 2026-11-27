@@ -7,7 +7,7 @@ gradino: chiedere
 ordine: 2
 tempo: 20 min
 serve: la lezione Prima di iniziare
-stato: bozza
+stato: pubblicato
 ---
 
 Chiedere a Claude «fammi delle slide» dà slide che sembrano tutte uguali, mentre con la skill di questa lezione Claude prima ti chiede a cosa servono, chi le guarda e che materiale hai, poi ti fa approvare la scaletta e solo dopo le costruisce, con regole precise su testi e grafica.
