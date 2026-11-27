@@ -1,0 +1,47 @@
+---
+# BOZZA dall'intervista del 27/11/2026: il testo va riletto e approvato da Alberto.
+titolo: Le attività programmate
+descrizione: Un lavoro che Claude fa da solo a un orario fisso, per esempio leggere le mail della giornata e lasciarti un riassunto, con le regole che servono perché giri bene anche quando non guardi.
+lingua: it
+gradino: affidare
+ordine: 5
+tempo: 30 min
+serve: l'app desktop di Claude e la lezione Prima di iniziare
+stato: bozza
+---
+
+Un'attività programmata è un compito che Claude fa da solo a un orario fisso, come leggere le mail arrivate nella giornata e lasciarti un riassunto con le cose urgenti in cima, e il punto della lezione è scriverla in modo che faccia la cosa giusta proprio quando tu non stai guardando.
+
+## Il mio caso
+
+Tre sere a settimana alle 19 un'attività legge le mail con le offerte di lavoro, toglie quelle già viste, dà a ognuna un punteggio e mi lascia un riassunto con il CV da usare già scelto. Io leggo e decido dove candidarmi, e l'attività non manda niente.
+
+## Crearla con la skill
+
+La skill **attività** ti fa le domande (cosa deve fare, da dove legge, quando, dove lascia il risultato, cosa conta) e ti scrive le istruzioni da incollare, con le regole di sicurezza già dentro.
+
+> [!procedura]
+> 1. Scarica [attivita.zip](/scarica/attivita.zip) e caricalo come nella lezione Prima di iniziare.
+> 2. In una chat scrivi: «Usa la skill attività: vorrei che ogni [quando] tu [cosa]».
+> 3. Rispondi alle domande e copia le istruzioni che Claude ti scrive.
+> 4. Nella barra laterale apri **Scheduled**, poi **New task**, incolla le istruzioni e scegli la frequenza.
+> 5. Falla girare una volta a mano e controlla il risultato prima di lasciarla andare da sola.
+
+## I tre errori
+
+> [!errore]
+> **Il computer è spento e l'attività salta.** Un'attività che gira sul computer funziona solo con il computer acceso e l'app aperta, e a me è saltata due volte su quattro in un mese. Sui piani Pro, Max e Ultra le attività possono girare nel cloud, anche a computer spento ([Help Center](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
+
+> [!errore]
+> **La fonte non si raggiunge e il riassunto esce vuoto.** Un riassunto vuoto sembra «oggi non è arrivato niente», quindi l'attività deve scrivere in cima che non è riuscita a leggere la fonte invece di consegnare un risultato vuoto che sembra a posto.
+
+> [!errore]
+> **L'attività agisce mentre non ci sei.** Un'attività che manda mail, paga o cancella da sola sbaglia senza che nessuno se ne accorga, quindi le mie attività leggono e preparano, e l'invio resta a me.
+
+> [!verifica]
+> - [ ] L'attività è nella pagina Scheduled con la frequenza giusta.
+> - [ ] Il primo giro a mano ha prodotto il risultato nel posto previsto.
+> - [ ] Hai provato a staccare la fonte (per esempio togliendo l'accesso a una cartella) e l'attività ha scritto che non riusciva a leggerla.
+> - [ ] Le istruzioni dicono che l'attività non manda, non paga e non cancella niente.
+
+Il caso studio sull'invoice agent racconta un'automazione più grande, quella delle mie fatture.

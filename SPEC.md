@@ -49,16 +49,20 @@ esearch\sito-ai-anthropic-map.md` §3.
 - **Lezione sul second brain** (richiesta da Alberto il 26/11/2026): cos'è, a cosa serve e come si costruisce. La fonte è il vault di Alberto (`D:\Personale\claude\obsidian vault`), che è il suo second brain. Senza nomi di studenti o clienti e senza dati privati.
   - Decisioni del 27/11: gradino `affidare`, ordine 4. È una cartella di markdown sul computer (`chi-sono.md`, `oggi.md`, `diario.md`, `indice.md`, `fonti/`, `pagine/`), aperta dall'app desktop di Claude con l'accesso alla cartella, e Obsidian è facoltativo per guardarla. La skill **second-brain** crea la cartella, aggiunge le fonti, risponde e salva la sessione. Tre usi: ripartire da dove eri, le correzioni che restano, le domande fra progetti. La versione con Claude Code e `claude-obsidian` va nel gradino `costruire`.
 
+- **Lezione sulle attività programmate** (intervista del 27/11/2026): gradino `affidare`, ordine 5. Il caso è il triage serale delle offerte di lavoro di Alberto, generalizzato in «ogni sera Claude legge le mail di un tipo e lascia un riassunto». Ci sono tre blocchi errore: computer spento (la soluzione sono le attività nel cloud sui piani a pagamento), la fonte che non si raggiunge (fermarsi e dirlo, mai un riassunto vuoto) e l'attività che agisce da sola (solo leggere e preparare). La skill **attivita** scrive le istruzioni con queste tre regole già dentro.
+- **Caso studio: l'invoice agent** (Alberto, 27/11/2026), collegato alla lezione sulle attività programmate. Racconto e numeri da intervistare.
+
 ## Decisioni aperte (da chiudere prima della build)
 - **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
 - **Rifinitura estetica**: la versione mobile del mock A, il corsivo colorato nel titolo (tenerlo o toglierlo), `/frontend-radar` prima della build.
 - **Copy**: è la voce di Alberto, nessuna frase inventata.
 
 ## Da fare (prove rimandate)
-- Alberto carica `kickoff.zip`, `slide.zip`, `profilo.zip` e `second-brain.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
+- Alberto carica `kickoff.zip`, `slide.zip`, `profilo.zip`, `second-brain.zip` e `attivita.zip` su claude.ai (Customize > Skills: Chrome non può aprire quella pagina), poi Claude fa una chat di prova con materiale finto e controlla che l'intervista parta.
 - Provare gli script di ui-ux-pro-max con l'esecuzione del codice di claude.ai.
 - Trovare il nome esatto del menu di Slides per scaricare in PDF o pptx.
 - Lezione sulla migrazione: provare il prompt di export della memoria su Gemini.
+- Lezione sulle attività programmate: provare la skill attivita e controllare i nomi «Scheduled» e «New task» e la modalità di approvazione nell'app.
 - Lezione sul second brain: trovare il nome esatto del comando dell'app desktop per dare accesso a una cartella, e provare la skill second-brain su una cartella vera.
 
 ## Fuori scope v1
