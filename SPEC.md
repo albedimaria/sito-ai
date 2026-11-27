@@ -39,6 +39,13 @@ esearch\sito-ai-prenotazione.md`.
   - I sorgenti delle skill stanno in `skills/` e gli zip si generano in `public/scarica/` alla build. Il caricamento si fa da Customize > Skills > + > Create skill > Upload a skill, e lo zip ha la cartella della skill al primo livello ([Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
 
 - **Lezione sulla migrazione** (richiesta da Alberto il 26/11/2026): come passare a Claude da ChatGPT o Gemini, portandosi dietro memoria, istruzioni e conversazioni. Gradino `chiedere`. La ricerca è in `D:\Personale\freelance\research\sito-ai-migrazione.md`: c'è l'import ufficiale della memoria su tutti i piani, mentre le conversazioni non si importano.
+  - Decisioni del 27/11 (intervista, la skill scelta da Claude su delega di Alberto):
+    - al centro c'è un **file personale `chi-sono.md`**, tenuto fuori da qualsiasi piattaforma, come ha fatto Alberto portando le istruzioni a Gemini;
+    - la skill **profilo** prende l'export dell'AI di prima, chiede quello che manca e consegna il file; nella lezione c'è anche il modello vuoto;
+    - il file ha tre usi: l'import della memoria di Claude, le istruzioni di un progetto (dove finiscono anche i GPT e le chat importanti riassunte) e le istruzioni di un'altra AI;
+    - la lezione chiude rimandando al second brain. Gradino `chiedere`, ordine 3.
+
+- **Lezione sul second brain** (richiesta da Alberto il 26/11/2026): cos'è, a cosa serve e come si costruisce. La fonte è il vault di Alberto (`D:\Personale\claude\obsidian vault`), che è il suo second brain. Senza nomi di studenti o clienti e senza dati privati.
 
 ## Decisioni aperte (da chiudere prima della build)
 - **Nome e dominio .com.** Le parole singole provate sono tutte prese. Le metafore (telaio, banco di prova, lavagna) sono state scartate da Alberto il 20/11. Il nome lo trova lui, Claude controlla la disponibilità via RDAP.
