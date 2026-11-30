@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "node tools/zip-skills.mjs && astro build && pagefind --site dist",
     "zip:skills": "node tools/zip-skills.mjs",
+    "deploy": "npm run build && npx wrangler@4 deploy",
     "preview": "astro preview",
     "astro": "astro",
     "check:content": "node tools/check-content.mjs",

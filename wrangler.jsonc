@@ -1,0 +1,11 @@
+// Sito statico su Cloudflare Workers (asset statici, nessun codice server).
+// Le Pages classiche dal 11/2026 delegano ai Workers: si pubblica con `npx wrangler deploy`
+// dopo `npm run build`.
+{
+  "name": "sito-ai",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

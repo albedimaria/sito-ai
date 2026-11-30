@@ -2,7 +2,8 @@
 
 Un sito in italiano (poi spagnolo e inglese) che insegna a chi non programma a lavorare con Claude seguendo un metodo: chiedere, affidare un compito, costruire. Ogni lezione dà una skill da scaricare. Nome e dominio sono ancora da scegliere.
 
-- **Stack**: Astro 7, Tailwind 4, content collections, Pagefind, Cloudflare Pages.
+- **Stack**: Astro 7, Tailwind 4, content collections, Pagefind, Cloudflare Workers (asset statici).
+- **Anteprima**: https://sito-ai.ing-albertodimaria.workers.dev, con noindex. Si pubblica con `npm run deploy`.
 - **Contenuti**: `src/content/` (lezioni, casi studio, schede «Capire»), un file markdown per elemento.
 - **Skill**: `skills/<nome>/SKILL.md`. La build crea `/scarica/<nome>.zip` per claude.ai e `/scarica/<nome>/SKILL.md` per Claude Code (`tools/zip-skills.mjs`, senza dipendenze).
 - **Decisioni e pass bar**: `SPEC.md`.
