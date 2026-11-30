@@ -18,4 +18,4 @@ export const SITO = {
  * Cal.com serve solo per le disponibilità, senza pagamento online (SPEC, 24/11/2026).
  * Finché contiene `[utente]` è un segnaposto e `npm run check:content` fallisce.
  */
-export const CAL_URL = 'https://cal.com/[utente]';
+export const CAL_URL = 'https://cal.com/albertodimaria';
