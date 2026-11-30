@@ -13,3 +13,7 @@ shots/
 
 # Gli zip delle skill si generano alla build da skills/.
 public/scarica/
+
+# Screenshot di reference: restano in locale, non nel repo pubblico.
+refs/*.jpg
+refs/*.png
