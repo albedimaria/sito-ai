@@ -61,6 +61,9 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 - Lezione sulla migrazione: provare il prompt di export della memoria su Gemini.
 - Lezioni costruire: provare che Claude Code installi le skill progetto e verifica dal link, e controllare il nome della scheda Code nell'app.
 - Lezione sulle attività programmate: provare la skill attivita e controllare i nomi «Scheduled» e «New task» e la modalità di approvazione nell'app.
+- Lezione Excel: provare la skill foglio sul file di prova (deve trovare i due errori), e controllare l'etichetta «Create and edit files» in Settings > Capabilities sul piano gratuito.
+- Lezione Progetti e memoria: provare la skill istruzioni e controllare le etichette «+ New Project», «Set project instructions», «Use account memory».
+- Ripassare le lezioni già scritte con la regola degli approfondimenti (base gratuita, il resto nei blocchi).
 - Lezione sul second brain: trovare il nome esatto del comando dell'app desktop per dare accesso a una cartella, e provare la skill second-brain su una cartella vera.
 
 ## Lezioni candidate (segnaposto, 04/12/2026)
@@ -74,6 +77,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 **Deciso il 05/12/2026:** al lancio di gennaio escono **Projects e memoria** (chiedere, dopo la migrazione) e **Claude in Excel** (affidare). Dopo il lancio, una ogni due-tre settimane: artifacts, Cowork e Chrome, connettori. Limiti e rischi diventa una scheda «Capire». Il lancio non dipende da queste due lezioni: il gate passa già con le sette pubblicate.
 
 **Lezione Progetti e memoria** (intervista del 05/12/2026, bozza scritta): chiedere, ordine 4 (le lezioni dopo slittano di uno). Esempio guidato «un progetto per un cliente». Punto di Alberto: un lavoro complesso si divide in più chat (una per parte) che possono andare in parallelo, e il progetto dà loro il contesto comune, oltre a tenere ordine. Nei progetti classici le chat non si leggono fra loro (Help Center): il contesto comune sta nel file `stato.md`, che si aggiorna a fine chat. Caso di Alberto: questo sito e filoconduttore, organizzati con una chat che coordina e una per parte. Skill **istruzioni**: domande, istruzioni del progetto, `stato.md`, elenco delle chat con il primo messaggio.
+
+**Lezione Claude e i fogli Excel** (05/12/2026, carta bianca di Alberto, che non ha mai usato la funzione: la rilegge online): affidare, ordine 6 (le lezioni dopo slittano di uno). Base gratuita: il file caricato in chat (Create and edit files, 30 MB). Approfondimento a pagamento: il componente aggiuntivo Claude for Microsoft 365 (Pro, Max, Team, Enterprise; web, Windows M365, Mac). Nessun caso personale, perché Alberto non lo usa: al suo posto il file di prova `public/esempi/vendite-esempio.xlsx` (dati inventati, generato da `tools/esempio-excel.py`) con due errori piantati: il totale di marzo nel Riepilogo si ferma quattro righe prima, e una riga con prezzo 0 dà `#DIV/0!` nel margine. Skill **foglio**: mappa del file, celle citate, secondo calcolo, formule nella lingua di Excel, modifiche dopo il sì.
 
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
