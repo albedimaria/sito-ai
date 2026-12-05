@@ -63,6 +63,14 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 - Lezione sulle attività programmate: provare la skill attivita e controllare i nomi «Scheduled» e «New task» e la modalità di approvazione nell'app.
 - Lezione sul second brain: trovare il nome esatto del comando dell'app desktop per dare accesso a una cartella, e provare la skill second-brain su una cartella vera.
 
+## Lezioni candidate (segnaposto, 04/12/2026)
+Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'indice di una guida generica su Claude: da lì si prende solo la lista degli argomenti, mai testi o struttura. Ordine, gradino e skill di ognuna si decidono con Alberto in un'intervista come quella delle lezioni già scritte, e prima di scrivere si controllano nomi e menu sulla documentazione ufficiale.
+- **Projects e memoria**: quando aprire un progetto invece di una chat, istruzioni e file del progetto, cosa ricorda la memoria. Gradino da decidere (chiedere o affidare). Si collega alla lezione sulla migrazione e al file `chi-sono.md`.
+- **Artifacts e documenti lunghi**: pagine, documenti e strumenti piccoli fatti in chat, da condividere con un link. Gradino chiedere.
+- **Cowork, Claude in Chrome e Claude in Excel**: Claude che lavora sul desktop, nel browser e nei fogli di calcolo. Gradino affidare. Da decidere se è una lezione o tre: Excel da sola potrebbe interessare molto a chi lavora in ufficio.
+- **Connettori e MCP per chi non programma**: collegare Claude a posta, calendario e documenti, e cosa può vedere una volta collegato. Gradino affidare.
+- **Limiti e rischi**: cosa non affidare a Claude, privacy dei dati, controllare prima di inviare o pubblicare. Gradino da decidere, forse una scheda «Capire» invece di una lezione.
+
 ## Fuori scope v1
 - Simulatore di colloquio a voce (agente ElevenLabs). Il pubblico principale non è più il candidato. Si può ripensare in seguito, per esempio come simulatore di una prima call con un cliente.
 - Contenuti ES ed EN: le route ci sono, i contenuti arrivano dopo il lancio IT.
