@@ -71,6 +71,12 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 - **Connettori e MCP per chi non programma**: collegare Claude a posta, calendario e documenti, e cosa può vedere una volta collegato. Gradino affidare.
 - **Limiti e rischi**: cosa non affidare a Claude, privacy dei dati, controllare prima di inviare o pubblicare. Gradino da decidere, forse una scheda «Capire» invece di una lezione.
 
+**Deciso il 05/12/2026:** al lancio di gennaio escono **Projects e memoria** (chiedere, dopo la migrazione) e **Claude in Excel** (affidare). Dopo il lancio, una ogni due-tre settimane: artifacts, Cowork e Chrome, connettori. Limiti e rischi diventa una scheda «Capire». Il lancio non dipende da queste due lezioni: il gate passa già con le sette pubblicate.
+
+**Lezione Progetti e memoria** (intervista del 05/12/2026, bozza scritta): chiedere, ordine 4 (le lezioni dopo slittano di uno). Esempio guidato «un progetto per un cliente». Punto di Alberto: un lavoro complesso si divide in più chat (una per parte) che possono andare in parallelo, e il progetto dà loro il contesto comune, oltre a tenere ordine. Nei progetti classici le chat non si leggono fra loro (Help Center): il contesto comune sta nel file `stato.md`, che si aggiorna a fine chat. Caso di Alberto: questo sito e filoconduttore, organizzati con una chat che coordina e una per parte. Skill **istruzioni**: domande, istruzioni del progetto, `stato.md`, elenco delle chat con il primo messaggio.
+
+**Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
+
 ## Fuori scope v1
 - Simulatore di colloquio a voce (agente ElevenLabs). Il pubblico principale non è più il candidato. Si può ripensare in seguito, per esempio come simulatore di una prima call con un cliente.
 - Contenuti ES ed EN: le route ci sono, i contenuti arrivano dopo il lancio IT.

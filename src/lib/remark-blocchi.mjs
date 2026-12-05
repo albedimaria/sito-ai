@@ -10,15 +10,22 @@
  * Il plugin trasforma la citazione in <div class="blk blk-<tipo>"> e mette l'etichetta
  * in uno <span class="eyebrow"> che il CSS appoggia sul bordo. Un tipo sconosciuto
  * resta una citazione normale.
+ *
+ * Negli approfondimenti il testo sulla stessa riga del tipo, se c'è, sostituisce
+ * l'etichetta, così il blocco dice a chi è rivolto:
+ *
+ *   > [!approfondimento] Con un piano a pagamento
+ *   > Nella versione nuova dei progetti…
  */
 const ETICHETTE = {
   procedura: 'procedura',
   verifica: 'le prove di fine',
   errore: 'errore tipico',
   nota: 'nota',
+  approfondimento: 'approfondimento',
 };
 
-const RE = /^\[!([a-z]+)\]\s*/;
+const RE = /^\[!([a-z]+)\][ \t]*/;
 
 function trasforma(nodo) {
   if (nodo.type !== 'blockquote') return;
@@ -29,7 +36,17 @@ function trasforma(nodo) {
   if (!m || !(m[1] in ETICHETTE)) return;
   const tipo = m[1];
 
-  testo.value = testo.value.slice(m[0].length).replace(/^\n/, '');
+  let resto = testo.value.slice(m[0].length);
+  let etichetta = ETICHETTE[tipo];
+  if (tipo === 'approfondimento') {
+    const fine = resto.indexOf('\n');
+    const riga = (fine === -1 ? resto : resto.slice(0, fine)).trim();
+    if (riga) {
+      etichetta = riga;
+      resto = fine === -1 ? '' : resto.slice(fine);
+    }
+  }
+  testo.value = resto.replace(/^\n/, '');
   if (!testo.value) primo.children.shift();
   if (primo.children.length === 0) nodo.children.shift();
 
@@ -37,7 +54,7 @@ function trasforma(nodo) {
   nodo.children.unshift({
     type: 'paragraph',
     data: { hName: 'span', hProperties: { className: ['eyebrow'] } },
-    children: [{ type: 'text', value: ETICHETTE[tipo] }],
+    children: [{ type: 'text', value: etichetta }],
   });
 }
 
