@@ -48,6 +48,12 @@ Cerca prima se esiste già pronto, dimmi cosa installi e da dove, poi adattalo a
 > [!errore]
 > Un componente installato e lasciato com'è ha l'aspetto della libreria, cioè di mille altri siti, quindi va sempre adattato: i colori, i font e gli angoli si impostano una volta nel tema del progetto, prendendoli da `DIREZIONE.md`.
 
+> [!esercizio]
+> Nel tuo progetto scegli un pezzo dell'interfaccia che Claude avrebbe scritto da zero, come un menu, un modulo o una finestra che si apre, e fallo installare già pronto con la skill componenti.
+> - Chiedi a Claude da quale libreria viene e perché ha scelto quella.
+> - Controlla che usi i colori e i font di `DIREZIONE.md`.
+> - Provalo con la tastiera e sul telefono prima di tenerlo.
+
 > [!verifica]
 > - [ ] Per ogni pezzo dell'interfaccia sai da quale libreria viene, o perché è stato scritto da zero.
 > - [ ] I componenti usano i colori e i font di `DIREZIONE.md`.

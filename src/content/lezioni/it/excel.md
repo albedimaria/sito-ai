@@ -60,6 +60,12 @@ Un foglio con dati di clienti, stipendi o dati sanitari passa da un servizio est
 >
 > La cronologia delle conversazioni resta salvata nel browser, legata al file, e non passa da un computer all'altro. Anthropic stessa sconsiglia di usarlo senza ricontrollare per i documenti finali da consegnare e per i conti che devono essere certificati ([documentazione](https://claude.com/docs/office-agents/excel)).
 
+> [!esercizio]
+> Prendi un foglio Excel che usi nel tuo lavoro, o una copia senza dati personali, e fallo leggere a Claude con la skill foglio.
+> - Chiedi prima la mappa del file e controlla che corrisponda a come lo usi tu.
+> - Fagli cercare gli errori e controlla ogni cella che ti indica.
+> - Chiedi una formula che ti manca da tempo e provala nel tuo Excel prima di tenerla.
+
 > [!verifica]
 > - [ ] Claude ha descritto il file prima di rispondere.
 > - [ ] Ogni numero nella risposta ha accanto la sua cella.

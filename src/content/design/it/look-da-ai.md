@@ -51,6 +51,12 @@ Trova i default da AI e scrivimi il prompt per la prossima versione.
 
 La lista dei divieti toglie il look da template, ma la direzione deve venire da qualcosa che ti piace: siti che ammiri, anche fuori dal tuo settore, e se vuoi capire perché una pagina funziona, un buon libro di design. Come raccogliere le reference e ricavarne i colori e i font è l'argomento della prossima lezione della sezione.
 
+> [!esercizio]
+> Prendi una pagina che hai fatto con Claude, o fanne una al volo per un'attività tua, e passala alla skill occhio.
+> - Scrivi un prompt che nomina uno per uno i default che ha trovato.
+> - Rifai la pagina con quel prompt e confronta le due versioni affiancate.
+> - Se puoi, prova lo stesso prompt con un modello diverso e guarda cosa cambia.
+
 > [!verifica]
 > - [ ] La skill ti ha elencato i default presenti, ognuno con dove si vede.
 > - [ ] Il prompt nomina i default uno per uno, senza dire solo «evita il look da AI».

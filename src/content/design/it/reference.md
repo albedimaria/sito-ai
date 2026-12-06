@@ -50,6 +50,12 @@ Per questo sito ho provato due direzioni. Per la seconda ho preso come reference
 > [!approfondimento] Con Claude Code: i valori esatti
 > Uno screenshot dà i colori a occhio. Con Claude Code puoi leggere i valori esatti dal codice di un sito con [dembrandt](https://github.com/dembrandt/dembrandt), uno strumento gratuito che estrae colori, font, spaziature e ombre e li salva come design token. Si collega a Claude Code con il comando `claude mcp add --transport stdio dembrandt -- npx -y dembrandt mcp`, e da lì basta chiedere a Claude di leggere i token di un indirizzo e aggiungerli a `NOTES.md`.
 
+> [!esercizio]
+> Raccogli le reference per un sito o una pagina che vuoi fare, e passale alla skill reference per ricavarne il file `NOTES.md`.
+> - Cerca almeno tre reference fuori dal tuo settore, come una rivista, un'etichetta o un'app che usi ogni giorno.
+> - Per ognuna scrivi cosa ti piace in una riga, prima di chiedere i valori a Claude.
+> - Tieni gli screenshot nella cartella `refs/` del progetto, insieme a `NOTES.md`.
+
 > [!verifica]
 > - [ ] Hai almeno sei reference, e tre sono fuori dal tuo settore.
 > - [ ] `NOTES.md` ha per ogni reference i valori, i pattern e cosa prendere.

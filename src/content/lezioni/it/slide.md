@@ -50,6 +50,12 @@ Gli spazi che non sai riempire lasciali vuoti: la skill te li chiede.
 
 Le correzioni si chiedono slide per slide, indicando il numero, così Claude non rifà quelle che hai già approvato.
 
+> [!esercizio]
+> Prendi una presentazione che devi fare nelle prossime settimane, per il lavoro, un esame o un incontro, e costruiscila con la skill slide partendo dal tuo materiale.
+> - Carica tutto quello che hai, anche appunti sparsi, e lascia che la skill ti proponga la scaletta.
+> - Se hai due o tre slide che ti piacciono, anche di altri, caricale come riferimento per il tono.
+> - Prima di scaricarla riempi gli spazi `[__]` che Claude ha lasciato e provala ad alta voce.
+
 > [!verifica]
 > - [ ] Claude ti ha fatto le domande una alla volta e ti ha mostrato il riassunto.
 > - [ ] Hai approvato la scaletta prima che costruisse.

@@ -58,6 +58,12 @@ Ogni progetto ha una memoria sua, separata da quella degli altri progetti, e Cla
 > [!approfondimento] Se hai la versione nuova dei progetti
 > Su Pro, Max e Ultra sta arrivando a scaglioni una versione nuova dei progetti, in beta: il progetto diventa una conversazione che coordina, tu descrivi il lavoro e Claude lo divide da solo in più thread che lavorano in parallelo nel cloud, anche a computer chiuso. È il metodo di questa lezione fatto da Claude, con il file di stato e le chat separate gestiti in automatico. Si apre da **Projects** nella scheda Code dell'app desktop o su claude.ai/code, con **New project** e l'interruttore **Project coordinator** acceso, e le istruzioni stanno in **Project settings > Memory > Project instructions**. I thread in parallelo consumano il piano più in fretta, e per ora i progetti nuovi non si possono condividere ([Help Center](https://support.claude.com/en/articles/9517075-what-are-projects), [documentazione](https://code.claude.com/docs/en/claude-projects)).
 
+> [!esercizio]
+> Scegli un lavoro che ti porterà via più di qualche giorno, come un cliente, un esame o un trasloco, e aprigli un progetto con la skill istruzioni.
+> - Dividi il lavoro in due o tre parti e apri una chat per ognuna, con un nome che la riconosce.
+> - A fine giornata scrivi «aggiornamento» nella chat su cui hai lavorato e sostituisci `stato.md`.
+> - Dopo qualche giorno apri una chat nuova e controlla che Claude sappia dove sei rimasto.
+
 > [!verifica]
 > - [ ] Il progetto ha le istruzioni e, tra i file, `stato.md` e il materiale.
 > - [ ] Hai una chat per ogni parte del lavoro, con un nome che la riconosce.

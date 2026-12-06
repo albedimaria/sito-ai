@@ -50,6 +50,12 @@ Il materiale resta del suo autore, quindi una skill come questa è per uso perso
 >
 > Scaricare in automatico da Instagram, o da altre piattaforme, va contro i loro termini di servizio: si fa a proprio rischio, per uso personale, e mai per ripubblicare i contenuti.
 
+> [!esercizio]
+> Scegli un libro, un corso o una persona di cui segui il metodo, e trasforma il materiale in una skill con la skill distilla.
+> - Parti da poco materiale, per esempio tre capitoli o dieci video, e allarga dopo.
+> - Controlla che ogni principio abbia la sua fonte e togli quelli che non riconosci.
+> - Prova la skill su un problema tuo e confronta la risposta con quella che ti darebbe la fonte.
+
 > [!verifica]
 > - [ ] La skill nuova compare in **Customize > Skills**, accesa.
 > - [ ] Ogni principio in `principi.md` ha la sua fonte.

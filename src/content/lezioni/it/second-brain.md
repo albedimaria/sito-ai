@@ -61,6 +61,12 @@ La cartella è fatta di file di testo che si aprono con qualsiasi programma. Se 
 
 Visto che la cartella è sul tuo computer, il backup lo fai tu: basta metterla dentro una cartella sincronizzata, come OneDrive, Google Drive o iCloud.
 
+> [!esercizio]
+> Crea il tuo second brain con la skill second-brain e dagli in pasto le fonti di un argomento che ti interessa, come il tuo lavoro, un corso che segui o un progetto personale.
+> - Comincia da tre o quattro fonti e guarda quali pagine crea Claude.
+> - Usalo per una settimana, chiudendo le sessioni con il salvataggio.
+> - Alla fine fagli una domanda che mette insieme due fonti diverse e controlla da dove prende la risposta.
+
 > [!verifica]
 > - [ ] La cartella ha `chi-sono.md`, `oggi.md`, `diario.md`, `indice.md`, `fonti/` e `pagine/`.
 > - [ ] Hai aggiunto una fonte e Claude ha creato almeno una pagina.

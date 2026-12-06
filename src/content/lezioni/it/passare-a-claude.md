@@ -63,6 +63,12 @@ Se preferisci scriverlo a mano, questo è il modello:
 
 <!-- Da verificare: Gemini importa anche le chat, ma secondo TechRadar non nello Spazio economico europeo. Se è confermato sulla pagina di Google, aggiungere una riga. -->
 
+> [!esercizio]
+> Scrivi il tuo `chi-sono.md` con la skill profilo, anche se non arrivi da un'altra AI, e usalo per una settimana nelle chat che fai.
+> - Parti dalle cose che ti trovi a rispiegare più spesso, come il tuo lavoro, il tono che vuoi e cosa non vuoi nelle risposte.
+> - Quando una risposta non ti piace, aggiungi al file la regola che l'avrebbe evitata.
+> - Salva il file fuori da Claude, in una cartella tua, così lo porti dove vuoi.
+
 > [!verifica]
 > - [ ] Hai `chi-sono.md` salvato sul tuo computer.
 > - [ ] Le voci della memoria di Claude corrispondono al file.

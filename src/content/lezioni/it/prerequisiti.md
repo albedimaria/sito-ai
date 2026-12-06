@@ -59,6 +59,12 @@ Se non sei sicuro dei modelli disponibili oggi, dimmelo e ti scrivo io quelli ch
 
 [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) è una raccolta di skill gratuita, con licenza MIT, che contiene palette e coppie di font già provate: le skill del percorso la usano se c'è, e funzionano anche senza.
 
+> [!esercizio]
+> Pensa a una cosa che devi preparare nei prossimi giorni, come una mail importante, un piano o un testo da consegnare, e falla partire con la skill kickoff invece di scrivere subito la richiesta.
+> - Rispondi alle domande con il materiale che hai già, anche se è disordinato.
+> - Alla fine chiedi a Claude quale modello conviene per quel lavoro e prova la differenza.
+> - Tieni il riassunto che ti mostra la kickoff, perché ti serve per le richieste dopo.
+
 > [!verifica]
 > - [ ] L'esecuzione del codice è attiva.
 > - [ ] **kickoff** è nella lista delle skill, acceso.

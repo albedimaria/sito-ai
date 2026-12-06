@@ -41,6 +41,12 @@ Per un sito statico bastano [Cloudflare Pages](https://pages.cloudflare.com) o [
 > 3. Dai il «vai» per la pubblicazione.
 > 4. Controlla che Claude rifaccia la pass bar sul link online.
 
+> [!esercizio]
+> Porta online il progetto della lezione prima, o un altro piccolo progetto tuo, seguendo la skill verifica fino al link pubblico.
+> - Prova almeno un controllo rompendo apposta qualcosa, per vedere che se ne accorge.
+> - Prima di pubblicare chiedi a Claude di cercare chiavi e password nei file.
+> - Apri il link dal telefono e da un altro computer, e passa di nuovo la pass bar da lì.
+
 > [!verifica]
 > - [ ] Ogni riga della pass bar è spuntata con la sua prova.
 > - [ ] Almeno un controllo è stato provato rompendo qualcosa apposta.

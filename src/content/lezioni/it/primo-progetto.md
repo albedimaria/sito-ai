@@ -47,6 +47,12 @@ La pass bar è l'elenco dei controlli che dicono quando il lavoro è finito, scr
 
 Questo sito è partito così: tre giorni di domande, poi una SPEC con le decisioni (a chi parla, le lingue, l'offerta, i prezzi) e una pass bar. Una delle righe dice che deve esserci un controllo automatico che fallisce se mancano le lezioni o i casi studio, e che con zero lezioni deve fallire invece di dare verde. Il codice è venuto dopo.
 
+> [!esercizio]
+> Pensa a un piccolo strumento o a una pagina che ti servirebbe, come un sito con i tuoi lavori o una pagina con gli orari della tua attività, e scrivi la sua `SPEC.md` con la skill progetto.
+> - Tieni la prima versione piccola, quella che puoi finire in un pomeriggio.
+> - Per ogni riga della pass bar chiediti come la controlleresti tu, senza leggere il codice.
+> - Approva la SPEC solo quando sai dire in una frase cosa farà la prima versione.
+
 > [!verifica]
 > - [ ] Le skill **progetto** e **verifica** compaiono quando chiedi a Claude Code quali skill ha.
 > - [ ] Nella cartella del progetto c'è `SPEC.md` con l'obiettivo, le decisioni e la pass bar.

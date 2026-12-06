@@ -51,6 +51,12 @@ Sui miei siti la correzione che faccio più spesso è il testo piccolo e grigio 
 
 Se una correzione rispetta la soglia ma rovina la direzione, per esempio un colore che diventa più scuro e perde carattere, chiedi a Claude un'alternativa che vada bene per entrambe le cose, invece di scegliere in silenzio una delle due.
 
+> [!esercizio]
+> Prima di pubblicare una pagina tua passala alla skill controlli, su desktop e a 375 px.
+> - Correggi i problemi che si misurano, come il contrasto e la dimensione dei testi.
+> - Rifai le misure dopo le correzioni.
+> - Se lasci un problema, scrivi il motivo nella tabella.
+
 > [!verifica]
 > - [ ] Hai la tabella dei controlli con i valori misurati, su desktop e a 375 px.
 > - [ ] Ogni problema trovato è stato corretto o lasciato con un motivo.

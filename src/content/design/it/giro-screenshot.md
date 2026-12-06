@@ -51,6 +51,12 @@ Mentre scrivevo la prima lezione di questa sezione, Claude ha guardato la home d
 > [!approfondimento] Con Claude Code
 > Nell'app desktop Claude Code ha un browser di anteprima: avvia il sito, fa gli screenshot da solo su desktop e su telefono e li confronta con i file in `refs/`, quindi il giro non richiede che tu faccia gli screenshot a mano. Chiedigli anche di misurare gli allineamenti invece di giudicarli a occhio, perché un elemento spostato di pochi pixel in uno screenshot non si vede.
 
+> [!esercizio]
+> Prendi una pagina del tuo progetto e fai tre giri con la skill giro, cambiando una cosa sola per giro.
+> - Scegli per ogni giro la lente che ti sembra più lontana dalle reference.
+> - Tieni gli screenshot prima e dopo affiancati, così vedi cosa è migliorato.
+> - Fermati quando quello che resta da cambiare è una scelta tua.
+
 > [!verifica]
 > - [ ] Ogni giro ha uno screenshot prima e uno dopo, affiancati.
 > - [ ] Ogni giro ha cambiato una cosa sola, e sai quale.

@@ -47,6 +47,12 @@ Per questo sito Claude mi ha proposto due direzioni: una vicina al mio sito di a
 > [!approfondimento] Con Claude Code
 > Quando la direzione è scelta, in Claude Design il pulsante **Export** in alto a destra ha **Handoff to Claude Code**, che manda il design a Claude Code sul tuo computer o sul web. In Claude Code puoi anche chiedere le direzioni direttamente con il comando `/design`, e con `DIREZIONE.md` nella cartella ogni sessione parte dagli stessi valori.
 
+> [!esercizio]
+> Partendo dalle tue reference, fatti proporre due o tre direzioni con la skill direzioni per la pagina principale del tuo progetto.
+> - Chiedi che le pagine di prova usino il tuo testo e le tue immagini.
+> - Guardale affiancate anche sul telefono prima di scegliere.
+> - Scrivi in `DIREZIONE.md` cosa prendi da ognuna, anche se ne scegli una sola.
+
 > [!verifica]
 > - [ ] Le direzioni cambiano tipografia, colore e composizione, non solo il colore.
 > - [ ] Le pagine di prova usano il tuo testo.

@@ -38,6 +38,12 @@ La skill **attività** ti fa le domande (cosa deve fare, da dove legge, quando, 
 > [!errore]
 > **L'attività agisce mentre non ci sei.** Un'attività che manda mail, paga o cancella da sola sbaglia senza che nessuno se ne accorga, quindi le mie attività leggono e preparano, e l'invio resta a me.
 
+> [!esercizio]
+> Pensa a una cosa che controlli a mano tutti i giorni o tutte le settimane, come una casella di posta, una cartella condivisa o una pagina che si aggiorna, e trasformala in un'attività programmata con la skill attività.
+> - Fai leggere e preparare all'attività, e tieni per te l'invio o la decisione.
+> - Falla girare una volta a mano e correggi le istruzioni finché il risultato ti serve.
+> - Per la prima settimana controlla tutti i risultati, poi solo quando qualcosa non torna.
+
 > [!verifica]
 > - [ ] L'attività è nella pagina Scheduled con la frequenza giusta.
 > - [ ] Il primo giro a mano ha prodotto il risultato nel posto previsto.
