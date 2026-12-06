@@ -63,7 +63,7 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 - Lezione sulle attività programmate: provare la skill attivita e controllare i nomi «Scheduled» e «New task» e la modalità di approvazione nell'app.
 - Lezione Excel: provare la skill foglio sul file di prova (deve trovare i due errori), e controllare l'etichetta «Create and edit files» in Settings > Capabilities sul piano gratuito.
 - Lezione Progetti e memoria: provare la skill istruzioni e controllare le etichette «+ New Project», «Set project instructions», «Use account memory».
-- Ripassare le lezioni già scritte con la regola degli approfondimenti (base gratuita, il resto nei blocchi).
+- ~~Ripassare le lezioni già scritte con la regola degli approfondimenti~~ fatto il 06/12/2026: le attività programmate dichiarano in testa il piano a pagamento (solo da Pro in su), e l'errore del computer spento è aggiornato alle attività che ora girano nel cloud. Corrette le etichette in **Settings > Capabilities** e **Settings > Your Claude**. Da controllare nell'app: l'etichetta «Create and edit files».
 - Lezione sul second brain: trovare il nome esatto del comando dell'app desktop per dare accesso a una cartella, e provare la skill second-brain su una cartella vera.
 
 ## Lezioni candidate (segnaposto, 04/12/2026)
