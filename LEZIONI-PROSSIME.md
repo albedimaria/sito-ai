@@ -15,7 +15,7 @@ In italiano (ricerca del 06/12/2026, sui risultati di ricerca, senza aprire le p
 Udemy, Datazen e Codefinity sono a pagamento o vendono un corso. La scaletta è quella di Claude 101 per tutti. Nessuno lega le lezioni a progetti veri di chi insegna, e nessuno ha un giro dell'app con le immagini annotate. Claude 101 ufficiale non esiste in italiano.
 
 ## In corso
-- **Sessioni in parallelo** (costruire, a pagamento): la chat Lezioni sta facendo le verifiche e l'intervista.
+- **Il giro dell'app**: la chat Lezioni chiede ad Alberto da quale account fare gli screenshot.
 
 ## Coda
 

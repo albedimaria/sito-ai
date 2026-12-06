@@ -110,6 +110,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Lezione parlare-invece-di-scrivere** (intervista del 06/12/2026): «Parlare a Claude invece di scrivere», gradino chiedere, ordine 6, dopo artifacts; le lezioni da 6 in su scalano di uno. Base gratuita: la dettatura con l'icona del microfono, con Claude che risponde per scritto, come fa Alberto. La modalità vocale (onda sonora, tutti i piani, verificata sul Help Center) ha una sezione corta, e /voice di Claude Code va in approfondimento. Niente skill. Da controllare nell'app: l'icona del microfono su desktop e web.
 
+**Lezione sessioni-in-parallelo** (intervista del 06/12/2026): «Più sessioni insieme, con una che fa da PM», gradino costruire, ordine 17, app-fai-da-te passa a 18. A pagamento: serve l'app desktop con più sessioni di Claude Code (+ New, Worktree, Open in > Split view, messaggi fra sessioni, verificati su code.claude.com). Skill sottochat: decide se conviene dividere, propone i ruoli con il perimetro dei file, scrive i brief. Caso: questo sito (PM, lezioni, stile), con filoconduttore e la finale IHL in una riga. Errori dai fatti del progetto: il push che porta su i commit delle altre chat, il messaggio fermo per le modalità di permesso diverse.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
