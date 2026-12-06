@@ -116,6 +116,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Lezione chiedere-bene** (voce 3 della coda, intervista del 06/12/2026): «Chiedere bene, dalla prima conversazione», gradino chiedere, ordine 3; le lezioni da 3 in su scalano di uno. Contenuto: a chi serve e com'è fatto, l'esempio, farsi fare le domande una per messaggio con una proposta (il metodo delle interviste del sito, caso confermato da Alberto), correggere nella stessa chat, quando aprirne una nuova. Niente struttura 4D di Anthropic. Niente skill.
 
+**Lezione quando-finiscono-i-messaggi** (voce 4 della coda, intervista del 06/12/2026): «Quando finiscono i messaggi», gradino chiedere, ordine 4; le lezioni da 4 in su scalano di uno. Contenuto: limite di utilizzo contro lunghezza della chat, cosa consuma (chat lunghe, file pesanti, modello, strumenti accesi), un solo limite per tutte le superfici, chat nuova da un riassunto, progetti. Numeri datati al 06/12/2026 con il link all'Help Center in italiano (11647753 e 8114491 per il gratuito). Impostazioni > Utilizzo, sforzo e crediti di utilizzo in approfondimento per i piani a pagamento. Caso: la chat PM che gira un salvataggio a dieci sottochat e finisce il limite di cinque ore in tre minuti. Niente skill.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
