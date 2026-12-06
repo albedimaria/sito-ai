@@ -46,7 +46,7 @@ Guardala con le lenti, dimmi cosa non va e fai solo la mossa più importante, po
 
 ## Il mio caso
 
-Mentre scrivevo la prima lezione di questa sezione, Claude ha guardato la home del sito con la lente dei segni da AI e ha notato che il titolo aveva una parola in corsivo colorato, uno dei default elencati nella lezione. Abbiamo cambiato il titolo e l'abbiamo messo in un colore solo, mentre le etichette in maiuscolo spaziato, l'altro default che aveva trovato, sono rimaste perché fanno parte dello stile del mio sito di appunti.
+Mentre scrivevo la prima lezione di questa sezione, Claude ha guardato la home del sito con la lente dei segni da AI e ha notato che il titolo aveva una parola in corsivo colorato, uno dei default elencati nella lezione. Abbiamo cambiato il titolo e l'abbiamo messo in un colore solo, e nel giro dopo sono andati via anche gli altri segni da interfaccia generata, come le etichette in maiuscolo spaziato e le frecce nei bottoni.
 
 > [!approfondimento] Con Claude Code
 > Nell'app desktop Claude Code ha un browser di anteprima: avvia il sito, fa gli screenshot da solo su desktop e su telefono e li confronta con i file in `refs/`, quindi il giro non richiede che tu faccia gli screenshot a mano. Chiedigli anche di misurare gli allineamenti invece di giudicarli a occhio, perché un elemento spostato di pochi pixel in uno screenshot non si vede.
