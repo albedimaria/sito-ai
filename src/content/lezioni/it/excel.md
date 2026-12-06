@@ -4,7 +4,7 @@ titolo: Claude e i fogli Excel
 descrizione: Caricare un foglio Excel in chat per capirlo, trovare gli errori e scrivere le formule, e con un piano a pagamento lavorare con Claude direttamente dentro Excel.
 lingua: it
 gradino: affidare
-ordine: 7
+ordine: 8
 tempo: 30 min
 serve: la lezione Prima di iniziare; per Claude dentro Excel, un piano a pagamento e Microsoft 365
 stato: pubblicato
