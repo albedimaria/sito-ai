@@ -55,4 +55,7 @@ Fonti: gli screenshot del 06/12/2026 da un account Max con l'interfaccia in ital
 | **+**, **+ Crea competenza**, **Carica una competenza** | +, + Create skill, Upload a skill | Personalizza > Competenze | tutti | Help Center IT |
 | **Nuovo progetto** | da confermare | pagina Progetti, in alto a destra | tutti | screenshot |
 
-Nota: in italiano le skill si chiamano **competenze**. Nel sito si continua a dire skill, con «competenze» tra parentesi dove si parla dei menu.
+## La regola (approvata da Alberto, 06/12/2026)
+
+- Nei percorsi dei menu si scrive il nome dell'app in italiano, in grassetto: **Personalizza > Competenze**, **Impostazioni > Capacità**. La prima volta in ogni lezione si aggiunge l'inglese tra parentesi, poi solo l'italiano.
+- Nel testo resta «skill». La prima volta che compare in ogni lezione si dice che nell'app si chiamano competenze.
