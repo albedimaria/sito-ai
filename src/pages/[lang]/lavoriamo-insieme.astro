@@ -15,7 +15,6 @@ const Content = p ? (await render(p)).Content : null;
 
 <Base titolo={p?.data.titolo ?? t.menu.insieme} descrizione={p?.data.descrizione} lang={lang}>
   <div class="wrap page-h">
-    <span class="eyebrow">{t.menu.insieme}</span>
     <h1>{p?.data.titolo ?? t.inPreparazione}</h1>
   </div>
   {p && Content && (

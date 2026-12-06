@@ -82,7 +82,6 @@ const pacchetto = await pacchettoDi(lang);
         <span class="lang">
           {LINGUE.map((l, i) => (
             <>
-              {i > 0 && ' · '}
               <a href={versione(l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
             </>
           ))}

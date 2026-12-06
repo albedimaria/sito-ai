@@ -23,7 +23,7 @@ const euro = (x: number | string) => prezzoLeggibile(x, d?.valuta ?? 'EUR');
 {p && d && orario && t.offerta && (
   <div class="offer">
     <div class="l">
-      <span class="eyebrow">{t.offerta.eyebrow}</span>
+      {!inPagina && <span class="eyebrow">{t.offerta.eyebrow}</span>}
       {!inPagina && <h2><a href={url.insieme(lang)} class="no-underline">{d.titolo}</a></h2>}
       <p class:list={{ 'mt-3': inPagina }}>{d.descrizione}</p>
       {d.include.length > 0 && <ul class="mt-5">{d.include.map((voce) => <li>{voce}</li>)}</ul>}

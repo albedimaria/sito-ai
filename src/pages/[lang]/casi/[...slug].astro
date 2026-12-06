@@ -46,7 +46,7 @@ const collegate = (await getEntries(d.lezioni.map((id) => ({ collection: 'lezion
       <p class="sub">{d.descrizione}</p>
       <div class="testo"><Content /></div>
       {d.scheda && (
-        <p class="mt-8" data-pagefind-ignore><a class="btn btn-vuoto" href={d.scheda}>{t.caso?.scheda} →</a></p>
+        <p class="mt-8" data-pagefind-ignore><a class="btn btn-vuoto" href={d.scheda}>{t.caso?.scheda}</a></p>
       )}
     </article>
   </div>

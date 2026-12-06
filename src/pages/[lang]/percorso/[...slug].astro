@@ -42,7 +42,8 @@ const fatti = [
 <Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
   <div class="wrap lez">
     <aside class="toc" data-pagefind-ignore>
-      <span class="eyebrow">{t.gradino} {posGradino + 1} · {NOME_GRADINO[d.gradino]}</span>
+      <span class="eyebrow">{t.gradino} {posGradino + 1}</span>
+      <b class="toc-nome">{NOME_GRADINO[d.gradino]}</b>
       <div class="prog" aria-hidden="true">
         {GRADINI.map((_, i) => (
           <i

@@ -29,7 +29,8 @@ const collegate = (
 <Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
   <div class="wrap lez">
     <aside class="toc" data-pagefind-ignore>
-      <span class="eyebrow">{t.capire?.tipi[d.tipo]} · {t.capire?.livelli[d.livello]}</span>
+      <span class="eyebrow">{t.capire?.tipi[d.tipo]}</span>
+      <b class="toc-nome">{t.capire?.livelli[d.livello]}</b>
       {collegate.length > 0 && (
         <>
           <p class="mt-4 mb-2 text-grigio">{t.capire?.lezioniCollegate}</p>
