@@ -107,4 +107,23 @@ const pacchetto = defineCollection({
   }),
 });
 
-export const collections = { lezioni, casi, schede, pacchetto };
+/**
+ * Una lezione della sezione "Design" (SPEC, 05/12/2026): il metodo frontend di Alberto
+ * per chi costruisce un sito o un'app con Claude Code e vuole evitare il look da AI.
+ * Sezione a sé, con il suo ordine, fuori dai gradini e fuori dal gate di lancio.
+ */
+const design = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/design' }),
+  schema: z.object({
+    titolo: z.string().min(1),
+    descrizione: z.string().min(1),
+    lingua,
+    ordine: z.number().int().positive(),
+    tempo: z.string().optional(),
+    serve: z.string().optional(),
+    stato,
+    segnaposto,
+  }),
+});
+
+export const collections = { lezioni, casi, schede, pacchetto, design };

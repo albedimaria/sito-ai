@@ -28,7 +28,7 @@ export const NOME_GRADINO: Record<Gradino, string> = {
 
 type Testi = {
   locale: string;
-  menu: { percorso: string; casi: string; capire: string; insieme: string };
+  menu: { percorso: string; casi: string; capire: string; design: string; insieme: string };
   cerca: { segnaposto: string; titolo: string; nessuno: string };
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
@@ -67,6 +67,8 @@ type Testi = {
     preventivo: string;
   };
   lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
+  /** L'intestazione della sezione Design. */
+  design?: { titolo: string; testo: string };
   caso?: { lezioniCollegate: string; scheda: string };
   capire?: {
     titolo: string;
@@ -80,7 +82,7 @@ type Testi = {
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', insieme: 'lavoriamo insieme' },
+    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', insieme: 'lavoriamo insieme' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -146,6 +148,12 @@ export const TESTI: Record<Lingua, Testi> = {
       preventivo: 'Gli interventi diretti sul tuo progetto sono a preventivo.',
     },
     lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
+    design: {
+      // BOZZA da far rileggere ad Alberto.
+      titolo: 'Un sito fatto con Claude che non sembri fatto da Claude',
+      testo:
+        'È il metodo che uso sui miei siti per chi costruisce con Claude Code, dalle reference alla scelta della direzione fino ai controlli prima di pubblicare, e parte dal riconoscere le scelte che Claude fa quando nessuno gli dà una direzione.',
+    },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
     capire: {
       // Una frase sola e piatta: SEGNAPOSTO finché Alberto non la riscrive.
@@ -158,7 +166,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', insieme: 'trabajemos juntos' },
+    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', insieme: 'trabajemos juntos' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -171,7 +179,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', insieme: 'work with me' },
+    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', insieme: 'work with me' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
@@ -193,6 +201,8 @@ export const url = {
   caso: (l: Lingua, slug: string) => `/${l}/casi/${slug}/`,
   capire: (l: Lingua) => `/${l}/capire/`,
   scheda: (l: Lingua, slug: string) => `/${l}/capire/${slug}/`,
+  design: (l: Lingua) => `/${l}/design/`,
+  lezioneDesign: (l: Lingua, slug: string) => `/${l}/design/${slug}/`,
   insieme: (l: Lingua) => `/${l}/lavoriamo-insieme/`,
   cerca: (l: Lingua) => `/${l}/cerca/`,
 };

@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+import { designDi, slugDi } from '../../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const lezioni = await designDi(lang);
+---
+
+<Base titolo={t.menu.design} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.design}</span>
+    <h1>{t.design?.titolo ?? t.menu.design}</h1>
+    {t.design && <p>{t.design.testo}</p>}
+  </div>
+
+  <section class="wrap sec">
+    {lezioni.length === 0 ? (
+      <p class="text-grigio">{t.inPreparazione}</p>
+    ) : (
+      <div class="scala">
+        {lezioni.map((l) => (
+          <a class="card" href={url.lezioneDesign(lang, slugDi(l.id))}>
+            <div class="step">{t.lezione?.lezione ?? ''} {l.data.ordine}</div>
+            <h3>{l.data.titolo}</h3>
+            <p>{l.data.descrizione}</p>
+            <div class="foot">
+              {l.data.segnaposto ? <span class="tag tag-segnaposto">{t.segnaposto}</span> : <span class="u">{l.data.tempo}</span>}
+              <span class="ar">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>
