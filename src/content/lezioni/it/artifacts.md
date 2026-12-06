@@ -77,6 +77,12 @@ La skill **pagina** ti chiede chi riceverà l'artifact, cosa deve fare dopo aver
 > [!approfondimento] Se hai artifacts vecchi
 > Gli artifacts creati prima del 16 settembre 2026 si condividono in un altro modo, con **Publish**, che li rende pubblici con un link, e **Unpublish**, che non si può annullare ([Help Center](https://support.claude.com/en/articles/9547008)).
 
+> [!esercizio]
+> Pensa a una cosa che nei prossimi giorni devi mandare a qualcuno, come un riepilogo, un programma o una proposta, e invece di scriverla in un messaggio fattela costruire come artifact con la skill pagina.
+> - Parti da materiale tuo, anche disordinato, come appunti o una vecchia email.
+> - Prima di mandarla rileggila come la leggerà chi la riceve e chiedi a Claude le modifiche.
+> - Condividila con il link o esportala in PDF, e mandala.
+
 > [!verifica]
 > - [ ] **Create and edit files** è acceso.
 > - [ ] Hai creato un artifact con **Output** o con la skill pagina.

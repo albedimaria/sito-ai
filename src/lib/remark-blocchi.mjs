@@ -23,6 +23,7 @@ const ETICHETTE = {
   errore: 'errore tipico',
   nota: 'nota',
   approfondimento: 'approfondimento',
+  esercizio: 'esercizio',
 };
 
 const RE = /^\[!([a-z]+)\][ \t]*/;

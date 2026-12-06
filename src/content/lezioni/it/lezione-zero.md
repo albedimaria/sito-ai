@@ -1,6 +1,6 @@
 ---
 # BOZZA (5/12/2026): i primi tre paragrafi sono il testo di «Lo scopo del corso» della home;
-# le parti tra parentesi quadre restano da scrivere da Alberto.
+# le tre sezioni sono scritte dalle indicazioni di Alberto del 05/12, da rileggere.
 titolo: Lezione zero
 descrizione: Qui impari a scrivere a Claude nel modo corretto e a sfruttare tutte le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole.
 lingua: it
@@ -19,12 +19,12 @@ Se hai già dimestichezza con Claude, qui puoi imparare a ottimizzare il prompti
 
 ## Quanto ci vuole
 
-[da scrivere: quanto tempo a settimana conviene dedicarci e in quanto si arriva in fondo]
+Le lezioni insieme richiedono tutt'al più sei ore, e ognuna dice in alto quanto dura, ma il tempo è indicativo e non conta quello che passi a usare Claude fuori dalle lezioni. Il consiglio è di fare almeno due lezioni a settimana e soprattutto di usare Claude un'ora al giorno, pensando a cosa devi fare e facendolo con lui, perché usandolo ti accorgi dei suoi limiti e dai limiti impari a migliorare il tuo Claude, che intanto si costruisce una memoria su di te e più lo usi più funziona bene.
 
 ## Il piano da usare
 
-[da scrivere: quale piano di Claude serve per seguire il percorso; oggi è nella lezione Prima di iniziare]
+Le skill funzionano anche sul piano gratuito, ma l'intervista con cui partono richiede parecchi messaggi e sul gratuito il limite arriva presto, quindi per seguire il percorso conviene un piano a pagamento, e quando una lezione usa una funzione che sul gratuito non c'è la trovi in un riquadro a parte, con scritto a chi è rivolto.
 
 ## Da dove partire
 
-[da scrivere: chi parte da zero comincia da Prima di iniziare, chi usa già Claude può saltare a un gradino]
+Se parti da zero comincia da Prima di iniziare e segui l'ordine, mentre se usi già Claude puoi saltare al gradino che ti serve tra chiedere, affidare e costruire, perché ogni lezione dice in alto cosa bisogna aver fatto prima. In fondo a ogni lezione c'è un esercizio aperto, per usare subito quello che hai imparato su una cosa tua.

@@ -253,6 +253,7 @@ body {
   .blk-errore { border-color: var(--color-trappola); }
   .blk-errore > .eyebrow { color: var(--color-trappola-testo); }
   .blk-approfondimento { border-style: dashed; border-color: var(--color-vr-scuro); }
+  .blk-esercizio { border-color: var(--color-vr-scuro); }
 
   /* capire: gli esercizi in fondo alla scheda sono un blocco con l'etichetta sul bordo */
   .blk-esercizi ol { list-style: decimal; padding-left: 22px; }
