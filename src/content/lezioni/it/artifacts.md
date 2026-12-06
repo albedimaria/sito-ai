@@ -1,5 +1,5 @@
 ---
-# BOZZA del 05/12/2026, scritta dalla documentazione ufficiale: il testo va riletto e approvato da Alberto.
+# BOZZA del 05/12/2026, scritta dalla documentazione ufficiale più il caso di Alberto: il testo va riletto e approvato da Alberto.
 titolo: Gli artifacts, da mandare con un link
 descrizione: Quando quello che chiedi a Claude va fatto vedere a qualcun altro, un documento, una presentazione o una pagina, Claude lo costruisce di fianco alla chat e tu lo condividi con un link o lo esporti in Word, PDF o PowerPoint.
 lingua: it
@@ -51,6 +51,10 @@ Dallo stesso menu puoi scegliere cosa può fare chi lo riceve, cioè solo guarda
 > Un documento condiviso con il link si apre solo a chi ha fatto l'accesso a un account Claude. Se lo mandi a un cliente che non usa Claude, esportalo in PDF con **Export** e manda il file.
 
 Le impostazioni di condivisione non si cambiano dall'app sul telefono, ma solo dal sito o dall'app per computer.
+
+## Il mio caso
+
+Io gli artifacts li uso poco, e quasi sempre come prima versione di un sito: lo faccio costruire come artifact, così ho subito un link facile da mandare a chi deve vederlo, e solo dopo passo al sito da mettere online, con tutto il lavoro di pubblicazione che trovi nella lezione [Verificare e pubblicare](/it/percorso/verificare-e-pubblicare/). L'unica altra volta che li ho usati è stata per un piccolo gioco da usare sul computer.
 
 ## Farlo con la skill
 
