@@ -108,6 +108,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Sezione Ricerca lavoro scritta** (06/12/2026, interviste con Alberto): quattro lezioni in `src/content/lavoro/it/`, ognuna con la sua skill, tutte di base sul piano gratuito con un progetto «Candidature» che tiene `profilo.md`, il CV principale e i CV adattati: (1) annuncio, skill annuncio, con il triage serale in approfondimento a pagamento; (2) cv, skill cv, che modifica solo il testo del .docx principale; (3) lettera, skill lettera; (4) colloquio, skill colloquio, con la simulazione in chat e un approfondimento sui colloqui tecnici. Casi confermati da Alberto, senza aziende né esiti. Intestazione della sezione in i18n, da rileggere. Da provare: le quattro skill su claude.ai, e la modifica del .docx con la creazione dei file sul piano gratuito.
 
+**Lezione parlare-invece-di-scrivere** (intervista del 06/12/2026): «Parlare a Claude invece di scrivere», gradino chiedere, ordine 6, dopo artifacts; le lezioni da 6 in su scalano di uno. Base gratuita: la dettatura con l'icona del microfono, con Claude che risponde per scritto, come fa Alberto. La modalità vocale (onda sonora, tutti i piani, verificata sul Help Center) ha una sezione corta, e /voice di Claude Code va in approfondimento. Niente skill. Da controllare nell'app: l'icona del microfono su desktop e web.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1

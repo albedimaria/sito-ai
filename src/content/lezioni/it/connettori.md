@@ -4,7 +4,7 @@ titolo: Collegare Claude alla posta, al calendario e ai documenti
 descrizione: Con un connettore Claude legge e usa i servizi che usi già, come Gmail, Google Calendar o Drive, e tu decidi cosa può vedere e cosa deve chiederti prima di fare.
 lingua: it
 gradino: affidare
-ordine: 7
+ordine: 8
 tempo: 20 min
 serve: la lezione Prima di iniziare
 stato: pubblicato
