@@ -27,6 +27,10 @@
   --font-sans: "Public Sans Variable", system-ui, sans-serif;
   --font-serif: "Literata Variable", Literata, Charter, Georgia, serif;
   --radius-card: 6px;
+  /* movimento: curva e durate misurate su Breccia; bordo forte in alpha come i suoi */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: .35s;
+  --linea-forte: rgb(230 227 218 / .22);
 }
 
 :root { color-scheme: dark; }
@@ -79,16 +83,20 @@ body {
   .logo { font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
   .logo em { color: var(--color-vr); font-style: italic; }
   .top .search { flex: 0 1 240px; min-width: 130px; }
+  .top .search input:focus { outline: none; border-bottom-color: var(--color-vr); }
   .top .search input {
+    transition: border-color .25s var(--ease);
     width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--color-linea);
     font: inherit; font-size: 14.5px; color: var(--color-inchiostro); padding: 4px 2px;
   }
   .top .search input::placeholder { color: var(--color-grigio); }
   .top nav { display: flex; gap: 22px; font-size: 15.5px; font-weight: 600; }
-  .top nav a { text-decoration: none; }
+  .top nav a { text-decoration: none; transition: color .25s var(--ease); }
+  .top nav a:hover { color: var(--color-vr); }
   .top nav a[aria-current="page"] { color: var(--color-vr); }
   .lang { display: flex; gap: 12px; font-size: 14px; color: var(--color-grigio); white-space: nowrap; }
-  .lang a { text-decoration: none; }
+  .lang a { text-decoration: none; transition: color .25s var(--ease); }
+  .lang a:hover { color: var(--color-inchiostro); }
   .lang [aria-current="true"] { color: var(--color-inchiostro); font-weight: 700; }
 
   /* hero */
@@ -100,9 +108,11 @@ body {
 
   .btn { display: inline-flex; gap: 10px; align-items: center; padding: 12px 20px; border-radius: var(--radius-card); font-weight: 650; text-decoration: none; font-size: 16px; }
   .btn-pieno { background: var(--color-vr); color: var(--color-su-vr); }
-  .btn-pieno:hover { background: #82cfbd; }
-  .btn-vuoto { border: 1.5px solid var(--color-inchiostro); }
-  .btn-vuoto:hover { border-color: var(--color-vr); }
+  .btn { transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform .15s ease-out; }
+  .btn:active { transform: scale(.97); }
+  .btn-pieno:hover { background: #8ad6c4; }
+  .btn-vuoto { border: 1.5px solid var(--linea-forte); }
+  .btn-vuoto:hover { border-color: var(--color-vr); color: var(--color-vr); }
 
   /* marquee: CSS puro. Il gruppo è ripetuto --copie volte e si trasla di un gruppo,
      così il riavvio non si vede (stessa tecnica della banda di filoconduttore). */
@@ -123,24 +133,32 @@ body {
   /* titolo di sezione: la frase sta sotto il titolo, mai di fianco (Alberto, 5/12/2026) */
   .sec-h { margin-bottom: 28px; }
   .sec-h h2 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
-  .sec-h p { color: var(--color-grigio); font-size: 17.5px; line-height: 1.65; margin-top: 10px; }
+  .sec-h p { color: var(--color-grigio); font-size: 17.5px; line-height: 1.65; margin-top: 16px; }
   .page-h { padding-block: 52px 8px; }
   .page-h h1 { font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; margin-top: 10px; max-width: 860px; }
-  .page-h p { font-size: 20px; color: var(--color-grigio); max-width: 820px; margin-top: 14px; }
+  .page-h p { font-size: 20px; color: var(--color-grigio); max-width: 900px; margin-top: 20px; }
 
   /* card col numero grande */
-  .card { background: var(--color-foglio); border: 1px solid var(--color-linea); border-radius: var(--radius-card); padding: 28px 30px; display: flex; flex-direction: column; text-decoration: none; }
-  a.card:hover { border-color: var(--color-vr-scuro); }
-  .card h3 { font-size: 27px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-  .card p { color: var(--color-grigio); font-size: 16.5px; margin-top: 6px; }
-  .card .foot { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--color-linea); margin-top: auto; padding-top: 16px; }
+  .card { background: var(--color-foglio); border: 1px solid var(--color-linea); border-radius: var(--radius-card); padding: 32px; display: flex; flex-direction: column; text-decoration: none;
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+  .card h3 { font-size: 26px; line-height: 1.2; transition: color var(--dur) var(--ease); }
+  .card p { color: var(--color-grigio); font-size: 16px; line-height: 1.6; margin-top: 14px; max-width: 38ch; }
+  .card .foot { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--color-linea); margin-top: auto; padding-top: 18px; }
+  /* al passaggio: la card sale di poco, il bordo e il titolo prendono il verderame, la freccia avanza
+     (Breccia per la salita e la curva, filoconduttore per bordo, titolo e freccia) */
+  a.card:hover, a.card:focus-visible { transform: translateY(-4px); border-color: var(--color-vr); background-color: #1c2220; }
+  a.card:hover h3, a.card:focus-visible h3 { color: var(--color-vr); }
+  a.card:active { transform: translateY(-1px); transition-duration: .12s; }
+  .card .ar { transition: transform var(--dur) var(--ease); }
+  a.card:hover .ar, a.card:focus-visible .ar { transform: translateX(6px); }
   .card .n { font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
   .card .u { font-size: 15px; color: var(--color-grigio); }
   .card .ar { margin-left: auto; color: var(--color-vr); font-size: 22px; }
+  .card .step { margin-bottom: 14px; }
   /* lezione zero: fascia a tutta larghezza sopra i tre gradini */
-  .card.zero { flex-direction: row; align-items: center; gap: 40px; margin-bottom: 20px; padding: 26px 30px; border-color: var(--color-vr-scuro); }
+  .card.zero { flex-direction: row; align-items: center; gap: 40px; margin-bottom: 20px; border-color: var(--color-vr-scuro); }
   .card.zero > div:first-child { flex: 1; }
-  .card.zero p { max-width: 640px; }
+  .card.zero p { max-width: 62ch; }
   /* il percorso in breve, nella lezione zero */
   .breve { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--color-linea); border-radius: var(--radius-card); background: var(--color-foglio); margin-bottom: 30px; }
   .breve > div { padding: 16px 18px; border-right: 1px solid var(--color-linea); display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: var(--color-grigio); }
@@ -150,19 +168,25 @@ body {
   .breve .tot b { font-family: var(--font-serif); font-weight: 500; font-size: 20px; }
   .scala { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .scala .card { min-height: 250px; }
-  .scala .card p { margin-bottom: 20px; }
+  .scala .card p { margin-bottom: 28px; }
+  /* nelle pagine elenco le card sono due per riga: le descrizioni delle lezioni sono lunghe
+     e in tre colonne diventavano un muro di sei righe */
+  .scala.lista { grid-template-columns: repeat(2, 1fr); }
+  .scala.lista .card { min-height: 0; }
+  .scala.lista .card p { max-width: 58ch; }
   .step { font-size: 14.5px; font-weight: 650; color: var(--color-vr); margin-bottom: 10px; }
   .card.dest { border-color: var(--color-vr-scuro); }
 
   .metodo { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--color-linea); list-style: none; padding: 0; }
   .metodo > li { padding: 20px 22px 4px 0; border-right: 1px solid var(--color-linea); margin-right: 22px; }
   .metodo > li:last-child { border: 0; margin: 0; }
-  .metodo h3 { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
-  .metodo p { color: var(--color-grigio); font-size: 15.5px; }
+  .metodo h3 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
+  .metodo p { color: var(--color-grigio); font-size: 15.5px; line-height: 1.6; }
 
-  .casi { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
-  .casi .card.big { grid-row: span 2; }
-  .tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  /* casi in tre colonne uguali: senza immagine la card grande restava mezza vuota */
+  .casi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .casi .card h3 { font-size: 22px; text-wrap: pretty; }
+  .tags { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
   .tags span, .tag { font-size: 14px; border: 1px solid var(--color-linea); padding: 2px 9px; border-radius: 3px; color: var(--color-grigio); }
   .tag-segnaposto { border-style: dashed; color: var(--color-trappola-testo); border-color: var(--color-trappola); }
 
@@ -195,7 +219,7 @@ body {
   .piede .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
   .piede b { display: block; color: var(--color-inchiostro); font-size: 17px; margin: 6px 0 12px; }
   .piede ul { list-style: none; padding: 0; margin-top: 4px; }
-  .piede a { text-decoration: none; }
+  .piede a { text-decoration: none; transition: color .25s var(--ease); }
   .piede a:hover { color: var(--color-inchiostro); }
 
   /* pagina lezione */
@@ -205,7 +229,7 @@ body {
   .toc-nome { display: block; font-size: 17px; margin: 2px 0 12px; }
   .toc ol { list-style: none; padding: 0; }
   .toc li { padding: 7px 0; border-bottom: 1px solid var(--color-linea); color: var(--color-grigio); }
-  .toc li a { text-decoration: none; }
+  .toc li a { text-decoration: none; transition: color .25s var(--ease); }
   .toc li a:hover { color: var(--color-inchiostro); }
   .toc li.now { color: var(--color-vr); font-weight: 700; }
   .prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 0 18px; }
@@ -215,11 +239,13 @@ body {
   .crumb { font-size: 14px; color: var(--color-grigio); }
   .crumb a { text-decoration: none; }
   .art h1 { font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -.015em; margin: 12px 0 16px; }
-  .art .sub { font-size: 19px; line-height: 1.6; color: var(--color-grigio); margin-bottom: 26px; }
+  .art .sub { font-size: 19px; line-height: 1.6; color: var(--color-grigio); margin: 8px 0 28px; }
   .facts { display: flex; flex-wrap: wrap; gap: 28px; border-top: 1px solid var(--color-linea); border-bottom: 1px solid var(--color-linea); padding: 12px 0; margin-bottom: 30px; font-size: 15px; }
   .facts dt { font-size: 14px; color: var(--color-grigio); }
   .navlez { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--color-linea); padding-top: 18px; margin-top: 36px; }
   .navlez a { text-decoration: none; }
+  .navlez b { transition: color .25s var(--ease); }
+  .navlez a:hover b { color: var(--color-vr); }
   .navlez small { display: block; font-size: 14.5px; color: var(--color-grigio); }
   .navlez b { font-size: 19px; }
 
@@ -227,13 +253,14 @@ body {
   /* misure di filoconduttore: 17-18px e interlinea 1.75, il chiaro su scuro vuole aria fra le righe */
   .testo { line-height: 1.75; }
   .testo p { margin-bottom: 18px; font-size: 17.5px; }
-  .testo h2 { font-size: 26px; font-weight: 700; margin: 38px 0 10px; line-height: 1.25; letter-spacing: -.015em; }
-  .testo h3 { font-size: 22px; font-weight: 700; margin: 26px 0 10px; }
+  .testo h2 { font-size: 26px; font-weight: 700; margin: 44px 0 14px; line-height: 1.25; letter-spacing: -.015em; }
+  .testo h3 { font-size: 22px; font-weight: 700; margin: 30px 0 12px; }
   .testo ul, .testo ol { padding-left: 22px; margin-bottom: 18px; font-size: 17.5px; }
   .testo ul { list-style: disc; }
   .testo ol { list-style: decimal; }
   .testo li { margin-bottom: 8px; }
-  .testo a { color: var(--color-vr); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .testo a { color: var(--color-vr); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, var(--color-vr) 40%, transparent); transition: text-decoration-color .25s var(--ease); }
+  .testo a:hover { text-decoration-color: var(--color-vr); }
   .testo code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; background: #232a27; padding: 1px 6px; border-radius: 3px; }
   .testo pre { margin-bottom: 18px; padding: 16px; border-radius: var(--radius-card); overflow-x: auto; font-size: 15px; }
   .testo pre code { background: none; padding: 0; }
@@ -283,9 +310,9 @@ body {
   .scala, .casi, .offer, .formule, .piede .wrap { grid-template-columns: 1fr; }
   .formula { min-height: 0; }
   .card.zero { flex-direction: column; align-items: start; gap: 16px; }
+  .card { padding: 24px; }
   .breve { grid-template-columns: 1fr 1fr; }
   .breve > div { border-right: 0; border-bottom: 1px solid var(--color-linea); }
-  .casi .card.big { grid-row: auto; }
   .metodo { grid-template-columns: 1fr 1fr; }
   .metodo > li { border: 0; margin: 0; padding-right: 16px; }
   .offer .r { border-left: 0; border-top: 1px solid var(--color-linea); }
@@ -301,3 +328,20 @@ h1, h2, h3, .logo, .card .n, .price, .toc-nome, .navlez b { font-family: var(--f
 .testo p, .testo li { font-size: 17px; }
 .top nav { font-weight: 500; }
 @media (max-width: 900px) { .hero h1 { font-size: 42px; } }
+
+/* Le card e i blocchi entrano mentre scorrono nello schermo (stessa regola di filoconduttore):
+   solo CSS, solo dove animation-timeline esiste, mai con riduzione del movimento. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card, .blk, .metodo > li, .formula {
+      animation: entra 1s var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes entra { from { opacity: .2; translate: 0 10px; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .card .ar { transition: none; }
+  a.card:hover, a.card:focus-visible { transform: none; }
+}

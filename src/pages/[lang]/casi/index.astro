@@ -19,7 +19,7 @@ const casi = await casiDi(lang);
     {casi.length === 0 ? (
       <p class="text-grigio">{t.inPreparazione}</p>
     ) : (
-      <div class="scala">
+      <div class="scala lista">
         {casi.map((c) => (
           <a class="card" href={url.caso(lang, slugDi(c.id))}>
             <h3>{c.data.titolo}</h3>

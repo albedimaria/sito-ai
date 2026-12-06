@@ -25,7 +25,7 @@ const perTipo = TIPI.map((tipo) => ({ tipo, schede: schede.filter((s) => s.data.
     perTipo.map((g) => (
       <section class="wrap sec" id={g.tipo}>
         <div class="sec-h"><div><span class="eyebrow">{t.capire?.tipi[g.tipo]}</span></div></div>
-        <div class="scala">
+        <div class="scala lista">
           {g.schede.map((s) => (
             <a class="card" href={url.scheda(lang, slugDi(s.id))}>
               <div class="step">{t.capire?.livelli[s.data.livello]}</div>

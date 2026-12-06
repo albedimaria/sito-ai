@@ -89,8 +89,8 @@ const copie = 4;
             <p>{h.casi.testo}</p>
           </div>
           <div class="casi">
-            {casi.slice(0, 3).map((c, i) => (
-              <a class:list={['card', { big: i === 0 }]} href={url.caso(lang, slugDi(c.id))}>
+            {casi.slice(0, 3).map((c) => (
+              <a class="card" href={url.caso(lang, slugDi(c.id))}>
                 <h3>{c.data.titolo}</h3>
                 <p>{c.data.descrizione}</p>
                 <div class="tags">

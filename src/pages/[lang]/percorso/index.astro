@@ -29,7 +29,7 @@ const vuoto = GRADINI.every((g) => perGradino[g].length === 0);
         {perGradino[g].length === 0 ? (
           <p class="text-grigio">{t.inPreparazione}</p>
         ) : (
-          <div class="scala">
+          <div class="scala lista">
             {perGradino[g].map((l) => (
               <a class="card" href={url.lezione(lang, slugDi(l.id))}>
                 <div class="step">{t.lezione?.lezione ?? ''} {l.data.ordine}</div>
