@@ -114,6 +114,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Lezione dove-usare-claude** (voce 2 della coda, intervista del 06/12/2026): «Web, app desktop o telefono», gradino chiedere, ordine 2; le lezioni da 2 in su scalano di uno (il giro dell'app, quando arriva, va a 2 e questa passa a 3). Verificato sull'Help Center in italiano: app desktop su macOS, Windows e Linux (beta), chat su tutti i piani, Claude Code e Cowork da Pro in su; piattaforme di Claude Code dalla pagina platforms. Caso: Alberto usa solo l'app desktop. Terminale e controllo remoto in approfondimento. Niente skill.
 
+**Lezione chiedere-bene** (voce 3 della coda, intervista del 06/12/2026): «Chiedere bene, dalla prima conversazione», gradino chiedere, ordine 3; le lezioni da 3 in su scalano di uno. Contenuto: a chi serve e com'è fatto, l'esempio, farsi fare le domande una per messaggio con una proposta (il metodo delle interviste del sito, caso confermato da Alberto), correggere nella stessa chat, quando aprirne una nuova. Niente struttura 4D di Anthropic. Niente skill.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1

@@ -4,7 +4,7 @@ titolo: Affidare un compito intero, con Cowork e Claude in Chrome
 descrizione: Invece di fare domande descrivi a Claude il risultato che vuoi, e lui lavora da solo sui file del tuo computer e sulle pagine del browser finché non te lo consegna.
 lingua: it
 gradino: affidare
-ordine: 8
+ordine: 9
 tempo: 30 min
 serve: un piano a pagamento, l'app desktop di Claude, Google Chrome per la parte sul browser e la lezione Prima di iniziare
 stato: pubblicato

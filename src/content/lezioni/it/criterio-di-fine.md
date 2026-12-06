@@ -4,7 +4,7 @@ titolo: Dire a Claude quando ha finito
 descrizione: Scrivere prima del lavoro i controlli che dicono quando è finito, farli coprire tutto quello che hai chiesto e far lavorare Claude finché passano.
 lingua: it
 gradino: affidare
-ordine: 15
+ordine: 16
 tempo: 30 min
 serve: la lezione Prima di iniziare
 stato: pubblicato
