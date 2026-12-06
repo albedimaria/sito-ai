@@ -47,7 +47,6 @@ type Testi = {
     porta: string;
     marquee: string[];
     /** La sezione introduttiva sotto l'hero: un paragrafo per voce. */
-    scopo: { eyebrow: string; titolo: string; testo: string[] };
     percorso: { eyebrow: string; titolo: string; testo: string };
     descrizioniGradini: Record<Gradino, string>;
     metodo: { eyebrow: string; titolo: string; testo: string; passi: { titolo: string; testo: string }[] };
@@ -100,15 +99,6 @@ export const TESTI: Record<Lingua, Testi> = {
       inizia: 'Inizia il percorso',
       porta: 'Porta il tuo progetto',
       marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
-      scopo: {
-        eyebrow: 'introduzione',
-        titolo: 'Lo scopo del corso',
-        testo: [
-          'Qui impari a scrivere a Claude nel modo corretto e a sfruttare tutte le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole, e soprattutto a capire che molte delle cose che fai a mano ogni giorno si possono automatizzare.',
-          'Le lezioni sono piene di piccole accortezze, come farti consigliare da Claude il modello da usare, e si aggiornano quando escono funzioni nuove.',
-          'Se hai già dimestichezza con Claude, qui puoi imparare a ottimizzare il prompting.',
-        ],
-      },
       percorso: {
         eyebrow: 'il percorso',
         titolo: 'I gradini del percorso',

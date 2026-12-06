@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Offerta from '../../components/Offerta.astro';
 import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../i18n';
-import { casiDi, lezioniPerGradino, slugDi } from '../../lib/contenuti';
+import { casiDi, lezioniDi, slugDi } from '../../lib/contenuti';
 import { SITO } from '../../config/sito.mjs';
 
 export const getStaticPaths = pathsLingue;
@@ -10,7 +10,11 @@ export const getStaticPaths = pathsLingue;
 const lang = Astro.params.lang as Lingua;
 const t = TESTI[lang];
 const h = t.home;
-const perGradino = await lezioniPerGradino(lang);
+const lezioni = await lezioniDi(lang);
+/* La lezione zero sta in una fascia sua sopra i gradini e non conta nelle loro card. */
+const zero = lezioni.find((l) => l.data.ordine === 0);
+const dopoZero = lezioni.filter((l) => l.data.ordine > 0);
+const perGradino = Object.fromEntries(GRADINI.map((g) => [g, dopoZero.filter((l) => l.data.gradino === g)])) as Record<(typeof GRADINI)[number], typeof lezioni>;
 const casi = await casiDi(lang);
 const copie = 4;
 ---
@@ -22,7 +26,7 @@ const copie = 4;
         <h1>{h.titolo}{h.titoloAccento && <> <em>{h.titoloAccento}</em></>}</h1>
         <p>{h.intro}</p>
         <div class="actions">
-          <a class="btn btn-pieno" href={url.percorso(lang)}>{h.inizia}</a>
+          <a class="btn btn-pieno" href={zero ? url.lezione(lang, slugDi(zero.id)) : url.percorso(lang)}>{h.inizia}</a>
           <a class="btn btn-vuoto" href={url.insieme(lang)}>{h.porta}</a>
         </div>
       </div>
@@ -37,17 +41,21 @@ const copie = 4;
         </div>
       </div>
 
-      <section class="wrap sec scopo">
-        <h2>{h.scopo.titolo}</h2>
-        <p class="scopo-lead">{h.scopo.testo[0]}</p>
-        {h.scopo.testo.length > 1 && <div class="scopo-cols">{h.scopo.testo.slice(1).map((par) => <p>{par}</p>)}</div>}
-      </section>
 
       <section class="wrap sec">
         <div class="sec-h">
           <h2>{h.percorso.titolo}</h2>
           <p>{h.percorso.testo}</p>
         </div>
+        {zero && (
+          <a class="card zero" href={url.lezione(lang, slugDi(zero.id))}>
+            <div>
+              <h3>{zero.data.titolo}</h3>
+              <p>{zero.data.descrizione}</p>
+            </div>
+            <span class="ar">→</span>
+          </a>
+        )}
         <div class="scala">
           {GRADINI.map((g, i) => (
             <a class:list={['card', { dest: i === GRADINI.length - 1 }]} href={`${url.percorso(lang)}#${g}`}>

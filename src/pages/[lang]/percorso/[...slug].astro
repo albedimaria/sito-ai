@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { GRADINI, LINGUE, NOME_GRADINO, TESTI, url, type Lingua } from '../../../i18n';
-import { lezioniDi, slugDi } from '../../../lib/contenuti';
+import { durata, lezioniDi, minutiDi, slugDi } from '../../../lib/contenuti';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -37,6 +37,14 @@ const fatti = [
   d.serve && { dt: t.lezione?.serve, dd: d.serve },
   prima && { dt: t.lezione?.prima, dd: `${t.lezione?.lezione} ${prima.data.ordine}` },
 ].filter(Boolean) as { dt: string; dd: string }[];
+
+/* La lezione zero mostra il percorso in breve: lezioni e tempo per gradino, senza contare sé stessa. */
+const dopoZero = tutte.filter((l) => l.data.ordine > 0);
+const breve = GRADINI.map((g) => {
+  const ls = dopoZero.filter((l) => l.data.gradino === g);
+  return { g, n: ls.length, min: ls.reduce((s, l) => s + minutiDi(l.data.tempo), 0) };
+});
+const totale = breve.reduce((s, r) => s + r.min, 0);
 ---
 
 <Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
@@ -53,7 +61,7 @@ const fatti = [
         ))}
       </div>
       <ol>
-        {tutte.map((l) => (
+        {delGradino.map((l) => (
           <li class:list={{ now: l.id === lezione.id }}>
             {l.id === lezione.id ? l.data.titolo : <a href={url.lezione(lang, slugDi(l.id))}>{l.data.titolo}</a>}
           </li>
@@ -72,6 +80,18 @@ const fatti = [
         <dl class="facts" data-pagefind-ignore>
           {fatti.map((f) => <div><dt>{f.dt}</dt><dd>{f.dd}</dd></div>)}
         </dl>
+      )}
+      {d.panoramica && (
+        <div class="breve" data-pagefind-ignore>
+          {breve.map((r, i) => (
+            <div>
+              <span class="step">{t.gradino} {i + 1}</span>
+              <b>{NOME_GRADINO[r.g]}</b>
+              <span>{r.n} {r.n === 1 ? t.unaLezione : t.lezioni}, {durata(r.min)}</span>
+            </div>
+          ))}
+          <div class="tot"><span class="step">{t.lezione?.percorso}</span><b>{dopoZero.length} {t.lezioni}</b><span>{durata(totale)}</span></div>
+        </div>
       )}
       <div class="testo"><Content /></div>
 

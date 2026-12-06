@@ -28,7 +28,9 @@ const lezioni = defineCollection({
     lingua,
     gradino: z.enum(['chiedere', 'affidare', 'costruire']),
     /** Posizione nel percorso, unica per lingua: le lezioni si leggono in quest'ordine. */
-    ordine: z.number().int().positive(),
+    ordine: z.number().int().nonnegative(),
+    /** La lezione zero: mostra in testa il percorso in breve, con lezioni e tempi per gradino. */
+    panoramica: z.boolean().default(false),
     /** Le righe della scheda in testa alla lezione. */
     tempo: z.string().optional(),
     serve: z.string().optional(),

@@ -35,6 +35,17 @@ export async function schedeDi(lang: Lingua) {
   return schede.sort((a, b) => a.data.ordine - b.data.ordine);
 }
 
+/** "40 min" → 40; quello che non si legge come minuti non conta. */
+export const minutiDi = (tempo?: string) => Number(/(\d+)\s*min/.exec(tempo ?? '')?.[1] ?? 0);
+
+/** 360 → "6 h", 95 → "1 h 35 min", 40 → "40 min". */
+export function durata(minuti: number) {
+  if (minuti < 60) return `${minuti} min`;
+  const ore = Math.floor(minuti / 60);
+  const resto = minuti % 60;
+  return resto ? `${ore} h ${resto} min` : `${ore} h`;
+}
+
 /** Il pacchetto della lingua, se esiste (ES ed EN arrivano dopo il lancio IT). */
 export async function pacchettoDi(lang: Lingua) {
   const [p] = await getCollection('pacchetto', (p) => p.data.lingua === lang);
