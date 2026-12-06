@@ -4,6 +4,16 @@ La coda delle lezioni da scrivere, in ordine di priorità, per avere sempre pron
 
 Fonte del confronto (06/12/2026): il catalogo gratuito di Claude Academy (academy.claude.com, ex anthropic.skilljar.com). Il corso base è Claude 101, 13 lezioni in 2,5 ore: cos'è Claude, la prima conversazione, ottenere risultati migliori, come si lavora sul desktop (Chat, Cowork, Code), progetti, artifacts, skill, connettori, ricerca aziendale, Research, casi per ruolo, altri modi di usare Claude. Ci sono anche i tutorial brevi, tra cui «Scegliere un modello», «Scegliere tra Cowork e Chat» e «Usare Research». Le guide di terzi trovate (DataCamp, Udemy, blog e Substack) ripetono la stessa scaletta, con meno cura e spesso a pagamento. Nessuna fa vedere con le immagini dove si trovano le cose nell'app.
 
+In italiano (ricerca del 06/12/2026, sui risultati di ricerca, senza aprire le pagine) i corsi gratuiti trovati sono questi:
+- il corso di Federico Boggia, 17 lezioni con laboratori e mini-test;
+- «Intelligenza Artificiale da 0 con Claude» di Metaskill, con i primi prompt e il confronto con ChatGPT e Gemini;
+- due corsi su YouTube, uno di 22 lezioni e uno di 2 ore, che vanno dalle impostazioni a Cowork e Claude Code;
+- il riassunto di Claude 101 in italiano di Pasquale Pillitteri, con i video ufficiali sottotitolati;
+- le guide e i tutorial in italiano di DataCamp, tra cui quello su Cowork;
+- gli articoli di Tom's Hardware e Fastweb.
+
+Udemy, Datazen e Codefinity sono a pagamento o vendono un corso. La scaletta è quella di Claude 101 per tutti. Nessuno lega le lezioni a progetti veri di chi insegna, e nessuno ha un giro dell'app con le immagini annotate. Claude 101 ufficiale non esiste in italiano.
+
 ## In corso
 - **Sessioni in parallelo** (costruire, a pagamento): la chat Lezioni sta facendo le verifiche e l'intervista.
 
