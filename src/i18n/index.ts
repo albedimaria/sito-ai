@@ -46,6 +46,8 @@ type Testi = {
     inizia: string;
     porta: string;
     marquee: string[];
+    /** La sezione introduttiva sotto l'hero: un paragrafo per voce. */
+    scopo: { eyebrow: string; titolo: string; testo: string[] };
     percorso: { eyebrow: string; titolo: string; testo: string };
     descrizioniGradini: Record<Gradino, string>;
     metodo: { eyebrow: string; titolo: string; testo: string; passi: { titolo: string; testo: string }[] };
@@ -89,13 +91,22 @@ export const TESTI: Record<Lingua, Testi> = {
     successiva: 'successiva →',
     segnaposto: 'contenuto segnaposto',
     home: {
-      titolo: 'Impara a costruire i tuoi strumenti',
-      titoloAccento: 'con Claude',
+      titolo: 'Ottieni il massimo da Claude',
+      titoloAccento: 'per quello che devi fare',
       intro:
-        'È un percorso per chi non programma che parte dalle domande in chat e arriva agli strumenti costruiti su misura, e segue lo stesso metodo che uso sui miei progetti.',
+        'È un percorso per chi non ha basi e per cui Claude è ancora un mistero, che parte da come scrivergli nel modo giusto e arriva ad automatizzare le attività che oggi fai a mano per farti risparmiare tempo.',
       inizia: 'Inizia il percorso →',
       porta: 'Porta il tuo progetto',
       marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
+      scopo: {
+        eyebrow: 'introduzione',
+        titolo: 'Lo scopo del corso',
+        testo: [
+          'Qui impari a scrivere a Claude nel modo corretto e a sfruttare tutte le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole, e soprattutto a capire che molte delle cose che fai a mano ogni giorno si possono automatizzare.',
+          'Le lezioni sono piene di piccole accortezze, come farti consigliare da Claude il modello da usare, e si aggiornano quando escono funzioni nuove.',
+          'Se hai già dimestichezza con Claude, qui puoi imparare a ottimizzare il prompting.',
+        ],
+      },
       percorso: {
         eyebrow: 'il percorso',
         titolo: 'I gradini del percorso',
@@ -109,7 +120,7 @@ export const TESTI: Record<Lingua, Testi> = {
       metodo: {
         eyebrow: 'il metodo',
         titolo: 'Il metodo in quattro passi',
-        testo: 'Sono i passi che ripeto su ogni progetto, e il percorso li insegna uno alla volta.',
+        testo: 'Sono i passi che ripeto su ogni progetto, e il percorso li insegna in ordine.',
         passi: [
           { titolo: 'Allinea', testo: 'Claude ti fa le domande prima di scrivere una riga.' },
           { titolo: 'Fissa il traguardo', testo: 'Scrivi come saprai che è finito, con prove che puoi controllare da solo.' },

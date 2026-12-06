@@ -23,7 +23,7 @@ Un foglio Excel che hai ricevuto o che hai costruito anni fa si capisce in pochi
 
 ## Prima di iniziare
 
-Per caricare un file Excel in chat serve la funzione che permette a Claude di leggere e creare file, accesa di default su tutti i piani: controlla in **Settings > Capabilities** che **Create and edit files** sia attiva. Il limite è di 30 MB per file ([Help Center](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)).
+Per caricare un file Excel in chat serve la funzione che permette a Claude di leggere e creare file, accesa di default su tutti i piani: è la stessa impostazione della lezione Prima di iniziare, l'esecuzione del codice e la creazione di file. Il limite è di 30 MB per file ([Help Center](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude)).
 
 ## La skill e il file di prova
 

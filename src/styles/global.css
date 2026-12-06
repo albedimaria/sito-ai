@@ -110,6 +110,9 @@ a { color: inherit; }
   .sec-h { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 26px; }
   .sec-h h2 { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
   .sec-h p { color: var(--color-grigio); max-width: 470px; font-size: 16.5px; }
+  .scopo { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
+  .scopo h2 { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
+  .scopo p { font-size: 18.5px; margin-bottom: 16px; max-width: 640px; }
   .page-h { padding: 52px 0 8px; }
   .page-h h1 { font-size: 50px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; margin-top: 10px; max-width: 860px; }
   .page-h p { font-size: 20px; color: var(--color-grigio); max-width: 720px; margin-top: 14px; }
@@ -249,6 +252,8 @@ a { color: inherit; }
   .hero p { font-size: 18.5px; }
   .sec { padding: 40px 0; }
   .sec-h { flex-direction: column; align-items: start; gap: 10px; }
+  .scopo { grid-template-columns: 1fr; gap: 12px; }
+  .scopo h2 { font-size: 30px; }
   .sec-h h2, .offer .l h2 { font-size: 30px; }
   .page-h h1, .art h1 { font-size: 36px; }
   .scala, .casi, .offer, .formule, .piede .wrap { grid-template-columns: 1fr; }

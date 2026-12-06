@@ -1,11 +1,11 @@
 ---
 # BOZZA dall'intervista del 25/11/2026: il testo va riletto e approvato da Alberto.
 titolo: Prima di iniziare
-descrizione: Le impostazioni da attivare e la skill kickoff da installare una volta sola, che serve a tutte le lezioni del percorso.
+descrizione: Le impostazioni da attivare, come scegliere il modello e la skill kickoff da installare una volta sola, che serve a tutte le lezioni del percorso.
 lingua: it
 gradino: chiedere
 ordine: 1
-tempo: 10 min
+tempo: 15 min
 serve: un account Claude, meglio se a pagamento
 stato: pubblicato
 ---
@@ -35,6 +35,23 @@ Il kickoff è la skill che chiede a cosa serve il lavoro, chi lo guarda, che mat
 
 > [!errore]
 > Se Claude dice che lo zip non contiene una skill, di solito lo zip è stato aperto e richiuso: scaricalo di nuovo e caricalo senza aprirlo.
+
+## Il modello giusto
+
+Il modello si sceglie dal suo nome accanto al pulsante di invio, e da lì anche l'**Effort**, cioè quanto Claude ragiona prima di rispondere, da **Low** a **Max**. Per le cose di tutti i giorni le impostazioni di partenza vanno bene, mentre per un lavoro complesso, come analizzare un documento lungo o pianificare un progetto, conviene alzare l'effort, e il modello si può cambiare anche a metà chat ([Help Center](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)).
+
+Se non sai quale scegliere, chiedilo a Claude stesso descrivendo il lavoro:
+
+```text
+Devo [descrivi il lavoro]. Quale modello e quale livello di effort mi consigli tra quelli del menu, e perché?
+Se non sei sicuro dei modelli disponibili oggi, dimmelo e ti scrivo io quelli che vedo nel menu.
+```
+
+> [!errore]
+> Claude conosce i modelli usciti fino a quando è stato addestrato, quindi a volte consiglia un modello che nel menu non c'è più: incollagli i nomi che vedi tu e chiedigli di scegliere tra quelli.
+
+> [!approfondimento] Con un piano a pagamento
+> I piani a pagamento hanno più modelli, compresi i più potenti, che si trovano sotto **More models**. I modelli più grandi e gli effort più alti consumano il limite di utilizzo più in fretta, quindi conviene tenerli per i lavori che ne hanno bisogno.
 
 ## Facoltativo: ui-ux-pro-max
 
