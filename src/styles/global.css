@@ -4,6 +4,8 @@
 /* Literata self-hosted via fontsource: niente Google Fonts a runtime. */
 @import "@fontsource-variable/literata/index.css";
 @import "@fontsource-variable/literata/opsz-italic.css";
+/* Public Sans per il testo: Literata resta solo nei titoli (variante B scelta da Alberto, 5/12/2026) */
+@import "@fontsource-variable/public-sans/index.css";
 
 /* DIREZIONE A, «fratello di filoconduttore» (scelta il 23/11/2026, design/a-fratello.html).
    La grammatica è quella di FC al buio (quadretti, Literata, maiuscoletto spaziato,
@@ -22,7 +24,8 @@
   --color-trappola: #8a4f4f;
   --color-trappola-testo: #e08b84;
 
-  --font-sans: "Literata Variable", Literata, Charter, Georgia, serif;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-serif: "Literata Variable", Literata, Charter, Georgia, serif;
   --radius-card: 6px;
 }
 
@@ -279,3 +282,11 @@ h1, h2, h3 { text-wrap: balance; }
   .lez { grid-template-columns: 1fr; gap: 28px; }
   .toc { position: static; order: 2; }
 }
+
+/* Titoli in Literata a peso 500, testo in Public Sans (variante B, 5/12/2026).
+   Fuori dai layer apposta: vince sui pesi 700 dei singoli componenti. */
+h1, h2, h3, .logo, .card .n, .price, .toc-nome, .navlez b { font-family: var(--font-serif); font-weight: 500; letter-spacing: -.01em; }
+.hero h1 { font-size: 64px; font-weight: 450; }
+.testo p, .testo li { font-size: 17px; }
+.top nav { font-weight: 500; }
+@media (max-width: 900px) { .hero h1 { font-size: 42px; } }
