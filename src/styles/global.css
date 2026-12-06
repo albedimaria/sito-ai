@@ -15,7 +15,7 @@
   --color-inchiostro: #e6e3da;
   --color-grigio: #a3a59c;
   --color-linea: #2e3431;
-  --color-quadretto: #1a1f1c;
+  --color-quadretto: #161a18; /* più tenue: i quadretti scaldano i margini, non stanno sotto le righe */
   --color-vr: #6cc0ad;
   --color-vr-scuro: #4f9e8c;
   --color-su-vr: #0e1211;
@@ -54,6 +54,8 @@ body {
   background-size: 28px 28px;
 }
 a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-vr); outline-offset: 3px; }
 
 @layer components {
@@ -80,7 +82,7 @@ a { color: inherit; }
 
   /* hero */
   .hero { padding: 70px 0 54px; }
-  .hero h1 { font-size: 62px; line-height: 1.06; font-weight: 700; letter-spacing: -.015em; max-width: 900px; }
+  .hero h1 { font-size: 56px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; max-width: 900px; }
   .hero h1 em { font-style: italic; color: var(--color-vr); font-weight: 600; }
   .hero p { font-size: 21px; color: var(--color-grigio); max-width: 720px; margin-top: 22px; }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
@@ -107,14 +109,14 @@ a { color: inherit; }
 
   /* sezioni */
   .sec { padding: 56px 0; }
-  .sec-h { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 26px; }
-  .sec-h h2 { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
-  .sec-h p { color: var(--color-grigio); max-width: 470px; font-size: 16.5px; }
-  .scopo { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
-  .scopo h2 { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
-  .scopo p { font-size: 18.5px; margin-bottom: 16px; max-width: 640px; }
+  /* titolo di sezione: la frase sta sotto il titolo, mai di fianco (Alberto, 5/12/2026) */
+  .sec-h { margin-bottom: 28px; }
+  .sec-h h2, .scopo h2 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
+  .sec-h p { color: var(--color-grigio); max-width: 640px; font-size: 17.5px; line-height: 1.65; margin-top: 10px; }
+  .scopo h2 { margin-bottom: 18px; }
+  .scopo p { font-size: 18px; line-height: 1.7; margin-bottom: 16px; max-width: 680px; }
   .page-h { padding: 52px 0 8px; }
-  .page-h h1 { font-size: 50px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; margin-top: 10px; max-width: 860px; }
+  .page-h h1 { font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; margin-top: 10px; max-width: 860px; }
   .page-h p { font-size: 20px; color: var(--color-grigio); max-width: 720px; margin-top: 14px; }
 
   /* card col numero grande */
@@ -195,8 +197,8 @@ a { color: inherit; }
   .art { max-width: 720px; min-width: 0; }
   .crumb { font-size: 14px; color: var(--color-grigio); }
   .crumb a { text-decoration: none; }
-  .art h1 { font-size: 50px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; margin: 12px 0 16px; }
-  .art .sub { font-size: 20px; color: var(--color-grigio); margin-bottom: 26px; }
+  .art h1 { font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -.015em; margin: 12px 0 16px; }
+  .art .sub { font-size: 19px; line-height: 1.6; color: var(--color-grigio); margin-bottom: 26px; }
   .facts { display: flex; flex-wrap: wrap; gap: 28px; border-top: 1px solid var(--color-linea); border-bottom: 1px solid var(--color-linea); padding: 12px 0; margin-bottom: 30px; font-size: 15px; }
   .facts dt { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-grigio); }
   .navlez { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--color-linea); padding-top: 18px; margin-top: 36px; }
@@ -205,14 +207,16 @@ a { color: inherit; }
   .navlez b { font-size: 19px; }
 
   /* il testo delle lezioni (markdown) */
-  .testo p { margin-bottom: 18px; font-size: 18.5px; }
-  .testo h2 { font-size: 28px; font-weight: 700; margin: 34px 0 12px; line-height: 1.2; }
+  /* misure di filoconduttore: 17-18px e interlinea 1.75, il chiaro su scuro vuole aria fra le righe */
+  .testo { line-height: 1.75; }
+  .testo p { margin-bottom: 18px; font-size: 17.5px; }
+  .testo h2 { font-size: 26px; font-weight: 700; margin: 38px 0 10px; line-height: 1.25; letter-spacing: -.015em; }
   .testo h3 { font-size: 22px; font-weight: 700; margin: 26px 0 10px; }
-  .testo ul, .testo ol { padding-left: 22px; margin-bottom: 18px; font-size: 18.5px; }
+  .testo ul, .testo ol { padding-left: 22px; margin-bottom: 18px; font-size: 17.5px; }
   .testo ul { list-style: disc; }
   .testo ol { list-style: decimal; }
   .testo li { margin-bottom: 8px; }
-  .testo a { color: var(--color-vr); }
+  .testo a { color: var(--color-vr); text-underline-offset: .2em; text-decoration-thickness: 1px; }
   .testo code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; background: #232a27; padding: 1px 6px; border-radius: 3px; }
   .testo pre { margin-bottom: 18px; padding: 16px; border-radius: var(--radius-card); overflow-x: auto; font-size: 15px; }
   .testo pre code { background: none; padding: 0; }
@@ -220,7 +224,7 @@ a { color: inherit; }
   /* blocchi con l'etichetta sul bordo (vedi src/lib/remark-blocchi.mjs) */
   .blk { border: 1px solid var(--color-linea); border-radius: var(--radius-card); padding: 22px 24px 14px; margin: 26px 0; position: relative; background: var(--color-foglio); }
   .blk > .eyebrow { position: absolute; top: -9px; left: 18px; background: var(--color-carta); padding: 0 8px; line-height: 1.3; }
-  .blk ol, .blk ul { font-size: 17.5px; }
+  .blk ol, .blk ul { font-size: 17px; }
   .blk p { font-size: 17px; margin-bottom: 8px; }
   .blk-verifica { border-color: var(--color-vr-scuro); }
   .blk-verifica ul { list-style: none; padding: 0; }
