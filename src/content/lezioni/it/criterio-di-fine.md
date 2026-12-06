@@ -40,7 +40,7 @@ Il criterio controlla solo quello che c'è scritto, quindi se la richiesta ha qu
 
 ## Il mio caso
 
-Quando adatto il CV a un annuncio i controlli sono sempre gli stessi: resta su una pagina, la struttura del modello non cambia, cambiano solo i tre progetti e a volte i punti del lavoro da freelance, e il file si legge bene nei sistemi automatici che le aziende usano per filtrare i candidati.
+Quando adatto il CV a un annuncio, con il metodo della lezione [Il CV adattato, partendo dal tuo](/it/lavoro/cv/), i controlli sono sempre gli stessi: resta su una pagina, la struttura del modello non cambia, cambiano solo i tre progetti e a volte i punti del lavoro da freelance, e il file si legge bene nei sistemi automatici che le aziende usano per filtrare i candidati.
 
 La copertura l'ho imparata alla finale dell'Italian Hackathon League, dove in cinque ore bisognava costruire da zero un CRM con dentro un assistente in chat: l'assistente passava 40 test su 40 dei miei, e su quelli della giuria è arrivato al 44%, perché i miei test coprivano solo una parte dei casi previsti dal brief. Il distacco dai primi classificati è venuto quasi tutto da lì.
 
