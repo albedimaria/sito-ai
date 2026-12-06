@@ -93,8 +93,8 @@ export const TESTI: Record<Lingua, Testi> = {
     successiva: 'successiva →',
     segnaposto: 'contenuto segnaposto',
     home: {
-      titolo: 'Ottieni il massimo da Claude',
-      titoloAccento: 'per quello che devi fare',
+      titolo: 'Ottieni il massimo dal tuo Claude',
+      titoloAccento: '',
       intro:
         'È un percorso per chi non ha basi e per cui Claude è ancora un mistero, che parte da come scrivergli nel modo giusto e arriva ad automatizzare le attività che oggi fai a mano per farti risparmiare tempo.',
       inizia: 'Inizia il percorso →',

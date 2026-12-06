@@ -19,7 +19,7 @@ const copie = 4;
   {h ? (
     <>
       <div class="wrap hero">
-        <h1>{h.titolo} <em>{h.titoloAccento}</em></h1>
+        <h1>{h.titolo}{h.titoloAccento && <> <em>{h.titoloAccento}</em></>}</h1>
         <p>{h.intro}</p>
         <div class="actions">
           <a class="btn btn-pieno" href={url.percorso(lang)}>{h.inizia}</a>
