@@ -75,6 +75,9 @@ for (const g of GRADINI) {
 }
 const idLezioni = new Set(lezioni.map((l) => l.id));
 
+// Lezioni della sezione Design: fuori dalle soglie, servono solo a controllare i link dei casi.
+const idDesign = new Set(leggi('design').filter((d) => it(d) && pubblicato(d)).map((d) => d.id));
+
 // Casi studio
 const tuttiCasi = leggi('casi');
 const casi = tuttiCasi.filter((c) => it(c) && pubblicato(c) && vero(c));
@@ -85,6 +88,10 @@ for (const c of casi) {
   const rotti = link.filter((id) => !idLezioni.has(id));
   if (rotti.length) errori.push(`${c.file}: link a lezioni che non esistono o non sono pubblicate: ${rotti.join(', ')}`);
   if (validi.length === 0) errori.push(`${c.file}: nessun link a una lezione IT pubblicata`);
+  const linkDesign = Array.isArray(c.data.design) ? c.data.design : [];
+  const rottiDesign = linkDesign.filter((id) => !idDesign.has(id));
+  if (rottiDesign.length)
+    errori.push(`${c.file}: link a lezioni Design che non esistono o non sono pubblicate: ${rottiDesign.join(', ')}`);
 }
 
 // Pacchetto

@@ -50,6 +50,8 @@ const casi = defineCollection({
     lingua,
     gradino: z.enum(['chiedere', 'affidare', 'costruire']).optional(),
     lezioni: z.array(z.string()).default([]),
+    /** Gli id delle lezioni della sezione Design ("it/<slug>"), se il caso ne parla. */
+    design: z.array(z.string()).default([]),
     /** La scheda per il cliente su albertodimaria.com, se c'è. */
     scheda: z.string().url().optional(),
     ordine: z.number().int().default(0),

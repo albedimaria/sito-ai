@@ -25,6 +25,9 @@ const { Content } = await render(caso);
 const collegate = (await getEntries(d.lezioni.map((id) => ({ collection: 'lezioni' as const, id })))).filter(
   (l) => l && l.data.stato === 'pubblicato',
 );
+const collegateDesign = (await getEntries(d.design.map((id) => ({ collection: 'design' as const, id })))).filter(
+  (l) => l && l.data.stato === 'pubblicato',
+);
 ---
 
 <Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
@@ -34,6 +37,9 @@ const collegate = (await getEntries(d.lezioni.map((id) => ({ collection: 'lezion
       <ol>
         {collegate.map((l) => (
           <li><a href={url.lezione(lang, slugDi(l!.id))}>{l!.data.titolo}</a></li>
+        ))}
+        {collegateDesign.map((l) => (
+          <li><a href={url.lezioneDesign(lang, slugDi(l!.id))}>{l!.data.titolo}</a></li>
         ))}
       </ol>
     </aside>

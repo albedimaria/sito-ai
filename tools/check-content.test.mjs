@@ -143,3 +143,19 @@ test('un pacchetto che non conviene sull’ora singola fallisce, a listino e al 
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /al lancio il pacchetto costa 45 €\/h/);
 });
+
+test('un caso con un link rotto a una lezione Design fallisce', () => {
+  const root = sitoCompleto();
+  scrivi(root, 'casi/it/c9.md', 'titolo: C9\ndescrizione: d\nlingua: it\nlezioni: [it/l0]\ndesign: [it/non-esiste]\nstato: pubblicato');
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /lezioni Design che non esistono/);
+});
+
+test('un caso con un link a una lezione Design pubblicata passa', () => {
+  const root = sitoCompleto();
+  scrivi(root, 'design/it/d1.md', 'titolo: D1\ndescrizione: d\nlingua: it\nordine: 1\nstato: pubblicato');
+  scrivi(root, 'casi/it/c9.md', 'titolo: C9\ndescrizione: d\nlingua: it\nlezioni: [it/l0]\ndesign: [it/d1]\nstato: pubblicato');
+  const r = gira(root);
+  assert.equal(r.status, 0, r.stderr);
+});

@@ -5,7 +5,7 @@ description: Propone due o tre direzioni visive diverse fra loro per un sito o u
 
 # Direzioni
 
-Una proposta sola si accetta o si rifiuta, mentre due o tre direzioni diverse messe fianco a fianco fanno capire alla persona cosa vuole. Il codice vero si scrive solo dopo la scelta.
+Una proposta sola si accetta o si rifiuta, mentre due o tre direzioni diverse messe fianco a fianco fanno capire alla persona cosa vuole. Il codice del sito si scrive solo dopo la scelta.
 
 ## 1. Cosa serve prima
 
@@ -27,7 +27,7 @@ Per ogni direzione:
 1. un nome di due o tre parole che dica l'idea;
 2. da quali reference viene, e cosa prende da ognuna;
 3. i valori: colori in esadecimale, font, raggio degli angoli;
-4. **la pagina di prova**, costruita con il contenuto vero della persona, non con un testo segnaposto: in claude.ai come design o artifact, in Claude Code come file HTML o con il comando di design disponibile.
+4. **la pagina di prova**, costruita con il contenuto della persona, non con un testo segnaposto: in claude.ai come design o artifact, in Claude Code come file HTML o con il comando di design disponibile.
 
 Nessuna direzione usa i default da AI elencati in `NOTES.md` n√© questi: sfondo crema con terracotta, parola del titolo in corsivo colorato, etichette 01/02/03, etichette in monospace ovunque, bottoni a pillola, gradiente viola, tre card uguali sotto il titolo.
 
@@ -63,5 +63,5 @@ Spiega alla persona di salvarlo nella cartella del progetto accanto a `refs/`: √
 
 ## Regole
 
-- Le pagine di prova usano il testo vero della persona; dove manca, `[__]`.
+- Le pagine di prova usano il testo della persona; dove manca, `[__]`.
 - Niente layout, immagini o loghi copiati dalle reference.

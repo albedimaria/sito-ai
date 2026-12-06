@@ -5,11 +5,11 @@ description: Fa i controlli misurabili di una pagina prima di pubblicarla (contr
 
 # Controlli
 
-Il gusto non si misura, mentre la conformità sì: un testo grigio chiaro su bianco o un pulsante troppo piccolo per il dito sono difetti che l'occhio di chi ha fatto la pagina non vede più. Questa skill li misura sulla pagina vera.
+Il gusto non si misura, mentre la conformità sì: un testo grigio chiaro su bianco o un pulsante troppo piccolo per il dito sono difetti che l'occhio di chi ha fatto la pagina non vede più. Questa skill li misura sulla pagina online o in anteprima.
 
 ## 1. Come misurare
 
-- **In Claude Code** apri la pagina nel browser di anteprima e misura sugli elementi veri: colori calcolati, misure in pixel, posizioni (con `getBoundingClientRect`), su desktop e a 375 px di larghezza.
+- **In Claude Code** apri la pagina nel browser di anteprima e misura sugli elementi della pagina: colori calcolati, misure in pixel, posizioni (con `getBoundingClientRect`), su desktop e a 375 px di larghezza.
 - **In una chat** puoi solo stimare dagli screenshot: dillo, e tratta i risultati come da confermare.
 
 Senza la pagina davanti non dare esiti: un controllo che non ha trovato elementi da controllare non è un controllo superato.

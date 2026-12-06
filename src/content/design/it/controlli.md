@@ -27,7 +27,7 @@ Le soglie del contrasto vengono dalle linee guida sull'accessibilità del web, l
 
 ## La skill controlli
 
-La skill **controlli** misura la pagina vera, riporta ogni problema con il valore misurato e quello richiesto, e propone le correzioni in ordine di importanza.
+La skill **controlli** misura la pagina online o in anteprima, riporta ogni problema con il valore misurato e quello richiesto, e propone le correzioni in ordine di importanza.
 
 > [!procedura]
 > 1. Installa [il file della skill](/scarica/controlli/SKILL.md) in Claude Code, oppure scarica [controlli.zip](/scarica/controlli.zip) per claude.ai.
@@ -41,7 +41,7 @@ Non cambiare niente prima che ti dica di sì.
 ```
 
 > [!errore]
-> Su claude.ai Claude vede solo gli screenshot e i valori li stima, quindi i risultati vanno presi come indicazioni, mentre in Claude Code misura gli elementi veri della pagina, ed è lì che il controllo vale prima di pubblicare.
+> Su claude.ai Claude vede solo gli screenshot e i valori li stima, quindi i risultati vanno presi come indicazioni, mentre in Claude Code misura gli elementi della pagina uno per uno, ed è lì che il controllo vale prima di pubblicare.
 
 ## Il mio caso
 

@@ -1,7 +1,7 @@
 ---
 # BOZZA scritta da Claude il 05/12/2026 dal metodo frontend di Alberto: va riletta.
 titolo: Il giro con lo screenshot
-descrizione: Giudicare il design sulla pagina vera e non sul codice, confrontarla con le reference e correggere una cosa per volta finché regge.
+descrizione: Giudicare il design sullo screenshot e non sul codice, confrontarlo con le reference e correggere una cosa per volta finché regge.
 lingua: it
 ordine: 5
 tempo: 30 min

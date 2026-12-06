@@ -30,7 +30,7 @@ Controlla la pagina contro questo elenco e riporta solo quelli presenti, ognuno 
 **I segni di struttura**
 - tutte le sezioni con lo stesso ritmo: titolo, frase, griglia;
 - testi segnaposto che promettono senza dire niente («Trasforma il tuo lavoro»);
-- nessuna immagine vera, nessun dettaglio che leghi la pagina a chi la fa.
+- nessuna immagine propria, nessun dettaglio che leghi la pagina a chi la fa.
 
 Per ogni default trovato scrivi una riga: cosa è, dove si vede, quanto pesa (molto, poco).
 

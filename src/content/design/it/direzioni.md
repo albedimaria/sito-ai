@@ -1,7 +1,7 @@
 ---
 # BOZZA scritta da Claude il 05/12/2026 dal metodo frontend di Alberto: va riletta.
 titolo: Due o tre direzioni
-descrizione: Farsi proporre direzioni visive diverse fra loro, vederle fianco a fianco sulla pagina vera e sceglierne una prima di scrivere codice.
+descrizione: Farsi proporre direzioni visive diverse fra loro, vederle fianco a fianco sulla tua pagina e sceglierne una prima di scrivere codice.
 lingua: it
 ordine: 3
 tempo: 45 min
@@ -9,7 +9,7 @@ serve: la lezione Le reference, con NOTES.md pronto
 stato: pubblicato
 ---
 
-Una proposta sola si accetta o si rifiuta, e spesso la si accetta perché non si sa cosa chiedere di diverso, mentre con due o tre direzioni diverse fra loro sulla stessa pagina capisci in pochi minuti cosa ti piace, e solo dopo Claude scrive il codice vero.
+Una proposta sola si accetta o si rifiuta, e spesso la si accetta perché non si sa cosa chiedere di diverso, mentre con due o tre direzioni diverse fra loro sulla stessa pagina capisci in pochi minuti cosa ti piace, e solo dopo Claude scrive il codice del sito.
 
 ## Diverse, non varianti
 
@@ -36,7 +36,7 @@ Proponimi tre direzioni diverse su quella pagina, con il mio testo.
 ```
 
 > [!errore]
-> Se chiedi le direzioni con un testo segnaposto, le scegli per come stanno con un testo che non userai, quindi la pagina di prova va fatta con il testo vero, anche se è ancora una bozza.
+> Se chiedi le direzioni con un testo segnaposto, le scegli per come stanno con un testo che non userai, quindi la pagina di prova va fatta con il tuo testo, anche se è ancora una bozza.
 
 Se nessuna direzione ti convince, dì cosa non va in ognuna: Claude cambia quella dimensione e lascia ferme le altre, e di solito al secondo giro una delle tre funziona.
 

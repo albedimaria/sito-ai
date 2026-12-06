@@ -1,6 +1,6 @@
 ---
 name: giro
-description: Migliora l'aspetto di una pagina a giri, ognuno fatto di screenshot vero della pagina, confronto con le reference e DIREZIONE.md attraverso più lenti (composizione, ritmo, gerarchia del testo, densità, movimento, segni da AI) e correzione di un aspetto per volta. Usala quando una pagina «non convince», «sembra piatta», «c'è qualcosa che non va», dopo una build, o quando qualcuno chiede di sistemare il design di una pagina esistente.
+description: Migliora l'aspetto di una pagina a giri, ognuno fatto di screenshot della pagina, confronto con le reference e DIREZIONE.md attraverso più lenti (composizione, ritmo, gerarchia del testo, densità, movimento, segni da AI) e correzione di un aspetto per volta. Usala quando una pagina «non convince», «sembra piatta», «c'è qualcosa che non va», dopo una build, o quando qualcuno chiede di sistemare il design di una pagina esistente.
 ---
 
 # Giro
@@ -9,7 +9,7 @@ Il codice dice cosa dovrebbe vedersi, lo screenshot dice cosa si vede. Il design
 
 ## 1. Lo screenshot
 
-Guarda la pagina vera, non il codice:
+Guarda la pagina, non il codice:
 
 - in Claude Code, apri la pagina nel browser di anteprima e fai lo screenshot da solo, su desktop e su telefono;
 - in una chat, chiedi alla persona gli screenshot, del primo schermo e della pagina intera.
