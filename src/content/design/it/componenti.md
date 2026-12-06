@@ -5,7 +5,7 @@ descrizione: Far installare a Claude Code i componenti e le animazioni che esist
 lingua: it
 ordine: 4
 tempo: 40 min
-serve: Claude Code e la lezione Due o tre direzioni, con DIREZIONE.md pronto
+serve: Claude Code con un piano a pagamento e la lezione Due o tre direzioni, con DIREZIONE.md pronto
 stato: pubblicato
 ---
 

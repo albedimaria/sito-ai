@@ -6,11 +6,13 @@ lingua: it
 gradino: affidare
 ordine: 10
 tempo: 30 min
-serve: l'app desktop di Claude e la lezione Prima di iniziare
+serve: un piano a pagamento e la lezione Prima di iniziare
 stato: pubblicato
 ---
 
 Un'attività programmata è un compito che Claude fa da solo a un orario fisso, come leggere le mail arrivate nella giornata e lasciarti un riassunto con le cose urgenti in cima, e il punto della lezione è scriverla in modo che faccia la cosa giusta proprio quando tu non stai guardando.
+
+Questa lezione chiede un piano a pagamento, perché le attività programmate ci sono solo da Pro in su ([Help Center](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
 
 ## Il mio caso
 
@@ -30,7 +32,7 @@ La skill **attività** ti fa le domande (cosa deve fare, da dove legge, quando, 
 ## I tre errori
 
 > [!errore]
-> **Il computer è spento e l'attività salta.** Un'attività che gira sul computer funziona solo con il computer acceso e l'app aperta, e a me è saltata due volte su quattro in un mese. Sui piani Pro, Max e Ultra le attività possono girare nel cloud, anche a computer spento ([Help Center](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
+> **L'attività dipende dal computer.** Quando le attività giravano sul computer funzionavano solo con il computer acceso e l'app aperta, e a me è saltata due volte su quattro in un mese. Oggi girano nel cloud anche a computer spento e quelle create sul computer ci si spostano da sole, quindi controlla nella pagina **Scheduled** che le tue siano passate, e ricorda che un'attività nel cloud usa i connettori e i file salvati nel tuo account Claude, e non le cartelle del computer ([Help Center](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
 
 > [!errore]
 > **La fonte non si raggiunge e il riassunto esce vuoto.** Un riassunto vuoto sembra «oggi non è arrivato niente», quindi l'attività deve scrivere in cima che non è riuscita a leggere la fonte invece di consegnare un risultato vuoto che sembra a posto.

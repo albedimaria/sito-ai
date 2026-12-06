@@ -6,21 +6,17 @@ lingua: it
 gradino: chiedere
 ordine: 1
 tempo: 15 min
-serve: un account Claude, meglio se a pagamento
+serve: un account Claude, anche gratuito
 stato: pubblicato
 ---
 
 Ogni lezione del percorso ti dà una skill da scaricare, cioè un file che insegna a Claude come fare un lavoro preciso, e tutte partono dalla stessa skill, il kickoff, che ti fa le domande giuste prima di iniziare.
 
-## Il piano
-
-Le skill funzionano anche sul piano gratuito, ma l'intervista iniziale richiede parecchi messaggi e sul gratuito il limite arriva presto, quindi per seguire il percorso conviene un piano a pagamento.
-
 ## Le impostazioni
 
 > [!procedura]
-> 1. Apri claude.ai e vai in **Impostazioni > Funzionalità**.
-> 2. Attiva **l'esecuzione del codice e la creazione di file**: senza questa opzione le skill non si caricano.
+> 1. Apri claude.ai e vai in **Settings > Capabilities**.
+> 2. Attiva **Code execution and file creation**, che nelle impostazioni nuove si chiama **Create and edit files**: senza questa opzione le skill non si caricano ([Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
 
 ## La skill kickoff
 
@@ -51,7 +47,9 @@ Se non sei sicuro dei modelli disponibili oggi, dimmelo e ti scrivo io quelli ch
 > Claude conosce i modelli usciti fino a quando è stato addestrato, quindi a volte consiglia un modello che nel menu non c'è più: incollagli i nomi che vedi tu e chiedigli di scegliere tra quelli.
 
 > [!approfondimento] Con un piano a pagamento
-> I piani a pagamento hanno più modelli, compresi i più potenti, che si trovano sotto **More models**. I modelli più grandi e gli effort più alti consumano il limite di utilizzo più in fretta, quindi conviene tenerli per i lavori che ne hanno bisogno.
+> Le skill funzionano anche sul piano gratuito, ma le interviste delle skill richiedono parecchi messaggi e sul gratuito il limite arriva presto, quindi per seguire tutto il percorso conviene un piano a pagamento.
+>
+> I piani a pagamento hanno anche più modelli, compresi i più potenti, che si trovano sotto **More models**. I modelli più grandi e gli effort più alti consumano il limite di utilizzo più in fretta, quindi conviene tenerli per i lavori che ne hanno bisogno.
 
 ## Facoltativo: ui-ux-pro-max
 
@@ -68,6 +66,6 @@ Se non sei sicuro dei modelli disponibili oggi, dimmelo e ti scrivo io quelli ch
 > [!verifica]
 > - [ ] L'esecuzione del codice è attiva.
 > - [ ] **kickoff** è nella lista delle skill, acceso.
-> - [ ] In una chat nuova, scrivendo «aiutami a preparare una presentazione», Claude ti fa una domanda alla volta.
+> - [ ] In una chat nuova, scrivendo «aiutami a preparare una presentazione», Claude ti fa una domanda per messaggio.
 
 Fonte per il caricamento: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), Help Center di Anthropic.

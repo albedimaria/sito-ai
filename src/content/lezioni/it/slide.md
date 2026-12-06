@@ -14,7 +14,7 @@ Chiedere a Claude «fammi delle slide» dà slide che sembrano tutte uguali, men
 
 ## Cosa fa la skill
 
-Ti fa otto domande, una alla volta e ognuna con una proposta di risposta: a cosa servono le slide, quanto dura la presentazione, il materiale, il tono con qualche esempio che ti piace, logo e colori obbligati, se servono le note per chi parla, il formato finale e se vuoi aggiungere altro.
+Ti fa otto domande, una per messaggio e ognuna con una proposta di risposta: a cosa servono le slide, quanto dura la presentazione, il materiale, il tono con qualche esempio che ti piace, logo e colori obbligati, se servono le note per chi parla, il formato finale e se vuoi aggiungere altro.
 
 Poi ti mostra la direzione grafica, che prende dagli esempi che hai caricato oppure, se non ne hai, ti propone in due versioni con una slide di prova ciascuna, e ti fa approvare la scaletta, una riga per slide, prima di costruire.
 
@@ -38,7 +38,7 @@ Le guardano: [chi le guarda].
 Ho [quanti] minuti.
 Ti ho caricato il materiale: usa solo quello e non inventare dati.
 Se hai degli esempi di slide che ti piacciono, caricali e scrivi: gli esempi sono nelle immagini.
-Fammi le domande che mancano una alla volta.
+Fammi le domande che mancano, una per messaggio.
 ```
 
 Gli spazi che non sai riempire lasciali vuoti: la skill te li chiede.
@@ -57,7 +57,7 @@ Le correzioni si chiedono slide per slide, indicando il numero, così Claude non
 > - Prima di scaricarla riempi gli spazi `[__]` che Claude ha lasciato e provala ad alta voce.
 
 > [!verifica]
-> - [ ] Claude ti ha fatto le domande una alla volta e ti ha mostrato il riassunto.
+> - [ ] Claude ti ha fatto le domande una per messaggio e ti ha mostrato il riassunto.
 > - [ ] Hai approvato la scaletta prima che costruisse.
 > - [ ] Nessun numero o nome nelle slide viene da fuori dal tuo materiale, e gli spazi `[__]` sono elencati alla fine.
 > - [ ] Hai scaricato le slide nel formato che ti serve.

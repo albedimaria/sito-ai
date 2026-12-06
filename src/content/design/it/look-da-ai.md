@@ -25,7 +25,10 @@ Uno o due di questi possono essere una scelta, e se ti piacciono restano, ma qua
 
 ## Il modello conta
 
-Molto dipende dal modello che scegli: con Fable 5.2 è più facile arrivare a qualcosa di quasi pronto, perché propone già una direzione sua, mentre con Opus 5.5 servono prompt più tecnici, la lista dei default da evitare e più tentativi. Il consiglio è usare il modello migliore che hai, compatibilmente con quello che devi fare, e tenere i modelli più piccoli per le modifiche precise. Come sceglierlo è nella lezione [Prima di iniziare](/it/percorso/prerequisiti/).
+Molto dipende dal modello che scegli, e il consiglio è usare il modello migliore che hai, compatibilmente con quello che devi fare, e tenere i modelli più piccoli per le modifiche precise. Come sceglierlo è nella lezione [Prima di iniziare](/it/percorso/prerequisiti/).
+
+> [!approfondimento] Con un piano a pagamento
+> I modelli più grandi si trovano sotto **More models**: con Fable 5.2 è più facile arrivare a qualcosa di quasi pronto, perché propone già una direzione sua, mentre con Opus 5.5 servono prompt più tecnici, la lista dei default da evitare e più tentativi.
 
 ## La skill occhio
 

@@ -13,7 +13,7 @@ Claude scrive il codice di una pagina e ti dice che è pronta, ma il codice dice
 
 ## Le lenti
 
-Guardare una pagina e dire «non mi convince» non aiuta Claude a correggerla, mentre funziona guardarla con una domanda alla volta:
+Guardare una pagina e dire «non mi convince» non aiuta Claude a correggerla, mentre funziona guardarla con una domanda per giro:
 
 - **composizione**: cosa vedi per primo, e se il primo schermo dice cos'è la pagina;
 - **ritmo**: se le sezioni hanno tutte la stessa forma e quindi annoiano;
@@ -22,7 +22,7 @@ Guardare una pagina e dire «non mi convince» non aiuta Claude a correggerla, m
 - **movimento**: se aiuta o distrae;
 - **segni da AI**: i default della lezione [Riconoscere il look da AI](/it/design/look-da-ai/).
 
-## Una mossa alla volta
+## Una mossa per giro
 
 Ogni giro corregge la cosa più importante con una mossa piccola, uno spazio, una misura, un colore, e si chiude con un nuovo screenshot affiancato a quello di prima. Quello che funziona non si tocca, e se due mosse di fila peggiorano la pagina si torna alla versione che piaceva invece di accumulare correzioni.
 
