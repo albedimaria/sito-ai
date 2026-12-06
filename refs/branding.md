@@ -1,0 +1,62 @@
+# Branding sito-ai: la regola contro il gusto di Simone
+
+Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c'è scritto "mio" è un parere di Claude, non una decisione di Simone. Alberto o il suo Claude: prima di toccare colori, font o grafica leggete questo file; le richieste di Simone sono in `TODO.md`.
+
+## Decisioni già prese (da Alberto, non da Simone)
+- 23/11/2026: direzione A «fratello di filoconduttore» (`design/a-fratello.html`): quadretti, Literata, marquee, card col numero grande, blocchi con l'etichetta sul bordo, accento verderame, solo scuro.
+- 5/12/2026: titoli in Literata, testo in Public Sans (variante B dei font); etichette in minuscolo senza spaziatura; la frase sotto il titolo di sezione, mai di fianco.
+
+## Decisioni di Simone
+- Nessuna ancora (6 dic, 20:40). La direzione che ha in mente era vuota nel primo messaggio: sono in `TODO.md` le tre proposte da guardare.
+
+## Com'è oggi (letto dal codice e dal sito, 6 dic 2026)
+Sito scuro, verde-nero con quadretti molto tenui, titoli in serif, un solo accento verde-acqua («verderame»). Home: hero, striscia in movimento con le parole chiave, lezione zero, tre card dei gradini, metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
+
+## Regole vs gusto
+| Tema | La regola dice | Oggi | Nota |
+|---|---|---|---|
+| Quanti colori | pochi, con un ruolo | 11 valori: 5 neutri, 1 sfondo a quadretti, 3 verderame, 2 per l'errore | ok; l'errore (rosso spento) è l'unico colore fuori dall'accento, ha un ruolo preciso |
+| Accento | uno solo, usato poco | verderame su bottone, link, etichette, bordi delle card in evidenza, striscia piena | mio: oggi è usato molto (striscia piena + etichette + bordi + numeri); la striscia è l'uso più pesante |
+| Font | al massimo due famiglie | Literata (titoli) + Public Sans (testo) | ok |
+| Tema scuro | niente nero/bianco puri | `#121514` e `#e6e3da` | ok |
+| Colori fuori palette | o eccezione scritta o fuori | `#8ad6c4` (hover bottone), `#1c2220` (hover card), `#232a27` (sfondo codice) | mio: tre valori hard-coded nel CSS, non sono token; da scrivere come eccezioni o da portare nei token |
+| Solo scuro | SPEC: «Solo scuro» | — | la proposta B (chiaro) contraddice questa riga: serve il via di Alberto |
+
+## Palette (da `src/styles/global.css`)
+| Ruolo | Nome | Hex | Dove |
+|---|---|---|---|
+| Sfondo | carta | `#121514` | pagina, testata, piede |
+| Superficie | foglio | `#191d1b` | card, blocchi, offerta |
+| Testo | inchiostro | `#e6e3da` | testo e titoli |
+| Testo secondario | grigio | `#a3a59c` | sottotitoli, etichette |
+| Linee | linea | `#2e3431` | bordi e separatori |
+| Quadretti | quadretto | `#161a18` | trama dello sfondo |
+| Accento | vr | `#6cc0ad` | bottone pieno, link, etichette, striscia |
+| Accento scuro | vr-scuro | `#4f9e8c` | bordi delle card in evidenza |
+| Testo su accento | su-vr | `#0e1211` | testo sul bottone e sulla striscia |
+| Errore bordo / testo | trappola | `#8a4f4f` / `#e08b84` | blocco «errore», avviso, segnaposto |
+
+## Font
+Literata Variable (titoli, peso 500, `--font-serif`), Public Sans Variable (testo, `--font-sans`). Self-hosted con fontsource, niente Google Fonts a runtime. Corpo 17.5px, interlinea 1.6–1.75.
+
+## Contrasti misurati (WCAG), oggi
+| Coppia | Rapporto | Esito |
+|---|---|---|
+| inchiostro su carta | 14.32 | passa |
+| grigio su carta | 7.37 | passa |
+| grigio su foglio | 6.83 | passa |
+| verderame su carta | 8.56 | passa |
+| verderame su foglio | 7.93 | passa |
+| testo scuro su verderame (bottone, striscia) | 8.79 | passa |
+| testo errore su carta / su foglio | 7.17 / 6.65 | passa |
+| bordo linea su carta | 1.44 | decorativo, non è testo |
+
+## Proposte in prova (6 dic 2026, 20:40; tutte idee mie, nessuna decisa)
+Prove fatte sul sito vero (home e «lezione zero», pc e telefono), solo con un foglio di stile sovrapposto: nel repo non è cambiato nulla.
+- **A asciugato**: stessa palette e stessi font; via quadretti e striscia; l'accento resta solo su bottone e link; etichette e bordi diventano grigi. Rischio: meno carattere, perde la «parentela» con filoconduttore (la striscia e i quadretti sono la grammatica del fratello).
+- **B quaderno (chiaro)**: carta `#f3f1ea`, foglio `#fbfaf6`, inchiostro `#1c201e`, verderame scurito `#16705e` (testo su carta 5.29, testo chiaro sul bottone 5.43, passano). Parere mio: per chi non programma il chiaro è meno «da programmatori» e si legge meglio per testi lunghi; contro: contraddice «solo scuro» e la direzione A scelta da Alberto.
+- **C inchiostro blu**: sfondo `#0f1419`, accento giallo burro `#e6c65c` (11.1 su carta). Contro: esce dal verderame, quindi dal «fratello» di filoconduttore (che usa il rame); è la scelta più lontana da quello deciso.
+
+## Fonti
+- `src/styles/global.css`, `src/config/sito.mjs`, `SPEC.md`, `CLAUDE.md`, `design/a-fratello.html`, `design/b-banco.html`, `refs/NOTES.md`.
+- Sito online: https://sito-ai.ing-albertodimaria.workers.dev/it/ (6 dic 2026).
