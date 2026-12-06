@@ -19,7 +19,7 @@ Se hai già dimestichezza con Claude, qui puoi imparare a ottimizzare il prompti
 
 ## Quanto ci vuole
 
-Le lezioni insieme richiedono tutt'al più sei ore, e ognuna dice in alto quanto dura, ma il tempo è indicativo e non conta quello che passi a usare Claude fuori dalle lezioni. Il consiglio è di fare almeno due lezioni a settimana e soprattutto di usare Claude un'ora al giorno, pensando a cosa devi fare e facendolo con lui, perché usandolo ti accorgi dei suoi limiti e dai limiti impari a migliorare il tuo Claude, che intanto si costruisce una memoria su di te e più lo usi più funziona bene.
+Il tempo di tutte le lezioni insieme è nel riquadro in alto, che si aggiorna quando ne esce una nuova, e ognuna dice all'inizio quanto dura, ma il tempo è indicativo e non conta quello che passi a usare Claude fuori dalle lezioni. Il consiglio è di fare almeno due lezioni a settimana e soprattutto di usare Claude un'ora al giorno, pensando a cosa devi fare e facendolo con lui, perché usandolo ti accorgi dei suoi limiti e dai limiti impari a migliorare il tuo Claude, che intanto si costruisce una memoria su di te e più lo usi più funziona bene.
 
 ## Il piano da usare
 
