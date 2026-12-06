@@ -39,7 +39,8 @@ const copie = 4;
 
       <section class="wrap sec scopo">
         <h2>{h.scopo.titolo}</h2>
-        <div>{h.scopo.testo.map((par) => <p>{par}</p>)}</div>
+        <p class="scopo-lead">{h.scopo.testo[0]}</p>
+        {h.scopo.testo.length > 1 && <div class="scopo-cols">{h.scopo.testo.slice(1).map((par) => <p>{par}</p>)}</div>}
       </section>
 
       <section class="wrap sec">

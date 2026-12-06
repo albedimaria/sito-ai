@@ -55,20 +55,23 @@ body {
 }
 a { color: inherit; }
 h1, h2, h3 { text-wrap: balance; }
-p, li { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--color-vr); outline-offset: 3px; }
 
 @layer components {
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 40px; width: 100%; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 40px; width: 100%; }
   /* etichette in minuscolo, senza spaziatura: il maiuscoletto spaziato a 12px in un serif si legge male (5/12/2026) */
   .eyebrow { font-size: 14.5px; font-weight: 650; color: var(--color-vr); }
 
   /* testata */
   .top { border-bottom: 1px solid var(--color-linea); background: var(--color-carta); }
-  .top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  /* nome a sinistra e lingue a destra stanno fuori dalla colonna; ricerca e capitoli dentro (Alberto, 5/12/2026) */
+  .top-in { display: grid; grid-template-columns: 1fr minmax(0, 1060px) 1fr; column-gap: 32px; align-items: center; height: 64px; padding: 0 28px; }
+  .top-in > .logo { justify-self: start; }
+  .top-in > .lang { justify-self: end; }
+  .top-col { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
   .logo { font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
   .logo em { color: var(--color-vr); font-style: italic; }
-  .top .search { margin: 0 auto; width: 220px; }
+  .top .search { flex: 0 1 240px; min-width: 130px; }
   .top .search input {
     width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--color-linea);
     font: inherit; font-size: 14.5px; color: var(--color-inchiostro); padding: 4px 2px;
@@ -82,10 +85,10 @@ p, li { text-wrap: pretty; }
   .lang [aria-current="true"] { color: var(--color-inchiostro); font-weight: 700; }
 
   /* hero */
-  .hero { padding: 70px 0 54px; }
+  .hero { padding-block: 70px 54px; }
   .hero h1 { font-size: 56px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; max-width: 900px; }
   .hero h1 em { font-style: italic; color: var(--color-vr); font-weight: 600; }
-  .hero p { font-size: 21px; color: var(--color-grigio); max-width: 720px; margin-top: 22px; }
+  .hero p { font-size: 21px; color: var(--color-grigio); max-width: 780px; margin-top: 22px; }
   .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 
   .btn { display: inline-flex; gap: 10px; align-items: center; padding: 12px 20px; border-radius: var(--radius-card); font-weight: 650; text-decoration: none; font-size: 16px; }
@@ -109,22 +112,25 @@ p, li { text-wrap: pretty; }
   @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
   /* sezioni */
-  .sec { padding: 56px 0; }
+  .sec { padding-block: 56px; }
   /* titolo di sezione: la frase sta sotto il titolo, mai di fianco (Alberto, 5/12/2026) */
   .sec-h { margin-bottom: 28px; }
   .sec-h h2, .scopo h2 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
-  .sec-h p { color: var(--color-grigio); max-width: 640px; font-size: 17.5px; line-height: 1.65; margin-top: 10px; }
-  .scopo h2 { margin-bottom: 18px; }
-  .scopo p { font-size: 18px; line-height: 1.7; margin-bottom: 16px; max-width: 680px; }
-  .page-h { padding: 52px 0 8px; }
+  .sec-h p { color: var(--color-grigio); font-size: 17.5px; line-height: 1.65; margin-top: 10px; }
+  .scopo h2 { margin-bottom: 20px; }
+  /* la prima frase apre in grande, le altre due stanno affiancate sotto: niente muro di testo */
+  .scopo-lead { font-size: 23px; line-height: 1.5; max-width: 900px; }
+  .scopo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--color-linea); }
+  .scopo-cols p { color: var(--color-grigio); font-size: 17px; line-height: 1.65; }
+  .page-h { padding-block: 52px 8px; }
   .page-h h1 { font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; margin-top: 10px; max-width: 860px; }
-  .page-h p { font-size: 20px; color: var(--color-grigio); max-width: 720px; margin-top: 14px; }
+  .page-h p { font-size: 20px; color: var(--color-grigio); max-width: 820px; margin-top: 14px; }
 
   /* card col numero grande */
   .card { background: var(--color-foglio); border: 1px solid var(--color-linea); border-radius: var(--radius-card); padding: 28px 30px; display: flex; flex-direction: column; text-decoration: none; }
   a.card:hover { border-color: var(--color-vr-scuro); }
   .card h3 { font-size: 27px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-  .card p { color: var(--color-grigio); font-size: 16.5px; margin-top: 6px; max-width: 460px; }
+  .card p { color: var(--color-grigio); font-size: 16.5px; margin-top: 6px; }
   .card .foot { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--color-linea); margin-top: auto; padding-top: 16px; }
   .card .n { font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
   .card .u { font-size: 15px; color: var(--color-grigio); }
@@ -180,7 +186,7 @@ p, li { text-wrap: pretty; }
   .piede a:hover { color: var(--color-inchiostro); }
 
   /* pagina lezione */
-  .lez { display: grid; grid-template-columns: 230px 1fr; gap: 56px; padding: 44px 0 20px; }
+  .lez { display: grid; grid-template-columns: 230px 1fr; gap: 56px; padding-block: 44px 20px; }
   .toc { font-size: 15px; position: sticky; top: 20px; align-self: start; }
   .toc .eyebrow { display: block; }
   .toc-nome { display: block; font-size: 17px; margin: 2px 0 12px; }
@@ -243,18 +249,23 @@ p, li { text-wrap: pretty; }
 }
 
 /* telefono e tablet: il mock è solo desktop, qui basta che nulla sbordi */
+@media (max-width: 1100px) {
+  .top-in { grid-template-columns: 1fr auto; height: auto; padding: 12px 40px; row-gap: 10px; }
+  .top-col { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 900px) {
+  .top-in { padding: 12px 16px; }
+  .top-col { flex-direction: column; align-items: stretch; gap: 10px; }
+  .top .search { flex: none; width: 100%; }
+  .top nav { flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
   .wrap { padding: 0 16px; }
-  .top .wrap { height: auto; flex-wrap: wrap; gap: 10px 18px; padding-top: 12px; padding-bottom: 12px; }
-  .top .search { order: 3; width: 100%; }
-  .top nav { order: 4; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; width: 100%; }
-  .lang { margin-left: auto; }
-  .hero { padding: 44px 0 36px; }
+  .scopo-cols { grid-template-columns: 1fr; gap: 14px; }
+  .scopo-lead { font-size: 20px; }
+  .hero { padding-block: 44px 36px; }
   .hero h1 { font-size: 40px; }
   .hero p { font-size: 18.5px; }
-  .sec { padding: 40px 0; }
+  .sec { padding-block: 40px; }
   .sec-h { flex-direction: column; align-items: start; gap: 10px; }
-  .scopo { grid-template-columns: 1fr; gap: 12px; }
   .scopo h2 { font-size: 30px; }
   .sec-h h2, .offer .l h2 { font-size: 30px; }
   .page-h h1, .art h1 { font-size: 36px; }
@@ -267,7 +278,4 @@ p, li { text-wrap: pretty; }
   .offer .l, .offer .r { padding: 28px 22px; }
   .lez { grid-template-columns: 1fr; gap: 28px; }
   .toc { position: static; order: 2; }
-  /* .sec, .hero, .page-h e .lez ridefiniscono padding con la shorthand e azzerano i 16px
-     laterali di .wrap: senza questa riga le sezioni toccano il bordo del telefono. */
-  .wrap.sec, .wrap.hero, .wrap.page-h, .wrap.lez { padding-inline: 16px; }
 }

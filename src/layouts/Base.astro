@@ -69,8 +69,9 @@ const pacchetto = await pacchettoDi(lang);
   </head>
   <body>
     <header class="top" data-pagefind-ignore>
-      <div class="wrap">
+      <div class="top-in">
         <a class="logo" href={url.home(lang)}><Logo /></a>
+        <div class="top-col">
         <form class="search" action={url.cerca(lang)} method="get" role="search">
           <input type="search" name="q" placeholder={`⌕ ${t.cerca.segnaposto}`} aria-label={t.cerca.titolo} />
         </form>
@@ -79,6 +80,7 @@ const pacchetto = await pacchettoDi(lang);
             <a href={m.href} aria-current={sezione === m.sez ? 'page' : undefined}>{m.testo}</a>
           ))}
         </nav>
+        </div>
         <span class="lang">
           {LINGUE.map((l, i) => (
             <>
