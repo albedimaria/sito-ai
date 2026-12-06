@@ -130,4 +130,23 @@ const design = defineCollection({
   }),
 });
 
-export const collections = { lezioni, casi, schede, pacchetto, design };
+/**
+ * Una lezione della sezione "Ricerca lavoro" (SPEC, 06/12/2026): leggere un annuncio, il CV,
+ * la lettera e il colloquio, ognuna con la sua skill. Stessa forma di Design: sezione a sé,
+ * con il suo ordine, fuori dai gradini e fuori dal gate di lancio.
+ */
+const lavoro = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lavoro' }),
+  schema: z.object({
+    titolo: z.string().min(1),
+    descrizione: z.string().min(1),
+    lingua,
+    ordine: z.number().int().positive(),
+    tempo: z.string().optional(),
+    serve: z.string().optional(),
+    stato,
+    segnaposto,
+  }),
+});
+
+export const collections = { lezioni, casi, schede, pacchetto, design, lavoro };

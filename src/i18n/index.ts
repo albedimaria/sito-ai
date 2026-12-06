@@ -28,7 +28,7 @@ export const NOME_GRADINO: Record<Gradino, string> = {
 
 type Testi = {
   locale: string;
-  menu: { percorso: string; casi: string; capire: string; design: string; insieme: string };
+  menu: { percorso: string; casi: string; capire: string; design: string; lavoro: string; insieme: string };
   cerca: { segnaposto: string; titolo: string; nessuno: string };
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
@@ -68,6 +68,8 @@ type Testi = {
   lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
   /** L'intestazione della sezione Design. */
   design?: { titolo: string; testo: string };
+  /** L'intestazione della sezione Ricerca lavoro. */
+  lavoro?: { titolo: string; testo: string };
   caso?: { lezioniCollegate: string; scheda: string };
   capire?: {
     titolo: string;
@@ -81,7 +83,7 @@ type Testi = {
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', insieme: 'lavoriamo insieme' },
+    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', insieme: 'lavoriamo insieme' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -144,6 +146,12 @@ export const TESTI: Record<Lingua, Testi> = {
       testo:
         'È il metodo che uso sui miei siti per chi costruisce con Claude Code, dalle reference alla scelta della direzione fino ai controlli prima di pubblicare, e parte dal riconoscere le scelte che Claude fa quando nessuno gli dà una direzione.',
     },
+    lavoro: {
+      // BOZZA da far rileggere ad Alberto.
+      titolo: 'Cercare lavoro con Claude',
+      testo:
+        'È il metodo che uso per le mie candidature, dal leggere un annuncio contro il mio profilo fino al CV, alla lettera e al colloquio, con una skill per ogni passo che fa lavorare Claude sempre allo stesso modo.',
+    },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
     capire: {
       // Una frase sola e piatta: SEGNAPOSTO finché Alberto non la riscrive.
@@ -156,7 +164,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', insieme: 'trabajemos juntos' },
+    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', insieme: 'trabajemos juntos' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -169,7 +177,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', insieme: 'work with me' },
+    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', insieme: 'work with me' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
@@ -193,6 +201,8 @@ export const url = {
   scheda: (l: Lingua, slug: string) => `/${l}/capire/${slug}/`,
   design: (l: Lingua) => `/${l}/design/`,
   lezioneDesign: (l: Lingua, slug: string) => `/${l}/design/${slug}/`,
+  lavoro: (l: Lingua) => `/${l}/lavoro/`,
+  lezioneLavoro: (l: Lingua, slug: string) => `/${l}/lavoro/${slug}/`,
   insieme: (l: Lingua) => `/${l}/lavoriamo-insieme/`,
   cerca: (l: Lingua) => `/${l}/cerca/`,
 };

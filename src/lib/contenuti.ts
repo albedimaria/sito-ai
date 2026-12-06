@@ -30,6 +30,11 @@ export async function designDi(lang: Lingua) {
   return tutte.sort((a, b) => a.data.ordine - b.data.ordine);
 }
 
+export async function lavoroDi(lang: Lingua) {
+  const tutte = await getCollection('lavoro', (d) => d.data.lingua === lang && d.data.stato === 'pubblicato');
+  return tutte.sort((a, b) => a.data.ordine - b.data.ordine);
+}
+
 export async function schedeDi(lang: Lingua) {
   const schede = await getCollection('schede', (s) => s.data.lingua === lang && s.data.stato === 'pubblicato');
   return schede.sort((a, b) => a.data.ordine - b.data.ordine);
