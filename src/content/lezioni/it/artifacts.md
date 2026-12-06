@@ -4,7 +4,7 @@ titolo: Gli artifacts, da mandare con un link
 descrizione: Quando quello che chiedi a Claude va fatto vedere a qualcun altro, un documento, una presentazione o una pagina, Claude lo costruisce di fianco alla chat e tu lo condividi con un link o lo esporti in Word, PDF o PowerPoint.
 lingua: it
 gradino: chiedere
-ordine: 5
+ordine: 6
 tempo: 20 min
 serve: la lezione Prima di iniziare
 stato: pubblicato
