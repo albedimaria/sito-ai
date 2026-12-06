@@ -4,7 +4,7 @@ titolo: Le attività programmate
 descrizione: Un lavoro che Claude fa da solo a un orario fisso, per esempio leggere le mail della giornata e lasciarti un riassunto, con le regole che servono perché giri bene anche quando non guardi.
 lingua: it
 gradino: affidare
-ordine: 9
+ordine: 10
 tempo: 30 min
 serve: l'app desktop di Claude e la lezione Prima di iniziare
 stato: pubblicato

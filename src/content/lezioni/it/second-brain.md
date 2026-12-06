@@ -4,7 +4,7 @@ titolo: Il tuo second brain
 descrizione: Una cartella di file sul tuo computer che Claude legge e aggiorna, così ogni chat nuova sa già chi sei, cosa stai facendo e cosa hai deciso.
 lingua: it
 gradino: affidare
-ordine: 7
+ordine: 8
 tempo: 40 min
 serve: l'app desktop di Claude, la lezione Prima di iniziare, e meglio la lezione sulla migrazione
 stato: pubblicato
