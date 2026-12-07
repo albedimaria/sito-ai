@@ -37,7 +37,7 @@ La skill prepara quattro gruppi di domande: la motivazione, cioè perché quel r
 Per un colloquio mi avevano detto che sarebbe stata una chiacchierata sui miei progetti, e invece sono state tutte domande tecniche su quale soluzione avrei scelto per un problema preciso, senza nessuna domanda sui progetti. Da allora preparo sempre il caso più tecnico, e i progetti li uso come esempi dentro le risposte.
 
 > [!approfondimento] Per chi si prepara a un colloquio tecnico
-> Nei colloqui tecnici spesso non chiedono di raccontare un progetto, chiedono di ragionare: «per questo problema, con questi vincoli, cosa useresti e perché». Conviene chiedere a Claude la lista dei problemi tipici del ruolo e, per ognuno, le soluzioni possibili con i vincoli che fanno scegliere l'una o l'altra, compreso quando la soluzione più semplice è quella giusta, e poi fare la simulazione con sole domande di quel tipo.
+> Nei colloqui tecnici spesso non chiedono di raccontare un progetto, chiedono di ragionare: «per questo problema, con questi vincoli, cosa useresti e perché». Conviene chiedere a Claude la lista dei problemi tipici del ruolo e, per ognuno, le soluzioni possibili con i vincoli che fanno scegliere l'una o l'altra, compreso quando la soluzione più semplice è quella giusta, e poi fare la simulazione con sole domande di quel tipo, come nella lezione [Il colloquio tecnico, linguaggio e ragionamento](/it/lavoro/colloquio-tecnico/).
 
 > [!esercizio]
 > Prendi un annuncio a cui ti sei candidato, o a cui ti candideresti, e fai la preparazione completa con la skill.

@@ -4,7 +4,7 @@ titolo: Il primo progetto nella scheda Code
 descrizione: Claude Code dall'app desktop senza terminale, e le due cose da fare prima di scrivere codice, cioè decidere cosa costruire e scrivere come si capisce che è finito.
 lingua: it
 gradino: costruire
-ordine: 24
+ordine: 25
 tempo: 45 min
 serve: l'app desktop di Claude con un piano a pagamento
 stato: pubblicato
