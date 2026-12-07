@@ -151,6 +151,8 @@ Lezione Design 7 «Una dashboard che si legge» (07/12/2026, bozza senza intervi
 
 Lezione «Prima di dire che è pronto, le domande di produzione» (07/12/2026, costruire, ordine 31 dopo «Verificare e mettere online», bozza senza intervista): dalle skill ship-check e ai-check. Sei domande (segreti, backup provato, chi se ne accorge se si ferma, costo con cento utenti, registro degli errori, chi vede cosa) più tre per le app con l'AI. Da decidere col PM se resta lezione o diventa approfondimento. Niente skill, un prompt in sola lettura.
 
+Scheda Capire «Test che passano e mentono» (07/12/2026, avanzato, ordine 2): i cinque punti approvati da Alberto il 07/12 (test che non controlla niente, casi non pensati, test aggiustato per passare, controllo impossibile, sito che sembra aggiornato). Il punto 3 è spiegato in generale: ad Alberto non è mai capitato. Collegata a criterio-di-fine, verificare-e-pubblicare e secondo-controllo.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1

@@ -67,7 +67,7 @@ Conserva la versione vecchia in un file, così se la nuova lavora peggio torni i
 
 ## Il mio caso
 
-Il 06/09/2026 ho riletto le mie istruzioni di Claude Code, e il file principale è passato da 183 a 90 righe, perché ripeteva a mano cose che le skill ormai dichiaravano da sole. [da confermare con Alberto: se la potatura del 06/09 è nata da un modello nuovo, o solo dal riordino delle skill.] Con Opus 5.5 ho dovuto cambiare le regole sull'estetica, perché a un modello senza una direzione di design la frase «evita il look da AI» non bastava e lo faceva solo passare da uno stile predefinito a un altro, mentre funzionava nominare i difetti precisi da evitare, come lo sfondo crema o le etichette numerate 01, 02, 03. [da confermare con Alberto: se racconta lui questo passaggio così.]
+Il 06/09/2026, con l'arrivo di un modello nuovo, ho riletto le mie istruzioni di Claude Code, e il file principale è passato da 183 a 90 righe, perché era pieno di regole scritte per il modello vecchio e ripeteva a mano cose che le skill ormai dichiaravano da sole. Con Opus 5.5 ho dovuto cambiare le regole sull'estetica, perché a un modello senza una direzione di design la frase «evita il look da AI» non bastava e lo faceva solo passare da uno stile predefinito a un altro, mentre funzionava nominare i difetti precisi da evitare, come lo sfondo crema o le etichette numerate 01, 02, 03.
 
 > [!esercizio]
 > Scegli le istruzioni che usi di più, quelle personali o quelle di un progetto, e rileggile con la skill rinnovo.

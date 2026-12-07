@@ -46,7 +46,7 @@ Alla fine dimmi se la installeresti, e perché.
 
 ## Il mio caso
 
-Per le cose che trovo online, come skill, plugin e server MCP per Claude Code, ho una skill mia che fa sempre lo stesso giro: classifica quello che ho portato, lo controlla per sicurezza, costi e utilità, si ferma e aspetta il mio via, lo installa, lo prova e lo segna in un inventario, che rileggo prima di installare altro per non avere due cose che fanno lo stesso lavoro. Il controllo è l'unica protezione che ho, perché nelle mie impostazioni le installazioni non mi chiedono conferma. [da confermare con Alberto: se racconta così il metodo /cap, e se vuole citare le impostazioni senza conferme.]
+Per le cose che trovo online, come skill, plugin e server MCP per Claude Code, ho una skill mia che fa sempre lo stesso giro: classifica quello che ho portato, lo controlla per sicurezza, costi e utilità, si ferma e aspetta il mio via, lo installa, lo prova e lo segna in un inventario, che rileggo prima di installare altro per non avere due cose che fanno lo stesso lavoro. Il controllo è l'unica protezione che ho, perché nelle mie impostazioni le installazioni non mi chiedono conferma.
 
 > [!esercizio]
 > Cerca online una skill che ti potrebbe servire e passala per i quattro passi prima di decidere se tenerla.
