@@ -25,6 +25,15 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 - Mio: il viola non è il complementare vero dell'arancio di Claude (sulla ruota il complementare è un azzurro-ciano); regge come racconto, non come teoria del colore. Il verderame di oggi è più vicino al complementare vero.
 - Mio: la storia delle TV è documentata per Crash (arancio scelto per eliminazione perché il rosso sbavava sui vecchi televisori); per Spyro la fonte parla di contrasto con gli ambienti verdi, non di TV.
 
+## Prova «segnale» sulla home (2026-12-07, 16:00)
+Nessuna decisione. Simone (15:58) ha chiesto di provare la home con lo stile di slsbmb (titoli condensati, dati in mono, puntini che da rumore diventano segnale) su SC e K2, pc e telefono. Le due immagini le gira Simone ad Alberto; non sono nel repo.
+- Mio: del sito di riferimento ho visto solo il colore di fondo e i nomi dei componenti, non il CSS; la prova è fatta dalla descrizione di Simone, rifatta con la palette del sito.
+- Cosa contiene la prova: titoli in Barlow Condensed maiuscolo, etichette/menu/numeri/tag/prezzi/bottoni in JetBrains Mono, angoli più squadrati, niente corsivo (nemmeno nel logo e su «Claude»), una fascia a tutta larghezza di puntini sopra la striscia (a sinistra sparsi e grigi, a destra in griglia con una curva nel colore accento).
+- Mio: SC e K2 reggono uguale; l'azzurro mi sembra più coerente col condensato in maiuscolo, il viola è più caldo.
+- Mio, contraddizione da decidere: due famiglie nuove portano i font a quattro (oggi Literata + Public Sans, regola massimo due), e il sito cambia carattere (da «fratello di filoconduttore» a tool tecnico). Serve un'eccezione scritta o una scelta.
+- Mio: sul telefono la fascia di puntini si legge meno e il titolo a 60 px va su tre righe.
+- [ ] Per Alberto, se la direzione piace: servono due font nuovi e una fascia in canvas; niente di questo è nel repo.
+
 ## Business: da decidere con Alberto (2026-12-07, 15:20)
 Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, per un gestore d'azienda il prezzo comunica anche professionalità e vorrebbe posizionarsi molto più in alto; vuole aiutare Alberto a impostare il modello di business (lancio previsto a gennaio). Il numero lo decide Alberto (SPEC).
 - [ ] 1. Target: chi paga. Oggi «chi non programma» è troppo largo. Mio, ipotesi da verificare con interviste: scheda A = titolare o professionista con lavoro ripetitivo (compra ore recuperate, ha budget); scheda B = freelancer o creativo che vuole fare da sé (compra autonomia, budget più basso, pubblico naturale delle lezioni gratuite).
