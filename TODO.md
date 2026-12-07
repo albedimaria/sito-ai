@@ -6,11 +6,14 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 - Nessuna decisione grafica ancora. Simone ha chiesto di partire da com'è oggi il sito e da 2-3 direzioni con prova visiva.
 
 ## Da decidere (Simone)
+- [ ] Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
 - [ ] Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
 - [ ] Se si sceglie B: serve il via di Alberto, perché la SPEC dice «solo scuro».
 - [ ] Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.
 
 ## Idee aperte
+- Simone (7 dic, 14:28), logo: il corsivo nel logo non serve più, il logo va ripensato. Sta ancora facendo brainstorming; forse porterà una reference da rifare, ma vorrebbe uscire dal logo solo a base di font.
+- Simone (7 dic, 14:28), idea aperta: il sito potrebbe essere per Claude più che per gli umani (dici al tuo Claude di leggerlo), e allora la skill avrebbe meno senso. Brainstorming in corso, nulla deciso. Mio: il repo ha già le skill scaricabili (`skills/`, zip in `/scarica/`), quindi le due cose oggi convivono; cambiare il lettore del sito cambia la SPEC, decisione di Alberto.
 - Simone (7 dic, 14:06), idea sui colori, non ancora decisa: il sito completa Claude, quindi la palette parte dal viola/violetto come «complementare» del colore di Claude (arancio). Riferimento di gusto: Spyro (viola) e Crash Bandicoot (arancio), due colori scelti anche perché rendevano bene sulle TV dell'epoca; da sfruttare come racconto. Provate in chat tre versioni (V1 viola freddo, V2 viola + arancio a spot, V3 indaco saturo); i valori sono in `refs/branding.md`.
 - Simone (7 dic, 14:10): indeciso tra V1 e V3, gli piacciono entrambe. Idea per il nome: «Shannon», perché Claude si chiama così per Claude Shannon e insieme fanno il nome completo. Idea di Simone, il nome lo sceglie Alberto (SPEC): da riferirgli.
 - Simone (7 dic, 14:13): «e se lo facessi più Spyro?». Provate SA (viola vivo: neutri più saturi, bagliore nell'hero, angoli più tondi, un solo accento) e SB (SA + oro a spot su bottone e striscia + gemme sulle etichette dei gradini). Valori: neutri `#130b2a`/`#1c1340`, accento `#b58cff`, oro `#ffc233`. Riferimento solo di atmosfera: niente colori, forme o personaggi del gioco.
