@@ -5,59 +5,77 @@ Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c
 ## Decisioni già prese (da Alberto, non da Simone)
 - 23/11/2026: direzione A «fratello di filoconduttore» (`design/a-fratello.html`): quadretti, Literata, marquee, card col numero grande, blocchi con l'etichetta sul bordo, accento verderame, solo scuro.
 - 5/12/2026: titoli in Literata, testo in Public Sans (variante B dei font); etichette in minuscolo senza spaziatura; la frase sotto il titolo di sezione, mai di fianco.
+- 7/12/2026: **direzione viola SC e stile «segnale»**, su proposta di Simone (riga in `SPEC.md`). Sostituisce il verderame e i titoli in Literata. Nel codice sul ramo `direzione-segnale`.
 
 ## Decisioni di Simone
-- **7 dic, 16:37: palette viola SC** (accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` solo nel titolo). L'azzurro resta a filoconduttore. Eccezione alla regola dell'accento unico: l'arancio sta solo su «Claude». La tabella «Palette» sotto descrive ancora il sito com'è nel codice.
+- **7 dic, 16:37: palette viola SC** (accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` solo nel titolo). L'azzurro resta a filoconduttore. Eccezione alla regola dell'accento unico: l'arancio sta solo su «Claude».
 
-## Com'è oggi (letto dal codice e dal sito, 6 dic 2026)
-Sito scuro, verde-nero con quadretti molto tenui, titoli in serif, un solo accento verde-acqua («verderame»). Home: hero, striscia in movimento con le parole chiave, lezione zero, tre card dei gradini, metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
+## Com'è oggi (ramo `direzione-segnale`, 7 dic 2026)
+Sito scuro, viola notte con quadretti molto tenui, titoli condensati in maiuscolo, dati in mono minuscolo, un solo accento viola. Home: hero con «Claude» in arancio, animazione a scroll dei puntini che si compongono in una finestra, striscia in movimento, lezione zero, tre card dei gradini, metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
 
 ## Regole vs gusto
 | Tema | La regola dice | Oggi | Nota |
 |---|---|---|---|
-| Quanti colori | pochi, con un ruolo | 11 valori: 5 neutri, 1 sfondo a quadretti, 3 verderame, 2 per l'errore | ok; l'errore (rosso spento) è l'unico colore fuori dall'accento, ha un ruolo preciso |
-| Accento | uno solo, usato poco | verderame su bottone, link, etichette, bordi delle card in evidenza, striscia piena | mio: oggi è usato molto (striscia piena + etichette + bordi + numeri); la striscia è l'uso più pesante |
-| Font | al massimo due famiglie | Literata (titoli) + Public Sans (testo) | ok |
-| Tema scuro | niente nero/bianco puri | `#121514` e `#e6e3da` | ok |
-| Colori fuori palette | o eccezione scritta o fuori | `#8ad6c4` (hover bottone), `#1c2220` (hover card), `#232a27` (sfondo codice) | mio: tre valori hard-coded nel CSS, non sono token; da scrivere come eccezioni o da portare nei token |
-| Solo scuro | SPEC: «Solo scuro» | — | la proposta B (chiaro) contraddice questa riga: serve il via di Alberto |
+| Quanti colori | pochi, con un ruolo | 15 token: 7 neutri, 3 viola, 1 testo su accento, 1 arancio, 2 per l'errore, 1 quadretto | ogni valore è un token in `@theme`, nessun colore scritto a mano nel CSS |
+| Accento | uno solo, usato poco | viola su bottone, link, etichette, bordi delle card in evidenza, striscia piena, disegni dentro la finestra dell'animazione | eccezione scritta: l'arancio `#f08a5d` sta solo sulla parola «Claude» nel titolo dell'hero |
+| Gradienti | niente gradienti viola (PM, 7/12/2026) | nessuno: il viola è sempre pieno su fondo scuro, niente bagliori né ombre | le uniche `linear-gradient` sono i quadretti da 1px e il taglio netto della barra di avanzamento |
+| Font | al massimo due famiglie | quattro: Barlow Condensed, JetBrains Mono, Literata, Public Sans | eccezione scritta nella SPEC (7/12/2026) |
+| Corsivo | niente corsivo, nemmeno nel logo | nessuno: i file italic non si caricano e `em` è reso in peso | — |
+| Tema scuro | niente nero/bianco puri | `#130b2a` e `#ece8f6` | ok |
+| Solo scuro | SPEC: «Solo scuro» | solo scuro | ok |
+| Angoli | più squadrati | 2px su card, bottoni e blocchi; 0 sui tag | — |
 
 ## Palette (da `src/styles/global.css`)
 | Ruolo | Nome | Hex | Dove |
 |---|---|---|---|
-| Sfondo | carta | `#121514` | pagina, testata, piede |
-| Superficie | foglio | `#191d1b` | card, blocchi, offerta |
-| Testo | inchiostro | `#e6e3da` | testo e titoli |
-| Testo secondario | grigio | `#a3a59c` | sottotitoli, etichette |
-| Linee | linea | `#2e3431` | bordi e separatori |
-| Quadretti | quadretto | `#161a18` | trama dello sfondo |
-| Accento | vr | `#6cc0ad` | bottone pieno, link, etichette, striscia |
-| Accento scuro | vr-scuro | `#4f9e8c` | bordi delle card in evidenza |
-| Testo su accento | su-vr | `#0e1211` | testo sul bottone e sulla striscia |
-| Errore bordo / testo | trappola | `#8a4f4f` / `#e08b84` | blocco «errore», avviso, segnaposto |
+| Sfondo | carta | `#130b2a` | pagina, testata, piede, scena dell'animazione |
+| Superficie | foglio | `#1c1340` | card, blocchi, offerta |
+| Superficie al passaggio | foglio-su | `#241a50` | card con il puntatore sopra |
+| Sfondo del codice | codice | `#2a1f5c` | codice in linea nelle lezioni |
+| Testo | inchiostro | `#ece8f6` | testo e titoli |
+| Testo secondario | grigio | `#b0a9c9` | sottotitoli, dati, puntini sparsi |
+| Linee | linea | `#34286a` | bordi e separatori |
+| Quadretti | quadretto | `#170e33` | trama dello sfondo |
+| Accento | accento | `#b58cff` | bottone pieno, link, etichette, striscia |
+| Accento chiaro | accento-chiaro | `#cbb0ff` | bottone pieno al passaggio |
+| Accento scuro | accento-scuro | `#8a63d9` | solo bordi delle card in evidenza |
+| Testo su accento | su-accento | `#130b2a` | testo sul bottone e sulla striscia |
+| «Claude» | claude | `#f08a5d` | solo la parola «Claude» nel titolo dell'hero |
+| Errore bordo / testo | trappola | `#a0555c` / `#f09a94` | blocco «errore», avviso, segnaposto |
 
 ## Font
-Literata Variable (titoli, peso 500, `--font-serif`), Public Sans Variable (testo, `--font-sans`). Self-hosted con fontsource, niente Google Fonts a runtime. Corpo 17.5px, interlinea 1.6–1.75.
+Tutti self-hosted con fontsource, niente Google Fonts a runtime.
+| Famiglia | Ruolo | Come |
+|---|---|---|
+| Barlow Condensed 600 | titoli di pagina, di sezione e delle card, logo, scritte dell'animazione | maiuscolo |
+| JetBrains Mono Variable | etichette, menu, numeri, tag, prezzi, bottoni, briciole, piede | minuscolo, senza spaziatura |
+| Literata Variable 500 | titoli dentro il testo delle lezioni, nome del gradino nell'indice, lezione precedente e successiva | minuscolo |
+| Public Sans Variable | testo, descrizioni, indice delle lezioni | corpo 17.5px, interlinea 1.6–1.75 |
 
-## Contrasti misurati (WCAG), oggi
+## Contrasti misurati (WCAG), ramo `direzione-segnale`
 | Coppia | Rapporto | Esito |
 |---|---|---|
-| inchiostro su carta | 14.32 | passa |
-| grigio su carta | 7.37 | passa |
-| grigio su foglio | 6.83 | passa |
-| verderame su carta | 8.56 | passa |
-| verderame su foglio | 7.93 | passa |
-| testo scuro su verderame (bottone, striscia) | 8.79 | passa |
-| testo errore su carta / su foglio | 7.17 / 6.65 | passa |
-| bordo linea su carta | 1.44 | decorativo, non è testo |
+| inchiostro su carta / su foglio | 15.73 / 14.34 | passa |
+| grigio su carta / su foglio / su foglio-su | 8.44 / 7.70 / 7.00 | passa |
+| accento su carta / su foglio / su foglio-su | 7.36 / 6.71 / 6.10 | passa |
+| testo scuro su accento (bottone, striscia) | 7.36 | passa |
+| testo scuro su accento-chiaro (bottone al passaggio) | 10.09 | passa |
+| «Claude» arancio su carta | 7.66 | passa |
+| testo errore su carta / su foglio | 8.80 / 8.02 | passa |
+| inchiostro sul fondo del codice | 12.04 | passa |
+| accento-scuro su carta / su foglio | 4.39 / 4.00 | solo bordi, mai testo piccolo |
+| bordo linea su carta | 1.49 | decorativo, non è testo |
 
-## Proposte in prova (6 dic 2026, 20:40; tutte idee mie, nessuna decisa)
-Prove fatte sul sito vero (home e «lezione zero», pc e telefono), solo con un foglio di stile sovrapposto: nel repo non è cambiato nulla.
+## Animazione della home (versione C, approvata il 7/12/2026)
+I puntini sparsi e sei idee di esempio si compongono con lo scroll in una finestra con sei riquadri. Scritte: «Le tue idee sparse» poi «Il tuo progetto costruito da te», senza virgole, bilanciate con `text-wrap: balance`. Le idee di esempio sono testi di prova generici. Con «riduci movimento» la finestra è già composta e ferma; senza JS e in stampa restano le due scritte. Codice in `src/components/Segnale.astro` (canvas e GSAP ScrollTrigger).
+
+## Proposte in prova (6 dic 2026, 20:40; tutte idee mie, superate dalla scelta del 7/12)
+Prove fatte sul sito com'era con il verderame (home e «lezione zero», pc e telefono), solo con un foglio di stile sovrapposto: nel repo non è cambiato nulla.
 - **A asciugato**: stessa palette e stessi font; via quadretti e striscia; l'accento resta solo su bottone e link; etichette e bordi diventano grigi. Rischio: meno carattere, perde la «parentela» con filoconduttore (la striscia e i quadretti sono la grammatica del fratello).
 - **B quaderno (chiaro)**: carta `#f3f1ea`, foglio `#fbfaf6`, inchiostro `#1c201e`, verderame scurito `#16705e` (testo su carta 5.29, testo chiaro sul bottone 5.43, passano). Parere mio: per chi non programma il chiaro è meno «da programmatori» e si legge meglio per testi lunghi; contro: contraddice «solo scuro» e la direzione A scelta da Alberto.
 - **C inchiostro blu**: sfondo `#0f1419`, accento giallo burro `#e6c65c` (11.1 su carta). Contro: esce dal verderame, quindi dal «fratello» di filoconduttore (che usa il rame); è la scelta più lontana da quello deciso.
 
-## Direzione viola (idea di Simone, 7 dic 2026, 14:06; proposte di Claude, nessuna decisa)
+## Direzione viola (idea di Simone, 7 dic 2026, 14:06; storia delle prove, scelta la SC)
 Idea di Simone: il sito completa Claude, quindi viola/violetto come «complementare» dell'arancio di Claude; riferimento di gusto Spyro e Crash Bandicoot. Solo un riferimento di racconto: si prende l'idea del duo viola più arancio, mai i colori o i motivi dei giochi.
 - Mio: sulla ruota RGB il corallo di Claude (`#D97757`, tinta 15°) ha per complementare un azzurro-ciano (195°); il viola (255-270°) non lo è. Il verderame di oggi (166°) ci sta più vicino. Il viola resta difendibile come racconto, non come regola di colore.
 - Mio: nella storia di Crash l'arancio è stato scelto per eliminazione, perché il rosso sbavava sui vecchi televisori; per Spyro la fonte parla di un colore che non sparisse negli ambienti verdi.
