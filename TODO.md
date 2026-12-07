@@ -8,7 +8,11 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 ## Decisioni di Simone (2026-12-07, 16:37)
 - [ ] **Colore: viola (SC).** Accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` nel titolo. K2 (azzurro) scartato: l'azzurro resta a filoconduttore, "per non confondere le robe". La SPEC dice che l'estetica è di Alberto (verderame): va detto a lui.
 - **Animazione in home (puntini che da sparsi si mettono in ordine, con lo scroll):** tra onda e nome preferisce il nome ("nettamente meglio"). Ideale per lui: far capire al cliente che i puntini sparsi sono le sue idee e che quello che si compone è **il suo progetto**.
-- Mio: in prova la versione C («Le tue idee, sparse.» → «Il tuo progetto, che funziona.», con idee di esempio inventate che si compongono in una finestra). Non ancora scelta; video in chat, non nel repo.
+- Mio, versione C: idee di esempio inventate che si compongono in una finestra. Scelta alle 16:50, vedi sotto; video in chat, non nel repo.
+
+## Decisioni di Simone (2026-12-07, 16:50)
+- [ ] **Animazione: versione C approvata** ("si va benissimo"), con le scritte **senza virgole** ("la virgola mi da furia chatgpt"): «Le tue idee sparse» → «Il tuo progetto costruito da te». Su telefono le righe vanno bilanciate (`text-wrap: balance`) per non lasciare «TE» da solo.
+- Le scritte e le idee di esempio sono testi di prova: il copy del sito è di Alberto (CLAUDE.md), le deve approvare lui.
 
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
