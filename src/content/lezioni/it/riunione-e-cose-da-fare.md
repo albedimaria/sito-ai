@@ -18,7 +18,7 @@ Al 06/12/2026 su claude.ai non si possono caricare file audio: l'elenco dei file
 
 - **la trascrizione** che fa il programma della videochiamata, se l'avete attivata, scaricata come file di testo o copiata;
 - **i tuoi appunti**, anche disordinati e pieni di abbreviazioni;
-- **un riassunto dettato** subito dopo la riunione con il microfono della casella di chat, come nella lezione [Parlare invece di scrivere](/it/percorso/parlare-invece-di-scrivere/), quando hai ancora tutto in testa.
+- **un riassunto dettato** subito dopo la riunione con il microfono della casella di chat, come nella lezione [Parlare a Claude invece di scrivere](/it/percorso/parlare-invece-di-scrivere/), quando hai ancora tutto in testa.
 
 Una trascrizione contiene le parole di tutti i partecipanti, quindi va detto prima che si registra, e prima di darla a Claude conviene togliere le parti che non servono e i dati delicati, come cifre riservate o questioni personali.
 
