@@ -141,6 +141,8 @@ Da controllare nella revisione 1b, con l'account gratuito di Alberto: l'articolo
 
 Lezione «Quando esce un modello nuovo, rifai le istruzioni» (07/12/2026, affidare, ordine 25, bozza senza intervista): fonte la guida di Anthropic «Prompting best practices», consultata il 06/12/2026, che chiede di abbassare i toni delle regole e togliere le spinte anti-pigrizia; il consiglio non è legato a un modello preciso. Skill **rinnovo**. Il caso (CLAUDE.md da 183 a 90 righe il 06/09/2026, regole di estetica con i default nominati su Opus 5.5) ha due punti `[da confermare con Alberto]`.
 
+Lezione «Un secondo controllo che rifà il lavoro da zero» (07/12/2026, affidare, ordine 27, bozza senza intervista): dal metodo «produzione a ondate verificate» di filoconduttore nel vault. Base gratuita: brief cieco dalla prima chat, seconda chat con la memoria spenta e le stesse fonti, confronto alla fine. Errori: il controllo circolare e la fonte data per letta. Claude Code in approfondimento. Niente skill, bastano i due prompt. Il caso ha un `[da confermare con Alberto]`.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
