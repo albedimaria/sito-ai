@@ -4,7 +4,7 @@ titolo: Prima di dire che è pronto, le domande di produzione
 descrizione: Quando un progetto lo useranno altre persone, oltre alla pass bar servono le risposte a poche domande, sui segreti, sui backup, su cosa succede se si ferma, su quanto costa con cento utenti, sui registri e, se c'è l'AI dentro, sui controlli delle risposte.
 lingua: it
 gradino: costruire
-ordine: 32
+ordine: 28
 tempo: 40 min
 serve: la lezione Verificare e mettere online, e l'app desktop con un piano a pagamento
 stato: pubblicato

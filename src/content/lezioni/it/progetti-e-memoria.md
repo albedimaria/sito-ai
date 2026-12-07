@@ -4,7 +4,7 @@ titolo: Progetti e memoria
 descrizione: Quando un lavoro dura nel tempo si apre un progetto, con le istruzioni, i file e un file di stato che tiene insieme più chat, così puoi lavorare a più parti in parallelo senza rispiegare tutto.
 lingua: it
 gradino: chiedere
-ordine: 15
+ordine: 9
 tempo: 30 min
 serve: la lezione Passare a Claude, per il file chi-sono.md
 stato: pubblicato

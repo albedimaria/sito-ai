@@ -3,8 +3,7 @@
 titolo: Scrivere con il tuo stile
 descrizione: Far scrivere a Claude mail, messaggi e post con il tuo modo di scrivere, partendo da tuoi testi di esempio e da un elenco di regole, e fargli rileggere la bozza prima di consegnarla.
 lingua: it
-gradino: chiedere
-ordine: 9
+ordine: 1
 tempo: 25 min
 serve: la lezione Chiedere bene, dalla prima conversazione
 stato: pubblicato

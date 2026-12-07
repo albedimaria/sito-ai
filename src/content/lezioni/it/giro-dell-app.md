@@ -44,7 +44,7 @@ Screenshot del 06/12/2026.
 
 Screenshot del 06/12/2026.
 
-1. **Carica o aggiungi file** (Upload a file), per allegare PDF, foto e documenti, come nelle lezioni [PDF e documenti lunghi](/it/percorso/pdf-e-documenti-lunghi/) e [Foto e screenshot](/it/percorso/foto-e-screenshot/).
+1. **Carica o aggiungi file** (Add files or photos), per allegare PDF, foto e documenti, come nella lezione [File, PDF e foto](/it/percorso/file-pdf-e-foto/).
 2. **Plugin** (Plugins), le estensioni installate, dove ci sono.
 3. **Ricerca** (Research), per le ricerche lunghe, e **Memoria** (Memory), che si spegne per la singola chat prima del primo messaggio.
 
