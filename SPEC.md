@@ -147,6 +147,10 @@ Lezione «Skill e connettori trovati online, prima di installarli» (07/12/2026,
 
 Lezione «Una gara a tempo, hackathon e consegne strette» (07/12/2026, costruire, ordine 32 dopo «Più sessioni insieme», bozza senza intervista): dal playbook /hackathon e dalla scheda IHL del vault. Quattro momenti (giorno prima, minuto zero con tabella dei punti e SPEC prima del codice, lavoro con test che coprono tutto il brief e un cambiamento per giro, ultimi 30 minuti senza modifiche). Skill **gara**, installata da Claude Code come le skill del primo progetto. Il caso della finale IHL ha un `[da confermare con Alberto]`.
 
+Lezione Design 7 «Una dashboard che si legge» (07/12/2026, bozza senza intervista, da confermare dal PM con Alberto): dalla skill dashboard-template. Chi la guarda (cliente in vista, chi gestisce in una sezione a parte), ogni numero con un riferimento, colore solo fuori soglia, stile proposto su misura. Niente skill, un prompt. Il caso del 15/10/2026 ha un `[da confermare con Alberto]`.
+
+Lezione «Prima di dire che è pronto, le domande di produzione» (07/12/2026, costruire, ordine 31 dopo «Verificare e mettere online», bozza senza intervista): dalle skill ship-check e ai-check. Sei domande (segreti, backup provato, chi se ne accorge se si ferma, costo con cento utenti, registro degli errori, chi vede cosa) più tre per le app con l'AI. Da decidere col PM se resta lezione o diventa approfondimento. Niente skill, un prompt in sola lettura.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
