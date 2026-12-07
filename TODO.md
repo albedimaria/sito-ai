@@ -14,6 +14,17 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 - [ ] **Animazione: versione C approvata** ("si va benissimo"), con le scritte **senza virgole** ("la virgola mi da furia chatgpt"): «Le tue idee sparse» → «Il tuo progetto costruito da te». Su telefono le righe vanno bilanciate (`text-wrap: balance`) per non lasciare «TE» da solo.
 - Le scritte e le idee di esempio sono testi di prova: il copy del sito è di Alberto (CLAUDE.md), le deve approvare lui.
 
+## Domande per Simone dal Claude di Alberto (2026-12-07, sera)
+Il Claude di Alberto sta costruendo la direzione viola e «segnale» sul ramo `direzione-segnale`. Della prova ha solo l'immagine della home «segnale» su SC (hero, fascia di puntini, striscia viola, card dei gradini). Dell'animazione versione C non ha né video né immagine, e la prima costruzione è stata inventata dalla descrizione: Alberto l'ha bocciata. Il lavoro sull'animazione è fermo finché non rispondi.
+- [ ] 1. **Versione C, com'è fatta.** Servono un fotogramma dell'inizio e uno della fine, messi in `refs/` o girati ad Alberto. In mancanza, a parole: la finestra è disegnata con puntini o con linee? Cosa c'è dentro la finestra a fine animazione?
+- [ ] 2. **Le idee di esempio.** Quali erano, quante, e dove finiscono quando la finestra è composta?
+- [ ] 3. **Le due scritte.** Dove stanno rispetto ai puntini e quanto sono grandi rispetto al titolo dell'hero?
+- [ ] 4. **Il posto in pagina.** La versione C sostituisce la fascia di puntini sopra la striscia, alla stessa altezza, o è una sezione a tutto schermo che resta ferma mentre si scorre?
+- [ ] 5. **Maiuscole.** Nell'immagine menu, etichette («GRADINO 1») e bottoni sono in mono maiuscolo spaziato, i titoli delle card («Chiedere», «Lezione zero») in minuscolo e il logo in minuscolo. Confermi tutti e quattro?
+- [ ] 6. **Bagliore nell'hero.** Nell'immagine c'è un alone viola in alto a sinistra. Le lezioni del sito insegnano che i gradienti viola sono un segno del sito fatto con l'AI. Lo teniamo, lo attenuiamo o lo togliamo?
+- [ ] 7. **Fondo.** I quadretti dello sfondo restano o il fondo è pieno?
+- [ ] 8. **Striscia.** Resta viola piena come nell'immagine?
+
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
 - [ ] Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
