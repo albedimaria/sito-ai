@@ -22,7 +22,6 @@
   --color-inchiostro: #ece8f6;
   --color-grigio: #b0a9c9;
   --color-linea: #34286a;
-  --color-quadretto: #170e33;
   --color-accento: #b58cff;
   --color-accento-chiaro: #cbb0ff; /* il bottone pieno al passaggio */
   --color-accento-scuro: #8a63d9;  /* solo bordi: su carta fa 4.39, non va sul testo piccolo */
@@ -63,11 +62,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  /* fondo pieno: i quadretti erano la grammatica di filoconduttore e litigavano con i puntini */
   background-color: var(--color-carta);
-  background-image:
-    linear-gradient(var(--color-quadretto) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-quadretto) 1px, transparent 1px);
-  background-size: 28px 28px;
 }
 /* nel layer base: fuori dai layer `a { color: inherit }` vinceva sui componenti e il bottone pieno
    prendeva il testo chiaro sul verderame, illeggibile */
@@ -402,6 +398,62 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
   .sec-h h2 { font-size: 38px; }
   .offer .l h2 { font-size: 40px; }
   .card h3, .casi .card h3 { font-size: 27px; }
+}
+
+/* RIPASSO DELLA HOME (7/12/2026). Una sola grammatica: fondo pieno, righe sottili, superfici piene
+   solo dove c'è un oggetto da aprire. L'accento pieno resta al bottone. */
+.hero h1 { font-size: 92px; line-height: .93; }
+.hero p { font-size: 18.5px; line-height: 1.65; margin-top: 26px; }
+.hero .actions { margin-top: 34px; }
+/* la striscia: una riga di dati fra due righe sottili, non più una banda piena */
+.marquee { background: none; color: var(--color-grigio); border-block: 1px solid var(--color-linea); }
+.marquee-track { padding: 14px 0; font-weight: 500; animation-duration: 60s; }
+.marquee-gruppo i { background: var(--color-accento); }
+.sg + .marquee { border-top: 0; }
+/* sezioni con più aria e titolo più staccato dal contenuto */
+.sec { padding-block: 92px 0; }
+.sec:last-of-type { padding-bottom: 40px; }
+.sec-h { margin-bottom: 40px; }
+.sec-h h2 { font-size: 52px; margin-top: 0; }
+.sec-h p { margin-top: 14px; max-width: 76ch; }
+/* i gradini: un solo pannello, lezione zero in testa e i tre gradini come celle unite */
+.pannello { border: 1px solid var(--color-linea); border-radius: var(--radius-card); background: var(--color-foglio); overflow: hidden; }
+.pannello .card { border: 0; border-radius: 0; background: none; }
+.pannello .card.zero { margin: 0; border-bottom: 1px solid var(--color-linea); padding-block: 26px; }
+.pannello .scala { gap: 0; }
+.pannello .scala .card + .card { border-left: 1px solid var(--color-linea); }
+.pannello .scala .card { min-height: 280px; padding: 30px 32px 28px; }
+.pannello a.card:hover, .pannello a.card:focus-visible { transform: none; background-color: var(--color-foglio-su); }
+.pannello .card .foot { border-top: 0; padding-top: 0; }
+.pannello .card.dest { border-color: var(--color-linea); }
+/* il metodo: quattro colonne fra righe sottili, il numero del passo come dato */
+.metodo { border-block: 1px solid var(--color-linea); }
+.metodo > li { padding: 26px 24px 30px 0; margin-right: 24px; }
+.metodo .step { display: block; margin-bottom: 14px; }
+.metodo h3 { font-size: 26px; margin-bottom: 12px; }
+/* i casi: oggetti separati, solo bordo; si riempiono al passaggio */
+.casi .card { background: none; }
+.casi a.card:hover, .casi a.card:focus-visible { background-color: var(--color-foglio); }
+/* l'offerta: niente riquadri dentro il riquadro, le due formule divise da una riga */
+.offer { border-color: var(--color-linea); }
+.formule { gap: 0; }
+.formula { border: 0; border-radius: 0; padding: 4px 0 4px 28px; min-height: 230px; }
+.formula:first-child { padding-left: 0; padding-right: 28px; border-right: 1px solid var(--color-linea); }
+.formula.dest { border-color: var(--color-linea); }
+@media (max-width: 900px) {
+  .hero h1 { font-size: 60px; }
+  .hero { padding-block: 40px 44px; }
+  .sec { padding-block: 60px 0; }
+  .sec-h { margin-bottom: 28px; }
+  .sec-h h2 { font-size: 40px; }
+  .offer .l h2 { font-size: 34px; }
+  .pannello .scala .card + .card { border-left: 0; border-top: 1px solid var(--color-linea); }
+  .pannello .scala .card { min-height: 0; padding: 26px 24px; }
+  .pannello .scala .card p { margin-bottom: 22px; }
+  .metodo > li { padding: 22px 16px 22px 0; margin: 0; border-bottom: 1px solid var(--color-linea); }
+  .metodo > li:nth-last-child(-n+2) { border-bottom: 0; }
+  .formula, .formula:first-child { padding: 0; border: 0; min-height: 0; }
+  .formula:first-child { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--color-linea); }
 }
 
 /* Le card e i blocchi entrano mentre scorrono nello schermo (stessa regola di filoconduttore):

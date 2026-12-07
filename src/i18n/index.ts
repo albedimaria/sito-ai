@@ -33,6 +33,7 @@ type Testi = {
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
   gradino: string;
+  passo: string;
   lezioni: string;
   /** Singolare, per «1 lezione». */
   unaLezione: string;
@@ -47,7 +48,7 @@ type Testi = {
     porta: string;
     marquee: string[];
     /** L'animazione a scroll della home: le due scritte e le idee di esempio (testi di prova, generici). */
-    segnale?: { prima: string; dopo: string; idee: string[] };
+    segnale: { prima: string; dopo: string; idee: string[] };
     /** La sezione introduttiva sotto l'hero: un paragrafo per voce. */
     percorso: { eyebrow: string; titolo: string; testo: string };
     descrizioniGradini: Record<Gradino, string>;
@@ -92,6 +93,7 @@ export const TESTI: Record<Lingua, Testi> = {
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
     gradino: 'gradino',
+    passo: 'passo',
     lezioni: 'lezioni',
     unaLezione: 'lezione',
     precedente: 'precedente',
@@ -185,6 +187,7 @@ export const TESTI: Record<Lingua, Testi> = {
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
     gradino: 'peldaño',
+    passo: 'paso',
     lezioni: 'lecciones',
     unaLezione: 'lección',
     precedente: 'anterior',
@@ -198,6 +201,7 @@ export const TESTI: Record<Lingua, Testi> = {
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
     gradino: 'step',
+    passo: 'step',
     lezioni: 'lessons',
     unaLezione: 'lesson',
     precedente: 'previous',

@@ -2,8 +2,10 @@
 /* L'animazione della home, versione C (SPEC, 7/12/2026): i puntini sparsi sono le idee di chi arriva
    e con lo scroll si compongono in una finestra, cioè nel suo progetto. Le due scritte sono testo
    vero; puntini e idee di esempio sono decorazione (aria-hidden).
-   Senza JS e in stampa restano solo le due scritte, una sotto l'altra. Con «riduci movimento» la
-   finestra è disegnata già composta e ferma. */
+   Sul pc l'hero (passato nello slot) e la scena stanno nello stesso schermo: il titolo a sinistra
+   resta fermo, a destra le idee si compongono. Sul telefono l'hero sta sopra e la scena sotto.
+   Senza JS e in stampa restano l'hero e le due scritte. Con «riduci movimento» la finestra è
+   disegnata già composta e ferma. */
 interface Props {
   testi: { prima: string; dopo: string; idee: string[] };
 }
@@ -11,6 +13,7 @@ const { testi } = Astro.props;
 ---
 
 <section class="sg" data-segnale>
+  <div class="sg-hero"><slot /></div>
   <div class="sg-scena">
     <div class="wrap">
       <div class="sg-frasi">
@@ -26,48 +29,56 @@ const { testi } = Astro.props;
 </section>
 
 <style>
-  /* Stato di base, senza JS: due scritte in colonna, niente scena. */
-  .sg { border-top: 1px solid var(--color-linea); background: var(--color-carta); }
-  .sg-scena { position: relative; padding-block: 48px; }
-  .sg-frasi { display: grid; gap: 10px; max-width: 440px; position: relative; z-index: 2; }
+  /* Stato di base, senza JS: l'hero, poi le due scritte in colonna, niente scena. */
+  .sg { background: var(--color-carta); border-bottom: 1px solid var(--color-linea); }
+  .sg-scena { position: relative; padding-block: 8px 56px; }
+  .sg-frasi { display: grid; gap: 8px; position: relative; z-index: 2; }
   .sg-frase {
     font-family: var(--font-titolo); font-weight: 600; text-transform: uppercase;
-    font-size: 64px; line-height: .96; letter-spacing: .005em; text-wrap: balance;
+    font-size: 46px; line-height: .98; letter-spacing: .005em; text-wrap: balance;
   }
   .sg-prima { color: var(--color-grigio); }
   .sg canvas, .sg-idee { display: none; }
 
-  /* Con JS: la scena è alta come lo schermo e resta ferma mentre la sezione scorre. */
-  .sg.sg-vivo { height: 260vh; }
-  .sg.sg-vivo .sg-scena { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 0; display: grid; align-items: center; overflow: hidden; }
-  .sg.sg-vivo .sg-frase { grid-area: 1 / 1; align-self: center; }
-  .sg.sg-vivo .sg-dopo { opacity: 0; }
-  /* Con «riduci movimento»: scena ferma, finestra già composta, le due scritte in colonna. */
-  .sg.sg-statico .sg-scena { height: 620px; padding-block: 0; display: grid; align-items: center; overflow: hidden; }
-
-  .sg.sg-vivo canvas, .sg.sg-statico canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .sg.sg-vivo canvas, .sg.sg-statico canvas { display: block; position: absolute; left: 0; top: 0; z-index: 1; }
   .sg.sg-vivo .sg-idee, .sg.sg-statico .sg-idee { display: block; position: absolute; inset: 0; z-index: 2; list-style: none; margin: 0; padding: 0; pointer-events: none; }
   .sg-idee li {
     position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
-    font-family: var(--font-mono); font-size: 12.5px; line-height: 1; color: var(--color-grigio);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1; color: var(--color-grigio);
     transition: color .3s var(--ease);
   }
   .sg-idee li.sg-posata { color: var(--color-inchiostro); }
+  .sg.sg-vivo .sg-frase { grid-area: 1 / 1; align-self: start; }
+  .sg.sg-vivo .sg-dopo { opacity: 0; }
+  /* Con «riduci movimento»: scena ferma, finestra già composta, le due scritte in colonna. */
+  .sg.sg-statico .sg-scena { height: 640px; padding-block: 40px 0; overflow: hidden; }
 
-  @media (max-width: 900px) {
-    .sg-frase { font-size: 48px; }
-    .sg-frasi { max-width: 320px; }
-    /* sul telefono la scritta sta in alto e la finestra sotto */
-    .sg.sg-vivo .sg-scena, .sg.sg-statico .sg-scena { align-items: start; padding-top: 34px; }
-    .sg.sg-vivo .sg-frase { align-self: start; }
+  /* PC, con JS: hero e scena nello stesso schermo, fermi mentre la sezione scorre.
+     Le due colonne partono dalla stessa riga in alto. */
+  @media (min-width: 1100px) {
+    .sg.sg-vivo { height: 230vh; --su: clamp(44px, 13vh, 120px); }
+    .sg.sg-vivo .sg-hero, .sg.sg-vivo .sg-scena { position: sticky; top: 0; height: 100vh; height: 100svh; }
+    .sg.sg-vivo .sg-hero { z-index: 3; pointer-events: none; padding-top: var(--su); }
+    .sg.sg-vivo .sg-hero :global(.hero) { padding-block: 0; pointer-events: auto; }
+    .sg.sg-vivo .sg-hero :global(.hero > *) { max-width: 43%; }
+    .sg.sg-vivo .sg-scena { margin-top: -100vh; margin-top: -100svh; padding-block: var(--su) 0; overflow: hidden; }
+    .sg.sg-vivo .sg-frasi { margin-left: 48%; }
+    .sg.sg-statico .sg-frasi { max-width: 40%; }
+  }
+  /* Telefono e tablet, con JS: l'hero scorre via, poi la scena resta ferma a tutto schermo. */
+  @media (max-width: 1099px) {
+    /* la corsa è un blocco vuoto in coda: un elemento sticky non entra nel padding del contenitore */
+    .sg.sg-vivo::after { content: ""; display: block; height: 150vh; }
+    .sg.sg-vivo .sg-scena { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 34px 0; overflow: hidden; border-top: 1px solid var(--color-linea); }
     .sg-idee li { font-size: 10.5px; }
+    .sg.sg-statico .sg-scena { border-top: 1px solid var(--color-linea); }
   }
   @media print {
     .sg.sg-vivo, .sg.sg-statico { height: auto; }
-    .sg.sg-vivo .sg-scena, .sg.sg-statico .sg-scena { position: static; height: auto; display: block; padding-block: 24px; }
-    .sg.sg-vivo .sg-frase { grid-area: auto; }
-    .sg.sg-vivo .sg-dopo { opacity: 1 !important; }
-    .sg.sg-vivo .sg-prima { opacity: 1 !important; }
+    .sg.sg-vivo::after { display: none; }
+    .sg.sg-vivo .sg-hero, .sg.sg-vivo .sg-scena, .sg.sg-statico .sg-scena { position: static; height: auto; margin-top: 0; padding-block: 24px; }
+    .sg.sg-vivo .sg-frasi { margin-left: 0; }
+    .sg.sg-vivo .sg-frase { grid-area: auto; opacity: 1 !important; }
     .sg canvas, .sg-idee { display: none !important; }
   }
 </style>
@@ -100,6 +111,7 @@ const { testi } = Astro.props;
     const scena = sez.querySelector<HTMLElement>('.sg-scena')!;
     const tela = sez.querySelector('canvas')!;
     const frasi = sez.querySelector<HTMLElement>('.sg-frasi')!;
+    const hero = sez.querySelector<HTMLElement>('.sg-hero')!;
     const prima = sez.querySelector<HTMLElement>('.sg-prima')!;
     const dopo = sez.querySelector<HTMLElement>('.sg-dopo')!;
     const voci = [...sez.querySelectorAll<HTMLElement>('.sg-idee li')];
@@ -126,21 +138,25 @@ const { testi } = Astro.props;
       tela.style.width = `${L}px`; tela.style.height = `${A}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const stretto = L < 900;
+      const stretto = L < 1100;
       const passo = stretto ? 7 : 8;
       raggio = stretto ? 1.3 : 1.5;
       const fr = frasi.getBoundingClientRect();
-      const margine = stretto ? 16 : Math.max(40, (L - 1140) / 2 + 40);
+      const margine = L < 900 ? 16 : Math.max(40, (L - 1140) / 2 + 40);
+      /* sul pc l'hero sta sopra la scena, a sinistra: puntini e idee gli girano intorno */
+      const libero = !stretto && !fermo
+        ? { x: 0, y: 0, l: margine + (L - margine * 2) * 0.45, a: A }
+        : null;
 
       /* la finestra: a destra della scritta sul pc, sotto la scritta sul telefono */
       let fx: number, fy: number, fl: number, fa: number;
+      const sotto = fr.bottom - r.top + (stretto ? 26 : 30);
       if (stretto) {
-        fl = L - margine * 2; fx = margine;
-        fy = fr.bottom - r.top + 30;
-        fa = Math.min(A - fy - 26, 580);
+        fl = Math.min(L - margine * 2, 620); fx = margine;
+        fy = sotto; fa = Math.min(A - fy - 26, 580);
       } else {
-        fl = Math.min(640, (L - margine * 2) * 0.58); fa = Math.min(456, A * 0.66);
-        fx = L - margine - fl; fy = (A - fa) / 2;
+        fx = fr.left - r.left; fl = L - margine - fx;
+        fy = sotto; fa = Math.min(A - fy - Math.max(40, A * 0.09), 440);
       }
       const g = (v: number) => Math.round(v / passo) * passo;
       fx = g(fx); fy = g(fy); fl = g(fl); fa = g(fa);
@@ -193,15 +209,23 @@ const { testi } = Astro.props;
       }
 
       const rnd = casuale(20261207);
-      punti = mete.map((m) => ({
-        sx: rnd() * L, sy: rnd() * A, tx: m.x, ty: m.y,
+      const dove = () => {
+        let x = rnd() * L, y = rnd() * A;
+        if (libero) for (let k = 0; k < 8 && x < libero.l; k++) x = rnd() * L;
+        return [x, y];
+      };
+      punti = mete.map((m) => {
+        const [x, y] = dove();
+        return ({
+        sx: x, sy: y, tx: m.x, ty: m.y,
         ritardo: rnd() * 0.38, giro: (rnd() - 0.5) * 90, acc: m.acc,
-      }));
+      }); });
 
       /* le idee partono sparse, lontane dalla scritta e fra loro, e si posano sui riquadri */
       const occupati: { x: number; y: number; l: number; a: number }[] = [
         { x: fr.left - r.left - 20, y: fr.top - r.top - 20, l: fr.width + 40, a: fr.height + 40 },
       ];
+      if (libero) occupati.push(libero);
       idee = voci.map((el, k) => {
         const l = el.offsetWidth, a = el.offsetHeight;
         let x = 0, y = 0;
@@ -259,7 +283,10 @@ const { testi } = Astro.props;
       const stato = { q: 0 };
       gsap.to(stato, {
         q: 1, ease: 'none', onUpdate: () => disegna(stato.q),
-        scrollTrigger: { trigger: sez, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+        scrollTrigger: {
+          trigger: sez, scrub: 0.6, invalidateOnRefresh: true,
+          start: () => `top+=${L < 1100 ? hero.offsetHeight : 0} top`, end: 'bottom bottom',
+        },
       });
     }
   }

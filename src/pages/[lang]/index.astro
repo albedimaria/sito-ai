@@ -25,6 +25,7 @@ const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
 <Base titolo={SITO.nome} descrizione={h?.intro} lang={lang}>
   {h ? (
     <>
+      <Segnale testi={h.segnale}>
       <div class="wrap hero">
         <h1>{pezziTitolo.map((pz) => (pz === 'Claude' ? <span class="claude">{pz}</span> : pz))}{h.titoloAccento && <> {h.titoloAccento}</>}</h1>
         <p>{h.intro}</p>
@@ -33,8 +34,7 @@ const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
           <a class="btn btn-vuoto" href={url.insieme(lang)}>{h.porta}</a>
         </div>
       </div>
-
-      {h.segnale && <Segnale testi={h.segnale} />}
+      </Segnale>
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track" style={`--copie:${copie}`}>
@@ -52,6 +52,7 @@ const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
           <h2>{h.percorso.titolo}</h2>
           <p>{h.percorso.testo}</p>
         </div>
+        <div class="pannello">
         {zero && (
           <a class="card zero" href={url.lezione(lang, slugDi(zero.id))}>
             <div>
@@ -73,16 +74,17 @@ const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
             </a>
           ))}
         </div>
+        </div>
       </section>
 
-      <section class="wrap sec" style="padding-top:20px">
+      <section class="wrap sec">
         <div class="sec-h">
           <h2>{h.metodo.titolo}</h2>
           <p>{h.metodo.testo}</p>
         </div>
         <ol class="metodo">
           {h.metodo.passi.map((p, i) => (
-            <li><h3>{i + 1}. {p.titolo}</h3><p>{p.testo}</p></li>
+            <li><span class="step">{t.passo} {i + 1}</span><h3>{p.titolo}</h3><p>{p.testo}</p></li>
           ))}
         </ol>
       </section>

@@ -11,19 +11,21 @@ Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c
 - **7 dic, 16:37: palette viola SC** (accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` solo nel titolo). L'azzurro resta a filoconduttore. Eccezione alla regola dell'accento unico: l'arancio sta solo su «Claude».
 
 ## Com'è oggi (ramo `direzione-segnale`, 7 dic 2026)
-Sito scuro, viola notte con quadretti molto tenui, titoli condensati in maiuscolo, dati in mono minuscolo, un solo accento viola. Home: hero con «Claude» in arancio, animazione a scroll dei puntini che si compongono in una finestra, striscia in movimento, lezione zero, tre card dei gradini, metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
+Sito scuro, viola notte a fondo pieno, titoli condensati in maiuscolo, dati in mono minuscolo, un solo accento viola. Home: hero con «Claude» in arancio e, nello stesso schermo sul pc, l'animazione a scroll dei puntini che si compongono in una finestra; poi una riga di voci in movimento fra due linee, il pannello dei gradini con la lezione zero in testa, il metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
 
 ## Regole vs gusto
 | Tema | La regola dice | Oggi | Nota |
 |---|---|---|---|
-| Quanti colori | pochi, con un ruolo | 15 token: 7 neutri, 3 viola, 1 testo su accento, 1 arancio, 2 per l'errore, 1 quadretto | ogni valore è un token in `@theme`, nessun colore scritto a mano nel CSS |
-| Accento | uno solo, usato poco | viola su bottone, link, etichette, bordi delle card in evidenza, striscia piena, disegni dentro la finestra dell'animazione | eccezione scritta: l'arancio `#f08a5d` sta solo sulla parola «Claude» nel titolo dell'hero |
-| Gradienti | niente gradienti viola (PM, 7/12/2026) | nessuno: il viola è sempre pieno su fondo scuro, niente bagliori né ombre | le uniche `linear-gradient` sono i quadretti da 1px e il taglio netto della barra di avanzamento |
+| Quanti colori | pochi, con un ruolo | 14 token: 7 neutri, 3 viola, 1 testo su accento, 1 arancio, 2 per l'errore | ogni valore è un token in `@theme`, nessun colore scritto a mano nel CSS |
+| Accento | uno solo, usato poco | viola pieno solo sul bottone; poi link, etichette, puntini della striscia e disegni dentro la finestra dell'animazione | eccezione scritta: l'arancio `#f08a5d` sta solo sulla parola «Claude» nel titolo dell'hero |
+| Gradienti | niente gradienti viola (PM, 7/12/2026) | nessuno: il viola è sempre pieno su fondo scuro, niente bagliori né ombre | l'unica `linear-gradient` è il taglio netto della barra di avanzamento |
 | Font | al massimo due famiglie | quattro: Barlow Condensed, JetBrains Mono, Literata, Public Sans | eccezione scritta nella SPEC (7/12/2026) |
 | Corsivo | niente corsivo, nemmeno nel logo | nessuno: i file italic non si caricano e `em` è reso in peso | — |
 | Tema scuro | niente nero/bianco puri | `#130b2a` e `#ece8f6` | ok |
 | Solo scuro | SPEC: «Solo scuro» | solo scuro | ok |
 | Angoli | più squadrati | 2px su card, bottoni e blocchi; 0 sui tag | — |
+| Trame | una sola | fondo pieno, i puntini sono l'unico motivo; i quadretti di filoconduttore sono stati tolti il 7/12/2026 | — |
+| Superfici | piene solo dove c'è un oggetto da aprire | pannello dei gradini e blocco offerta pieni; metodo fra linee; casi col solo bordo | niente riquadri dentro riquadri |
 
 ## Palette (da `src/styles/global.css`)
 | Ruolo | Nome | Hex | Dove |
@@ -35,11 +37,10 @@ Sito scuro, viola notte con quadretti molto tenui, titoli condensati in maiuscol
 | Testo | inchiostro | `#ece8f6` | testo e titoli |
 | Testo secondario | grigio | `#b0a9c9` | sottotitoli, dati, puntini sparsi |
 | Linee | linea | `#34286a` | bordi e separatori |
-| Quadretti | quadretto | `#170e33` | trama dello sfondo |
-| Accento | accento | `#b58cff` | bottone pieno, link, etichette, striscia |
+| Accento | accento | `#b58cff` | bottone pieno, link, etichette, puntini della striscia |
 | Accento chiaro | accento-chiaro | `#cbb0ff` | bottone pieno al passaggio |
 | Accento scuro | accento-scuro | `#8a63d9` | solo bordi delle card in evidenza |
-| Testo su accento | su-accento | `#130b2a` | testo sul bottone e sulla striscia |
+| Testo su accento | su-accento | `#130b2a` | testo sul bottone pieno |
 | «Claude» | claude | `#f08a5d` | solo la parola «Claude» nel titolo dell'hero |
 | Errore bordo / testo | trappola | `#a0555c` / `#f09a94` | blocco «errore», avviso, segnaposto |
 
@@ -58,7 +59,7 @@ Tutti self-hosted con fontsource, niente Google Fonts a runtime.
 | inchiostro su carta / su foglio | 15.73 / 14.34 | passa |
 | grigio su carta / su foglio / su foglio-su | 8.44 / 7.70 / 7.00 | passa |
 | accento su carta / su foglio / su foglio-su | 7.36 / 6.71 / 6.10 | passa |
-| testo scuro su accento (bottone, striscia) | 7.36 | passa |
+| testo scuro su accento (bottone) | 7.36 | passa |
 | testo scuro su accento-chiaro (bottone al passaggio) | 10.09 | passa |
 | «Claude» arancio su carta | 7.66 | passa |
 | testo errore su carta / su foglio | 8.80 / 8.02 | passa |
@@ -67,7 +68,7 @@ Tutti self-hosted con fontsource, niente Google Fonts a runtime.
 | bordo linea su carta | 1.49 | decorativo, non è testo |
 
 ## Animazione della home (versione C, approvata il 7/12/2026)
-I puntini sparsi e sei idee di esempio si compongono con lo scroll in una finestra con sei riquadri. Scritte: «Le tue idee sparse» poi «Il tuo progetto costruito da te», senza virgole, bilanciate con `text-wrap: balance`. Le idee di esempio sono testi di prova generici. Con «riduci movimento» la finestra è già composta e ferma; senza JS e in stampa restano le due scritte. Codice in `src/components/Segnale.astro` (canvas e GSAP ScrollTrigger).
+I puntini sparsi e sei idee di esempio si compongono con lo scroll in una finestra con sei riquadri. Sul pc l'hero resta fermo a sinistra e la scena sta a destra nello stesso schermo; sul telefono l'hero sta sopra e la scena sotto, a tutto schermo. Scritte: «Le tue idee sparse» poi «Il tuo progetto costruito da te», senza virgole, bilanciate con `text-wrap: balance`. Le idee di esempio sono testi di prova generici. Con «riduci movimento» la finestra è già composta e ferma; senza JS e in stampa restano le due scritte. Codice in `src/components/Segnale.astro` (canvas e GSAP ScrollTrigger).
 
 ## Proposte in prova (6 dic 2026, 20:40; tutte idee mie, superate dalla scelta del 7/12)
 Prove fatte sul sito com'era con il verderame (home e «lezione zero», pc e telefono), solo con un foglio di stile sovrapposto: nel repo non è cambiato nulla.
