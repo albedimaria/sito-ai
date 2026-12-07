@@ -4,7 +4,7 @@ titolo: Una skill da quello che studi
 descrizione: Trasformare un libro, un corso o i video di una persona che segui in una skill che fa lavorare Claude con quel metodo e cita la fonte di ogni idea.
 lingua: it
 gradino: affidare
-ordine: 16
+ordine: 17
 tempo: 40 min
 serve: la lezione Prima di iniziare; per centinaia di video, l'app desktop con Claude Code
 stato: pubblicato
