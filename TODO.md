@@ -12,6 +12,8 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 
 ## Idee aperte
 - Simone (7 dic, 14:06), idea sui colori, non ancora decisa: il sito completa Claude, quindi la palette parte dal viola/violetto come «complementare» del colore di Claude (arancio). Riferimento di gusto: Spyro (viola) e Crash Bandicoot (arancio), due colori scelti anche perché rendevano bene sulle TV dell'epoca; da sfruttare come racconto. Provate in chat tre versioni (V1 viola freddo, V2 viola + arancio a spot, V3 indaco saturo); i valori sono in `refs/branding.md`.
+- Simone (7 dic, 14:10): indeciso tra V1 e V3, gli piacciono entrambe. Idea per il nome: «Shannon», perché Claude si chiama così per Claude Shannon e insieme fanno il nome completo. Idea di Simone, il nome lo sceglie Alberto (SPEC): da riferirgli.
+- Mio: sul nome, Anthropic non ha mai spiegato ufficialmente l'origine di «Claude»; il riferimento a Shannon è la lettura più diffusa. Per chi non programma il gioco di parole non si vede, quindi regge solo se il sito lo racconta. Da verificare il dominio.
 - Mio: il viola non è il complementare vero dell'arancio di Claude (sulla ruota il complementare è un azzurro-ciano); regge come racconto, non come teoria del colore. Il verderame di oggi è più vicino al complementare vero.
 - Mio: la storia delle TV è documentata per Crash (arancio scelto per eliminazione perché il rosso sbavava sui vecchi televisori); per Spyro la fonte parla di contrasto con gli ambienti verdi, non di TV.
 
