@@ -5,8 +5,13 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 ## Decisioni di Simone (2026-12-06, 20:40)
 - Nessuna decisione grafica ancora. Simone ha chiesto di partire da com'è oggi il sito e da 2-3 direzioni con prova visiva.
 
+## Decisioni di Simone (2026-12-07, 16:37)
+- [ ] **Colore: viola (SC).** Accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` nel titolo. K2 (azzurro) scartato: l'azzurro resta a filoconduttore, "per non confondere le robe". La SPEC dice che l'estetica è di Alberto (verderame): va detto a lui.
+- **Animazione in home (puntini che da sparsi si mettono in ordine, con lo scroll):** tra onda e nome preferisce il nome ("nettamente meglio"). Ideale per lui: far capire al cliente che i puntini sparsi sono le sue idee e che quello che si compone è **il suo progetto**.
+- Mio: in prova la versione C («Le tue idee, sparse.» → «Il tuo progetto, che funziona.», con idee di esempio inventate che si compongono in una finestra). Non ancora scelta; video in chat, non nel repo.
+
 ## Da decidere (Simone)
-- [ ] Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
+- [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
 - [ ] Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
 - [ ] Se si sceglie B: serve il via di Alberto, perché la SPEC dice «solo scuro».
 - [ ] Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.

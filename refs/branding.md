@@ -7,7 +7,7 @@ Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c
 - 5/12/2026: titoli in Literata, testo in Public Sans (variante B dei font); etichette in minuscolo senza spaziatura; la frase sotto il titolo di sezione, mai di fianco.
 
 ## Decisioni di Simone
-- Nessuna ancora (6 dic, 20:40). La direzione che ha in mente era vuota nel primo messaggio: sono in `TODO.md` le tre proposte da guardare.
+- **7 dic, 16:37: palette viola SC** (accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` solo nel titolo). L'azzurro resta a filoconduttore. Eccezione alla regola dell'accento unico: l'arancio sta solo su «Claude». La tabella «Palette» sotto descrive ancora il sito com'è nel codice.
 
 ## Com'è oggi (letto dal codice e dal sito, 6 dic 2026)
 Sito scuro, verde-nero con quadretti molto tenui, titoli in serif, un solo accento verde-acqua («verderame»). Home: hero, striscia in movimento con le parole chiave, lezione zero, tre card dei gradini, metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
