@@ -1,5 +1,5 @@
 ---
-# BOZZA del 07/12/2026 dalle skill ship-check e ai-check di Alberto, scritta senza intervista: il PM decide con Alberto se resta una lezione o diventa un approfondimento di «Verificare e mettere online».
+# BOZZA del 07/12/2026 dalle skill ship-check e ai-check di Alberto, scritta senza intervista, lezione a sé e caso confermati da Alberto il 07/12: il testo va riletto.
 titolo: Prima di dire che è pronto, le domande di produzione
 descrizione: Quando un progetto lo useranno altre persone, oltre alla pass bar servono le risposte a poche domande, sui segreti, sui backup, su cosa succede se si ferma, su quanto costa con cento utenti, sui registri e, se c'è l'AI dentro, sui controlli delle risposte.
 lingua: it
@@ -48,7 +48,7 @@ Non correggere niente: fammi l'elenco e aspetta che scelga.
 
 ## Il mio caso
 
-A fine progetto uso due skill mie che fanno queste domande in sola lettura, una per la produzione in generale e una per le parti con l'AI, e mi danno una tabella con la prova trovata nel codice, il buco e la correzione più piccola, che poi faccio io, perché mi serve capire i pezzi che mi mancano. Lo storico dei punteggi lo tengo nelle mie note, così vedo se da un progetto all'altro i buchi sono sempre gli stessi. [da confermare con Alberto: se vuole la lezione o un approfondimento, e se racconta così le due skill.]
+A fine progetto uso due skill mie che fanno queste domande in sola lettura, una per la produzione in generale e una per le parti con l'AI, e mi danno una tabella con la prova trovata nel codice, il buco e la correzione più piccola, che poi faccio io, perché mi serve capire i pezzi che mi mancano. Lo storico dei punteggi lo tengo nelle mie note, così vedo se da un progetto all'altro i buchi sono sempre gli stessi.
 
 > [!esercizio]
 > Prendi un progetto tuo già online, anche piccolo, e fagli le domande di produzione con il prompt della lezione.

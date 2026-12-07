@@ -1,5 +1,5 @@
 ---
-# BOZZA del 07/12/2026 dalla skill dashboard-template di Alberto, scritta senza intervista: il PM la conferma con Alberto, testo e caso vanno riletti.
+# BOZZA del 07/12/2026 dalla skill dashboard-template di Alberto, scritta senza intervista, lezione e caso confermati da Alberto il 07/12: il testo va riletto.
 titolo: Una dashboard che si legge
 descrizione: Far costruire a Claude una dashboard partendo da chi la guarda, con l'essenziale in vista per il cliente e i dettagli in una sezione a parte, ogni numero con un riferimento per capire se va bene, e uno stile scelto per quella dashboard.
 lingua: it
@@ -51,7 +51,7 @@ Aspetta che scelga prima di costruire.
 
 ## Il mio caso
 
-Le dashboard dei miei voice agent le costruisco con una skill che segue questo metodo, con la parte del cliente chiara e la parte di chi gestisce più scura, in una sezione a scomparsa, e i numeri per chi gestisce solo lì. Per mesi la skill partiva da uno stile collaudato, e il 15/10/2026 mi sono accorto che per questo tutte le mie interfacce avevano gli stessi colori: da allora di default Claude propone uno stile su misura per ogni dashboard, e quello collaudato resta solo per quando voglio fare in fretta. [da confermare con Alberto: se vuole la lezione, e se racconta così il caso del 15/10.]
+Le dashboard dei miei voice agent le costruisco con una skill che segue questo metodo, con la parte del cliente chiara e la parte di chi gestisce più scura, in una sezione a scomparsa, e i numeri per chi gestisce solo lì. Per mesi la skill partiva da uno stile collaudato, e il 15/10/2026 mi sono accorto che per questo tutte le mie interfacce avevano gli stessi colori: da allora di default Claude propone uno stile su misura per ogni dashboard, e quello collaudato resta solo per quando voglio fare in fretta.
 
 > [!esercizio]
 > Scegli una cosa che controlli spesso, come le vendite, le prenotazioni o le ore di lavoro, e fai progettare a Claude la sua dashboard con il prompt della lezione.
