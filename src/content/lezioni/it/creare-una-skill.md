@@ -4,7 +4,7 @@ titolo: Una skill per il lavoro che rifai sempre uguale
 descrizione: Quando ti accorgi di rispiegare a Claude le stesse regole per lo stesso lavoro, puoi farne una skill parlandoci in chat, senza scrivere codice.
 lingua: it
 gradino: affidare
-ordine: 16
+ordine: 17
 tempo: 30 min
 serve: la lezione Prima di iniziare, con la creazione dei file attiva
 stato: pubblicato
