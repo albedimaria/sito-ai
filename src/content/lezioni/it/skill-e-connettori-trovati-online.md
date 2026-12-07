@@ -6,7 +6,7 @@ lingua: it
 gradino: affidare
 ordine: 26
 tempo: 25 min
-serve: le lezioni sui connettori e Creare una skill
+serve: le lezioni sui connettori e Una skill per il lavoro che rifai sempre uguale
 stato: pubblicato
 ---
 

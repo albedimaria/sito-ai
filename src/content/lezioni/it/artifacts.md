@@ -50,11 +50,11 @@ Dallo stesso menu puoi scegliere cosa può fare chi lo riceve, cioè solo guarda
 > [!errore]
 > Un documento condiviso con il link si apre solo a chi ha fatto l'accesso a un account Claude. Se lo mandi a un cliente che non usa Claude, esportalo in PDF con **Export** e manda il file.
 
-Le impostazioni di condivisione non si cambiano dall'app sul telefono, ma solo dal sito o dall'app per computer.
+Le impostazioni di condivisione si cambiano solo dal sito o dall'app per computer, perché l'app sul telefono non le ha.
 
 ## Il mio caso
 
-Io gli artifacts li uso poco, e quasi sempre come prima versione di un sito: lo faccio costruire come artifact, così ho subito un link facile da mandare a chi deve vederlo, e solo dopo passo al sito da mettere online, con tutto il lavoro di pubblicazione che trovi nella lezione [Verificare e pubblicare](/it/percorso/verificare-e-pubblicare/). L'unica altra volta che li ho usati è stata per un piccolo gioco da usare sul computer.
+Io gli artifacts li uso poco, e quasi sempre come prima versione di un sito: lo faccio costruire come artifact, così ho subito un link facile da mandare a chi deve vederlo, e solo dopo passo al sito da mettere online, con tutto il lavoro di pubblicazione che trovi nella lezione [Verificare e mettere online](/it/percorso/verificare-e-pubblicare/). L'unica altra volta che li ho usati è stata per un piccolo gioco da usare sul computer.
 
 Quando passo dall'artifact al sito chiedo a Claude un prompt di passaggio, cioè un messaggio che riassume cosa abbiamo deciso e cosa c'è da fare, e lo incollo in una chat nuova. Se l'artifact è fatto con il modello **Design** c'è una strada più comoda, perché da **Export** puoi scegliere **Handoff to Claude Code** e il lavoro passa a Claude Code già pronto, senza riassunti da copiare.
 

@@ -35,7 +35,7 @@ Il comando che Claude userà è `npx shadcn@latest mcp init --client claude` ([g
 La skill **componenti** fa cercare a Claude il componente già pronto prima di scriverlo, ti mostra cosa installerà e da dove, e lo adatta ai valori di `DIREZIONE.md`.
 
 > [!procedura]
-> 1. Installa [il file della skill](/scarica/componenti/SKILL.md) in Claude Code come nella lezione Il primo progetto.
+> 1. Installa [il file della skill](/scarica/componenti/SKILL.md) in Claude Code come nella lezione Il primo progetto nella scheda Code.
 > 2. Tieni `DIREZIONE.md` nella cartella del progetto.
 > 3. Chiedi i pezzi dell'interfaccia uno per uno, con il prompt qui sotto.
 

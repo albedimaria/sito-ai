@@ -47,7 +47,7 @@ Aspetta che scelga prima di costruire.
 > **Lo stile che si ripete.** Se dai a Claude uno stile pronto come punto di partenza, tutte le tue dashboard finiranno per somigliarsi, quindi uno stile collaudato si usa solo quando serve fare in fretta, e per il resto lo stile si propone su misura per ogni pubblico nuovo.
 
 > [!approfondimento] Se lavori su claude.ai
-> Una prima versione della dashboard, con dati di esempio, si può fare anche come artifact, come nella lezione [Artifacts](/it/percorso/artifacts/), per far vedere a chi la userà come sarà prima di costruirla con Claude Code.
+> Una prima versione della dashboard, con dati di esempio, si può fare anche come artifact, come nella lezione [Gli artifacts, da mandare con un link](/it/percorso/artifacts/), per far vedere a chi la userà come sarà prima di costruirla con Claude Code.
 
 ## Il mio caso
 

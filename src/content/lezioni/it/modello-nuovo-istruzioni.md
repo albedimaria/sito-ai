@@ -6,7 +6,7 @@ lingua: it
 gradino: affidare
 ordine: 27
 tempo: 30 min
-serve: la lezione Creare una skill, e qualche settimana di istruzioni accumulate
+serve: la lezione Una skill per il lavoro che rifai sempre uguale, e qualche settimana di istruzioni accumulate
 stato: pubblicato
 ---
 
