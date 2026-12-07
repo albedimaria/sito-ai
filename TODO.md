@@ -25,6 +25,19 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 - Mio: il viola non è il complementare vero dell'arancio di Claude (sulla ruota il complementare è un azzurro-ciano); regge come racconto, non come teoria del colore. Il verderame di oggi è più vicino al complementare vero.
 - Mio: la storia delle TV è documentata per Crash (arancio scelto per eliminazione perché il rosso sbavava sui vecchi televisori); per Spyro la fonte parla di contrasto con gli ambienti verdi, non di TV.
 
+## Business: da decidere con Alberto (2026-12-07, 15:20)
+Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, per un gestore d'azienda il prezzo comunica anche professionalità e vorrebbe posizionarsi molto più in alto; vuole aiutare Alberto a impostare il modello di business (lancio previsto a gennaio). Il numero lo decide Alberto (SPEC).
+- [ ] 1. Target: chi paga. Oggi «chi non programma» è troppo largo. Mio, ipotesi da verificare con interviste: scheda A = titolare o professionista con lavoro ripetitivo (compra ore recuperate, ha budget); scheda B = freelancer o creativo che vuole fare da sé (compra autonomia, budget più basso, pubblico naturale delle lezioni gratuite).
+- [ ] 2. Offerta in una frase: «Aiuto [chi] a [problema che gli costa soldi o tempo] con Claude». Oggi non c'è scritta.
+- [ ] 3. Cosa si vende: ore o risultato a prezzo fisso (mio: un professionista compra il risultato).
+- [ ] 4. Prezzo, dopo i punti 1-3. Punto di partenza (metodo ispirato a Jamie Brindle): reddito annuo desiderato diviso per i clienti gestibili, più quanto costerebbe pagare qualcuno per farlo. Servono i numeri di Alberto.
+- [ ] 5. Ore disponibili di Alberto per il 1:1 (il 1:1 non scala).
+- [ ] 6. I 45 € di lancio come scambio e non come sconto: in cambio, un caso o una testimonianza pubblica (coincide con i 2 casi del gate dei contenuti).
+- [ ] 7. Cosa si mostra come prova sul sito (casi con risultati misurabili).
+- Mio: per gennaio il collo di bottiglia è il contenuto in voce di Alberto, non la grafica: `check:content` oggi fallisce (servono ≥6 lezioni, ≥2 casi, un prezzo numerico).
+- Interviste (mio, adattate dalle 14 domande del sales call): 3-5 persone per scheda. 1) Cosa ti ruba più tempo nel lavoro? 2) Quante ore a settimana e che valore ha quel tempo? 3) Hai provato Claude o altre AI, cosa ha funzionato? 4) Hai già pagato qualcuno per una cosa simile, com'è andata? 5) Con una bacchetta magica, cosa sistemeresti? 6) Chi decide se spendere? 7) Cosa dovrebbe succedere perché dicessi «soldi ben spesi»? Poi si tace; non si parla di prezzo né del sito.
+- Mio: se A sa dire le ore perse e ha già pagato qualcuno, il prezzo può salire; se risponde «mi piacerebbe imparare», è B e il prezzo resta basso.
+
 ## Per Alberto (tecnico, solo osservazioni di Claude, non decisioni di Simone)
 - [ ] Mio: tre colori sono scritti a mano nel CSS e non sono token (`#8ad6c4` hover del bottone, `#1c2220` hover delle card, `#232a27` sfondo del codice). Se la palette cambia vanno aggiornati a mano.
 - [ ] Mio: le card partono con opacità .2 e compaiono mentre si scorre (animazione `entra`); in uno screenshot a pagina intera o in stampa restano quasi invisibili. Solo da sapere.
