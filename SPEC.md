@@ -139,6 +139,8 @@ Da controllare nella revisione 1b, con l'account gratuito di Alberto: l'articolo
 
 **Lezione riunione-e-cose-da-fare** (voce 14 della coda, 06/12/2026): «Da una riunione a un riassunto con le cose da fare», gradino chiedere, ordine 11; le lezioni da 11 in su scalano di uno. Verificato sull'Help Center in italiano: i file audio non sono tra i file supportati (8241126), quindi si parte da trascrizione, appunti o riassunto dettato; Claude Meetings (18325154) è in beta su Team ed Enterprise, in approfondimento, con il consenso dei partecipanti. Prompt: decisioni, tabella cosa-chi-quando, domande aperte, [da decidere] al posto di nomi e date inventati, mail di riepilogo mandata dalla persona. Senza caso di Alberto, per sua scelta. Niente skill.
 
+Lezione «Quando esce un modello nuovo, rifai le istruzioni» (07/12/2026, affidare, ordine 25, bozza senza intervista): fonte la guida di Anthropic «Prompting best practices», consultata il 06/12/2026, che chiede di abbassare i toni delle regole e togliere le spinte anti-pigrizia; il consiglio non è legato a un modello preciso. Skill **rinnovo**. Il caso (CLAUDE.md da 183 a 90 righe il 06/09/2026, regole di estetica con i default nominati su Opus 5.5) ha due punti `[da confermare con Alberto]`.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
