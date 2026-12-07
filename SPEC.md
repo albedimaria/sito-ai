@@ -60,13 +60,13 @@ Un sito .com in italiano, poi spagnolo, poi inglese, che insegna a chi non progr
 - **Target**: titolari e professionisti con lavoro ripetitivo (scheda A del TODO). I freelancer e i creativi (scheda B) restano il pubblico delle lezioni gratuite.
 - **Offerta, base da rifinire**: «Formo titolari e professionisti all'uso di Claude sul proprio lavoro, affinché possano automatizzare le attività ripetitive risparmiando tempo e denaro.» Registro professionale, mai tono colloquiale.
 - **Prezzo di lancio come scambio**: il cliente paga meno e in cambio concede un caso o una testimonianza pubblica. Il prezzo scontato si mostra sempre accanto al listino. Vale per i primi 5 clienti.
-- **Ore**: flessibili. Tetto di partenza di 2 progetti in parallelo.
+- **Ore e carico**: li gestisce Alberto. Il sito non menziona tetti né disponibilità.
 
-**Proposta di Claude, da confermare**
+**Prezzi (confermati da Alberto il 07/12/2026)**
 - Si vende un risultato a prezzo fisso, non ore.
 - Avvio: una sessione di 2 ore, listino 350 €, lancio 150 €.
 - Progetto: 3 sessioni in 2 settimane, listino 900-1.200 €.
-- Sono stime a occhio, da validare con le interviste alla scheda A.
+- Le interviste alla scheda A possono far salire il Progetto.
 
 **Prove da mostrare**: ore risparmiate per caso, screenshot oscurati, citazione del cliente con nome e ruolo solo con il suo permesso, i casi già pubblicati, top 10 all'hackathon IHL.
 
