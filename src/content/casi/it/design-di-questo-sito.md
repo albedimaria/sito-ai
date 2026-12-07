@@ -42,3 +42,7 @@ La direzione scelta non è stata l'ultima parola, e i giri successivi hanno tolt
 - il testo delle lezioni ha preso le misure di lettura del sito di appunti, 17,5 px con interlinea 1,75.
 
 Sono correzioni piccole, un valore o una classe ciascuna, e mostrano che i default rientrano dai dettagli anche quando la direzione è scelta, quindi si trovano solo guardando la pagina online.
+
+## Il passaggio al viola
+
+Il 07/12/2026 il sito è passato a una palette viola, con i titoli condensati in maiuscolo e senza corsivo, su proposta di Simone, che ne cura la direzione artistica, quindi quello che vedi oggi non è più la direzione A descritta sopra, mentre il metodo con cui ci si è arrivati è lo stesso.

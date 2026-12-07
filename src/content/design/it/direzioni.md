@@ -42,7 +42,7 @@ Se nessuna direzione ti convince, dì cosa non va in ognuna: Claude cambia quell
 
 ## Il mio caso
 
-Per questo sito Claude mi ha proposto due direzioni: una vicina al mio sito di appunti, scura, con i quadretti e un solo colore d'accento, e una ispirata a un banco da lavoro, chiara, con le righe di specifica di un catalogo. Vederle sulla stessa home mi ha fatto scegliere la prima, e da lì la build è partita con i valori già decisi.
+Per questo sito Claude mi ha proposto due direzioni: una vicina al mio sito di appunti, scura, con i quadretti e un solo colore d'accento, e una ispirata a un banco da lavoro, chiara, con le righe di specifica di un catalogo. Vederle sulla stessa home mi ha fatto scegliere la prima, e da lì la build è partita con i valori già decisi. Il 07/12/2026 il sito è passato a una palette viola, con i titoli condensati in maiuscolo e senza corsivo, su proposta di Simone, che ne cura la direzione artistica.
 
 > [!approfondimento] Con Claude Code
 > Quando la direzione è scelta, in Claude Design il pulsante **Export** in alto a destra ha **Handoff to Claude Code**, che manda il design a Claude Code sul tuo computer o sul web. In Claude Code puoi anche chiedere le direzioni direttamente con il comando `/design`, e con `DIREZIONE.md` nella cartella ogni sessione parte dagli stessi valori.
