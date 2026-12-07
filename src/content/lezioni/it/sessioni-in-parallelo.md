@@ -4,7 +4,7 @@ titolo: Più sessioni insieme, con una che fa da PM
 descrizione: Quando un progetto ha più parti, una sessione decide e ricontrolla e le altre lavorano ognuna sui suoi file, partendo da un brief scritto.
 lingua: it
 gradino: costruire
-ordine: 24
+ordine: 25
 tempo: 40 min
 serve: la lezione Verificare e mettere online, e l'app desktop con un piano a pagamento
 stato: pubblicato

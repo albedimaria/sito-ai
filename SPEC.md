@@ -128,6 +128,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Voce 11 «Scegliere il modello e l'impegno» chiusa senza lezione** (06/12/2026): «Prima di iniziare» ha già la sezione «Il modello giusto», con modello ed effort dal menu accanto al pulsante di invio, il prompt per farsi consigliare, l'errore del modello che non c'è più e i modelli in più dei piani a pagamento in approfondimento. Nella revisione 1b i nomi Effort, Low, Max e More models vanno passati all'italiano.
 
+**Lezione scrivere-con-il-tuo-stile** (voce 10 della coda, intervista del 06/12/2026): titolo cambiato da Alberto («Testi che suonano come te» suonava da AI) in «Scrivere con il tuo stile», gradino chiedere, ordine 8; le lezioni da 8 in su scalano di uno. Contenuto: due o tre testi propri come esempio, le regole, la lista dei segni del testo da AI da vietare, la rilettura. Skill voce (skills/voce): raccoglie, descrive lo stile, scrive, rilegge contro regole e segni da AI, una riga di correzioni. Menu con i nomi italiani (Personalizza > Competenze). La lezione word-e-powerpoint rimanda qui per le regole sul testo. Caso con il sì di Alberto: la sua regola di stile (periodi lunghi legati, niente frasi corte staccate né titolo con slogan, il controllo delle tre frasi corte, minuscole e niente emoji nei messaggi, la lista di parole del sito senza elencarle).
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1

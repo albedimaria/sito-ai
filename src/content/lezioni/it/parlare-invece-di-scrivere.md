@@ -4,7 +4,7 @@ titolo: Parlare a Claude invece di scrivere
 descrizione: Dettare i messaggi con il microfono è più veloce della tastiera e porta con sé il contesto che scrivendo si taglia, e Claude continua a rispondere per scritto.
 lingua: it
 gradino: chiedere
-ordine: 12
+ordine: 13
 tempo: 15 min
 serve: la lezione Prima di iniziare e un microfono, anche quello del telefono
 stato: pubblicato
