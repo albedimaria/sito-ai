@@ -4,7 +4,7 @@ titolo: Claude con Word e PowerPoint
 descrizione: Dare a Claude un documento Word o una presentazione e farsi ridare il file corretto con lo stesso formato, dargli indicazioni sul testo perché scriva come te, e con un piano a pagamento lavorare con lui dentro Word e PowerPoint.
 lingua: it
 gradino: affidare
-ordine: 21
+ordine: 17
 tempo: 25 min
 serve: la lezione Prima di iniziare; per Claude dentro Word e PowerPoint, un piano a pagamento e Microsoft 365
 stato: pubblicato
@@ -42,7 +42,7 @@ e ridammi lo stesso file con il testo nuovo.
 
 ## Dare indicazioni sul testo
 
-Un CV, una lettera o le slide di un progetto scritte da Claude senza indicazioni si riconoscono, perché hanno le stesse frasi a effetto, gli stessi elenchi da tre e le stesse parole di tutti i testi fatti con l'AI. Le indicazioni che servono di più sono il tono, le parole e le costruzioni da non usare, e un esempio di un testo tuo, e conviene scriverle una volta sola e tenerle pronte: in un progetto, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/), o nella skill voce della lezione [Scrivere con il tuo stile](/it/percorso/scrivere-con-il-tuo-stile/).
+Un CV, una lettera o le slide di un progetto scritte da Claude senza indicazioni si riconoscono, perché hanno le stesse frasi a effetto, gli stessi elenchi da tre e le stesse parole di tutti i testi fatti con l'AI. Le indicazioni che servono di più sono il tono, le parole e le costruzioni da non usare, e un esempio di un testo tuo, e conviene scriverle una volta sola e tenerle pronte: in un progetto, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/), o nella skill voce della lezione [Scrivere con il tuo stile](/it/usi/scrivere-con-il-tuo-stile/).
 
 ```text
 Regole per il testo:

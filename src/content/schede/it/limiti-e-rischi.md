@@ -34,7 +34,7 @@ Anche con l'impostazione spenta, in una chat non vanno mai password, codici, num
 
 ## Le azioni che non si annullano
 
-Quando Claude lavora sulla posta, nel browser o nelle tue cartelle può mandare, comprare, cancellare e pubblicare, e una pagina o una mail scritta apposta può provare a fargli fare una di queste cose al posto tuo. Per questo inviare, pagare, cancellare e pubblicare restano tue: nelle lezioni [Affidare un compito intero](/it/percorso/cowork-e-chrome/) e [Collegare Claude alla posta](/it/percorso/connettori/) trovi come dirgli di fermarsi a chiedere, e in [Verificare e pubblicare](/it/percorso/verificare-e-pubblicare/) come controllare prima di mettere online.
+Quando Claude lavora sulla posta, nel browser o nelle tue cartelle può mandare, comprare, cancellare e pubblicare, e una pagina o una mail scritta apposta può provare a fargli fare una di queste cose al posto tuo. Per questo inviare, pagare, cancellare e pubblicare restano tue: nelle lezioni [Affidare un compito intero](/it/percorso/cowork-e-chrome/) e [Collegare Claude alla posta](/it/percorso/connettori/) trovi come dirgli di fermarsi a chiedere, e in [Verificare e mettere online](/it/percorso/verificare-e-pubblicare/) come controllare prima di mettere online.
 
 ## I costi che saltano fuori dopo
 

@@ -3,8 +3,8 @@
 titolo: Le slide con Claude
 descrizione: Una skill che ti fa le domande giuste, propone la scaletta e costruisce slide su misura del tuo materiale, da scaricare in PDF o PowerPoint.
 lingua: it
-gradino: chiedere
-ordine: 12
+gradino: affidare
+ordine: 18
 tempo: 20 min
 serve: la lezione Prima di iniziare
 stato: pubblicato

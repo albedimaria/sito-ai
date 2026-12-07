@@ -149,4 +149,24 @@ const lavoro = defineCollection({
   }),
 });
 
-export const collections = { lezioni, casi, schede, pacchetto, design, lavoro };
+/**
+ * Una lezione della sezione "Usi di ogni giorno" (SPEC, 07/12/2026): ricette con una skill,
+ * utili ma fuori dalla scala del percorso (scrivere con il proprio stile, le domande prima
+ * di decidere, imparare una cosa nuova). Stessa forma di Lavoro e Design: sezione a sé,
+ * con il suo ordine, fuori dai gradini e fuori dal gate di lancio.
+ */
+const usi = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/usi' }),
+  schema: z.object({
+    titolo: z.string().min(1),
+    descrizione: z.string().min(1),
+    lingua,
+    ordine: z.number().int().positive(),
+    tempo: z.string().optional(),
+    serve: z.string().optional(),
+    stato,
+    segnaposto,
+  }),
+});
+
+export const collections = { lezioni, casi, schede, pacchetto, design, lavoro, usi };

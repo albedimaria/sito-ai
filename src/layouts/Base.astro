@@ -33,7 +33,7 @@ const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nom
 const conPrefisso = Astro.url.pathname.match(/^\/(?:it|es|en)\/(.*)$/);
 const resto = conPrefisso ? conPrefisso[1] : null;
 const sezione = resto?.split('/')[0] ?? '';
-const sezioniComuni = ['', 'percorso', 'casi', 'capire', 'design', 'lavoro', 'lavoriamo-insieme', 'cerca'];
+const sezioniComuni = ['', 'percorso', 'casi', 'capire', 'design', 'lavoro', 'usi', 'lavoriamo-insieme', 'cerca'];
 const tradotta = resto !== null && resto.split('/').filter(Boolean).length <= 1 && sezioniComuni.includes(sezione);
 const versione = (l: Lingua) => (tradotta ? `/${l}/${resto}` : url.home(l));
 
@@ -43,6 +43,7 @@ const menu = [
   { href: url.capire(lang), testo: t.menu.capire, sez: 'capire' },
   { href: url.design(lang), testo: t.menu.design, sez: 'design' },
   { href: url.lavoro(lang), testo: t.menu.lavoro, sez: 'lavoro' },
+  { href: url.usi(lang), testo: t.menu.usi, sez: 'usi' },
   { href: url.insieme(lang), testo: t.menu.insieme, sez: 'lavoriamo-insieme' },
 ];
 const anno = new Date().getFullYear();
@@ -113,7 +114,7 @@ const pacchetto = await pacchettoDi(lang);
         </div>
         <div>
           <span class="eyebrow text-grigio">{t.piede.sezioni}</span>
-          <ul>{menu.slice(0, 4).map((m) => <li><a href={m.href}>{m.testo}</a></li>)}</ul>
+          <ul>{[...menu.slice(0, 4), ...menu.filter((m) => m.sez === 'usi')].map((m) => <li><a href={m.href}>{m.testo}</a></li>)}</ul>
         </div>
         <div>
           <span class="eyebrow text-grigio">{SITO.nome}</span>

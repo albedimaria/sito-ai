@@ -3,8 +3,8 @@
 titolo: Da una riunione a un riassunto con le cose da fare
 descrizione: Partire dagli appunti o dalla trascrizione di una riunione e ottenere le decisioni, le cose da fare con chi le fa e per quando, le domande rimaste aperte e la mail di riepilogo da mandare.
 lingua: it
-gradino: chiedere
-ordine: 11
+gradino: affidare
+ordine: 12
 tempo: 20 min
 serve: la lezione Chiedere bene, dalla prima conversazione
 stato: pubblicato

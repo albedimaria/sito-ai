@@ -4,7 +4,7 @@ titolo: Web, app desktop o telefono
 descrizione: Claude è lo stesso dappertutto, ma ogni posto da cui lo usi ha cose che gli altri non hanno, e per lavorare conviene l'app desktop, con il telefono accanto per la voce e le cose al volo.
 lingua: it
 gradino: chiedere
-ordine: 2
+ordine: 3
 tempo: 15 min
 serve: la lezione Prima di iniziare
 stato: pubblicato
