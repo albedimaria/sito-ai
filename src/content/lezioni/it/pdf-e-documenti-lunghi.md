@@ -4,7 +4,7 @@ titolo: PDF e documenti lunghi
 descrizione: Allegare un contratto, un bando o un manuale, farsi dire cosa contiene, tirare fuori scadenze e cifre in una tabella con la pagina di ognuna, e controllare le pagine citate.
 lingua: it
 gradino: chiedere
-ordine: 6
+ordine: 7
 tempo: 20 min
 serve: la lezione Quando finiscono i messaggi
 stato: pubblicato

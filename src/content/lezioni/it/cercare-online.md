@@ -4,7 +4,7 @@ titolo: Far cercare online e controllare le fonti
 descrizione: Accendere la ricerca web, chiedere risposte con le fonti, aprire i link e far ricontrollare a Claude ogni affermazione prima di usarla.
 lingua: it
 gradino: chiedere
-ordine: 5
+ordine: 6
 tempo: 15 min
 serve: la lezione Quando finiscono i messaggi
 stato: pubblicato

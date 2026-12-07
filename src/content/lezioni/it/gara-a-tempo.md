@@ -4,7 +4,7 @@ titolo: Una gara a tempo, hackathon e consegne strette
 descrizione: Come preparare e condurre un lavoro con Claude Code quando il tempo è fisso e c'è un punteggio, dal giorno prima agli ultimi trenta minuti, con la SPEC prima del codice e i test che coprono tutto quello che verrà valutato.
 lingua: it
 gradino: costruire
-ordine: 33
+ordine: 34
 tempo: 40 min
 serve: le lezioni Il primo progetto nella scheda Code e Più sessioni insieme, e l'app desktop con un piano a pagamento
 stato: pubblicato

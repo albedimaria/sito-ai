@@ -4,7 +4,7 @@ titolo: Foto e screenshot
 descrizione: Far leggere a Claude uno scontrino, una bolletta, un grafico o un errore sullo schermo, anche fotografato dal telefono, e controllare quello che ha letto prima di usarlo.
 lingua: it
 gradino: chiedere
-ordine: 7
+ordine: 8
 tempo: 15 min
 serve: la lezione Web, app desktop o telefono
 stato: pubblicato

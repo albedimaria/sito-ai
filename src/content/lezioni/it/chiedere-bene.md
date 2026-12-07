@@ -4,7 +4,7 @@ titolo: Chiedere bene, dalla prima conversazione
 descrizione: Dire a chi serve il risultato e com'è fatto, dare un esempio, farsi fare le domande prima della risposta, correggere nella stessa chat e capire quando aprirne una nuova.
 lingua: it
 gradino: chiedere
-ordine: 3
+ordine: 4
 tempo: 20 min
 serve: la lezione Prima di iniziare
 stato: pubblicato

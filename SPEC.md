@@ -153,6 +153,8 @@ Lezione «Prima di dire che è pronto, le domande di produzione» (07/12/2026, c
 
 Scheda Capire «Test che passano e mentono» (07/12/2026, avanzato, ordine 2): i cinque punti approvati da Alberto il 07/12 (test che non controlla niente, casi non pensati, test aggiustato per passare, controllo impossibile, sito che sembra aggiornato). Il punto 3 è spiegato in generale: ad Alberto non è mai capitato. Collegata a criterio-di-fine, verificare-e-pubblicare e secondo-controllo.
 
+Lezione «Il giro dell'app» (07/12/2026, chiedere, ordine 2 subito dopo «Prima di iniziare», le successive +1): cinque screenshot del 06/12/2026 dall'app desktop di Alberto, controllati dal PM, con nome e chat sfocati e annotazioni ricolorate nel viola #b58cff. Ogni voce in grassetto con l'inglese fra parentesi, ogni immagine con la data. Segnaposto per Impostazioni e Plugin, i cui screenshot arrivano l'08/12.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1

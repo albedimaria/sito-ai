@@ -4,7 +4,7 @@ titolo: Quando finiscono i messaggi
 descrizione: Perché i messaggi finiscono prima del previsto, la differenza tra il limite di utilizzo e la lunghezza della chat, e le abitudini che fanno durare di più il piano.
 lingua: it
 gradino: chiedere
-ordine: 4
+ordine: 5
 tempo: 15 min
 serve: la lezione Chiedere bene, dalla prima conversazione
 stato: pubblicato

@@ -4,7 +4,7 @@ titolo: Skill e connettori trovati online, prima di installarli
 descrizione: Una skill scaricata è un testo che Claude esegue e un connettore è una porta sui tuoi dati, quindi prima di installarli si guarda chi li ha fatti, si leggono, si prova cosa fanno su un caso finto e ci si segna cosa si è installato.
 lingua: it
 gradino: affidare
-ordine: 25
+ordine: 26
 tempo: 25 min
 serve: le lezioni sui connettori e Creare una skill
 stato: pubblicato
