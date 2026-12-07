@@ -124,6 +124,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Lezione pdf-e-documenti-lunghi** (voce 8 della coda, intervista del 06/12/2026): «PDF e documenti lunghi», gradino chiedere, ordine 6; le lezioni da 6 in su scalano di uno. Limiti dall'Help Center in italiano (8241126) al 06/12/2026: 20 file da 500 MB per chat, PDF fino a 1000 pagine, immagini e grafici letti solo fino a 100 pagine, numeri di pagina del lettore PDF. Prompt: prima l'inventario, poi la tabella con la pagina di ogni riga; controllo di tre righe nel PDF. Caso: il materiale di filoconduttore (appunti a mano, slide, prove d'esame), inventario pagina per pagina, letto tutto e diviso in due chat quando è lungo. Niente skill.
 
+**Lezione foto-e-screenshot** (voce 9 della coda, intervista del 06/12/2026): «Foto e screenshot», gradino chiedere, ordine 7; le lezioni da 7 in su scalano di uno. Gratuito. Dall'Help Center in italiano (8241126) al 06/12/2026: Aggiungi file o foto, incolla dagli appunti, Fotocamera e Foto sul telefono, JPEG PNG GIF WebP fino a 8000x8000, consigliato almeno 1000x1000. Prompt: prima la trascrizione con i punti di domanda, poi la spiegazione. Errori: la cifra letta male, i dati personali da coprire. Caso: gli screenshot annotati del giro dell'app di questo sito. Niente skill.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
