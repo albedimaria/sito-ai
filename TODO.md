@@ -11,7 +11,9 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 - [ ] Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.
 
 ## Idee aperte
-- Nessuna ancora.
+- Simone (7 dic, 14:06), idea sui colori, non ancora decisa: il sito completa Claude, quindi la palette parte dal viola/violetto come «complementare» del colore di Claude (arancio). Riferimento di gusto: Spyro (viola) e Crash Bandicoot (arancio), due colori scelti anche perché rendevano bene sulle TV dell'epoca; da sfruttare come racconto. Provate in chat tre versioni (V1 viola freddo, V2 viola + arancio a spot, V3 indaco saturo); i valori sono in `refs/branding.md`.
+- Mio: il viola non è il complementare vero dell'arancio di Claude (sulla ruota il complementare è un azzurro-ciano); regge come racconto, non come teoria del colore. Il verderame di oggi è più vicino al complementare vero.
+- Mio: la storia delle TV è documentata per Crash (arancio scelto per eliminazione perché il rosso sbavava sui vecchi televisori); per Spyro la fonte parla di contrasto con gli ambienti verdi, non di TV.
 
 ## Per Alberto (tecnico, solo osservazioni di Claude, non decisioni di Simone)
 - [ ] Mio: tre colori sono scritti a mano nel CSS e non sono token (`#8ad6c4` hover del bottone, `#1c2220` hover delle card, `#232a27` sfondo del codice). Se la palette cambia vanno aggiornati a mano.

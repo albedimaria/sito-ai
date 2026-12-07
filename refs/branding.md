@@ -57,6 +57,14 @@ Prove fatte sul sito vero (home e «lezione zero», pc e telefono), solo con un 
 - **B quaderno (chiaro)**: carta `#f3f1ea`, foglio `#fbfaf6`, inchiostro `#1c201e`, verderame scurito `#16705e` (testo su carta 5.29, testo chiaro sul bottone 5.43, passano). Parere mio: per chi non programma il chiaro è meno «da programmatori» e si legge meglio per testi lunghi; contro: contraddice «solo scuro» e la direzione A scelta da Alberto.
 - **C inchiostro blu**: sfondo `#0f1419`, accento giallo burro `#e6c65c` (11.1 su carta). Contro: esce dal verderame, quindi dal «fratello» di filoconduttore (che usa il rame); è la scelta più lontana da quello deciso.
 
+## Direzione viola (idea di Simone, 7 dic 2026, 14:06; proposte di Claude, nessuna decisa)
+Idea di Simone: il sito completa Claude, quindi viola/violetto come «complementare» dell'arancio di Claude; riferimento di gusto Spyro e Crash Bandicoot. Solo un riferimento di racconto: si prende l'idea del duo viola più arancio, mai i colori o i motivi dei giochi.
+- Mio: sulla ruota RGB il corallo di Claude (`#D97757`, tinta 15°) ha per complementare un azzurro-ciano (195°); il viola (255-270°) non lo è. Il verderame di oggi (166°) ci sta più vicino. Il viola resta difendibile come racconto, non come regola di colore.
+- Mio: nella storia di Crash l'arancio è stato scelto per eliminazione, perché il rosso sbavava sui vecchi televisori; per Spyro la fonte parla di un colore che non sparisse negli ambienti verdi.
+- **V1 viola freddo**: neutri virati al viola (carta `#13121a`, foglio `#1a1823`, linea `#2f2c3b`, inchiostro `#e8e5ee`, grigio `#a7a3b3`), accento lavanda `#b9a3ff`, accento scuro `#8e77d6`, testo su accento `#120e1f`. Contrasti: testo 14.94, grigio 7.56, accento su carta 8.63, testo su accento 8.79, accento scuro su carta 5.10.
+- **V2 viola + arancio a spot**: come V1, con arancio `#ff9a4d` solo su bottone pieno e striscia (testo `#1c1006`, 8.86). Mio: sono due accenti, quindi un'eccezione alla regola dell'accento unico, e l'arancio (tinta 26°) è vicinissimo a quello di Claude, quindi rischia di far sembrare il sito un pezzo di Claude invece del suo complemento.
+- **V3 indaco saturo**: più notte (carta `#0e0b1a`, foglio `#161226`, linea `#2a2542`, inchiostro `#ece8f6`, grigio `#a9a3c0`), accento `#a98aff` (7.18 su carta), accento scuro `#7a5fe0` (4.20 su carta: va bene per i bordi, non per il testo piccolo), testo su accento `#0d0820` (7.24).
+
 ## Fonti
 - `src/styles/global.css`, `src/config/sito.mjs`, `SPEC.md`, `CLAUDE.md`, `design/a-fratello.html`, `design/b-banco.html`, `refs/NOTES.md`.
 - Sito online: https://sito-ai.ing-albertodimaria.workers.dev/it/ (6 dic 2026).
