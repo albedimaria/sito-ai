@@ -126,6 +126,8 @@ Argomenti che il percorso non copre ancora. L'elenco è stato confrontato con l'
 
 **Lezione foto-e-screenshot** (voce 9 della coda, intervista del 06/12/2026): «Foto e screenshot», gradino chiedere, ordine 7; le lezioni da 7 in su scalano di uno. Gratuito. Dall'Help Center in italiano (8241126) al 06/12/2026: Aggiungi file o foto, incolla dagli appunti, Fotocamera e Foto sul telefono, JPEG PNG GIF WebP fino a 8000x8000, consigliato almeno 1000x1000. Prompt: prima la trascrizione con i punti di domanda, poi la spiegazione. Errori: la cifra letta male, i dati personali da coprire. Caso: gli screenshot annotati del giro dell'app di questo sito. Niente skill.
 
+**Voce 11 «Scegliere il modello e l'impegno» chiusa senza lezione** (06/12/2026): «Prima di iniziare» ha già la sezione «Il modello giusto», con modello ed effort dal menu accanto al pulsante di invio, il prompt per farsi consigliare, l'errore del modello che non c'è più e i modelli in più dei piani a pagamento in approfondimento. Nella revisione 1b i nomi Effort, Low, Max e More models vanno passati all'italiano.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
