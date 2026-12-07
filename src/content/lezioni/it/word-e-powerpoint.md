@@ -4,7 +4,7 @@ titolo: Claude con Word e PowerPoint
 descrizione: Dare a Claude un documento Word o una presentazione e farsi ridare il file corretto con lo stesso formato, dargli indicazioni sul testo perché scriva come te, e con un piano a pagamento lavorare con lui dentro Word e PowerPoint.
 lingua: it
 gradino: affidare
-ordine: 18
+ordine: 19
 tempo: 25 min
 serve: la lezione Prima di iniziare; per Claude dentro Word e PowerPoint, un piano a pagamento e Microsoft 365
 stato: pubblicato
