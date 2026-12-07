@@ -179,3 +179,5 @@ Lezione «Il giro dell'app» (07/12/2026, chiedere, ordine 2 subito dopo «Prima
 - [ ] Screenshot desktop e mobile di home, una lezione e la pagina del pacchetto, confrontati con `refs/` (criteri da fissare dopo la fase estetica).
 - [ ] Verifica end-to-end in preview: home → percorso → lezione → caso studio → pagina del pacchetto → il link di prenotazione apre lo strumento scelto.
 - [ ] `/code-review` sul diff prima di dire finito.
+
+**Percorso più corto e sezione «Usi di ogni giorno»** (Alberto, 07/12/2026, su proposta della chat Lezioni): il gradino chiedere passa da 18 a 11 lezioni, i fondamentali. PDF e documenti lunghi e Foto e screenshot si fondono in «File, PDF e foto». Le slide, gli artifacts e la riunione passano in affidare, accanto a Excel e Word, perché consegnano un file o un lavoro finito. Scrivere con il tuo stile, Farsi fare le domande difficili e Imparare una cosa nuova diventano la sezione a sé «Usi di ogni giorno», nel menu come Lavoro e Design e fuori dal gate di lancio: sono ricette con una skill, utili ma non necessarie per andare avanti nel percorso.
