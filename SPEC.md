@@ -143,6 +143,8 @@ Lezione «Quando esce un modello nuovo, rifai le istruzioni» (07/12/2026, affid
 
 Lezione «Un secondo controllo che rifà il lavoro da zero» (07/12/2026, affidare, ordine 27, bozza senza intervista): dal metodo «produzione a ondate verificate» di filoconduttore nel vault. Base gratuita: brief cieco dalla prima chat, seconda chat con la memoria spenta e le stesse fonti, confronto alla fine. Errori: il controllo circolare e la fonte data per letta. Claude Code in approfondimento. Niente skill, bastano i due prompt. Il caso ha un `[da confermare con Alberto]`.
 
+Lezione «Skill e connettori trovati online, prima di installarli» (07/12/2026, affidare, ordine 25 dopo «Una skill da quello che studi», le successive +1, bozza senza intervista): Help Center in italiano 12512180 (rischi: iniezione di prompt e fuga di dati; installare solo da fonti attendibili, leggere i file prima) e 11175166 (connettori personalizzati non verificati da Anthropic, uno solo sul gratuito, rivedere i permessi), consultati il 07/12/2026. Quattro passi: chi l'ha fatto, leggerlo, provarlo su un caso finto, segnarselo. Niente skill, un prompt che fa leggere lo zip a Claude. Il caso (/cap) ha un `[da confermare con Alberto]`.
+
 **Base per tutti, approfondimenti a parte** (Alberto, 05/12/2026): ogni lezione si regge sul piano gratuito, e quello che serve un piano a pagamento, una funzione in beta o più esperienza va in un blocco `> [!approfondimento] <a chi è rivolto>`, senza togliere informazioni. Vale per tutte le lezioni, anche quelle già scritte.
 
 ## Fuori scope v1
