@@ -56,7 +56,7 @@ const totale = breve.reduce((s, r) => s + r.min, 0);
         {GRADINI.map((_, i) => (
           <i
             class:list={{ on: i < posGradino || (i === posGradino && quota === 100) }}
-            style={i === posGradino && quota < 100 ? `background:linear-gradient(90deg,var(--color-vr) ${quota}%,var(--color-linea) ${quota}%)` : undefined}
+            style={i === posGradino && quota < 100 ? `background:linear-gradient(90deg,var(--color-accento) ${quota}%,var(--color-linea) ${quota}%)` : undefined}
           />
         ))}
       </div>

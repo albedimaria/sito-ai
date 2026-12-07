@@ -65,7 +65,7 @@ const pacchetto = await pacchettoDi(lang);
     <meta property="og:locale" content={t.locale} />
     <meta property="og:title" content={titoloPagina} />
     {descrizione && <meta property="og:description" content={descrizione} />}
-    <meta name="theme-color" content="#121514" />
+    <meta name="theme-color" content="#130b2a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -76,12 +76,21 @@ const pacchetto = await pacchettoDi(lang);
         <form class="search" action={url.cerca(lang)} method="get" role="search">
           <input type="search" name="q" placeholder={`⌕ ${t.cerca.segnaposto}`} aria-label={t.cerca.titolo} />
         </form>
-        <nav aria-label="principale">
+        <nav class="nav-g" aria-label="principale">
           {menu.map((m) => (
             <a href={m.href} aria-current={sezione === m.sez ? 'page' : undefined}>{m.testo}</a>
           ))}
         </nav>
         </div>
+        {/* Sul telefono le sei voci stanno in un menu che si apre, senza JS: in riga andavano su due righe. */}
+        <details class="menu-m">
+          <summary>{t.menu.apri}</summary>
+          <nav aria-label="principale">
+            {menu.map((m) => (
+              <a href={m.href} aria-current={sezione === m.sez ? 'page' : undefined}>{m.testo}</a>
+            ))}
+          </nav>
+        </details>
         <span class="lang">
           {LINGUE.map((l, i) => (
             <>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Offerta from '../../components/Offerta.astro';
+import Segnale from '../../components/Segnale.astro';
 import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../i18n';
 import { casiDi, lezioniDi, slugDi } from '../../lib/contenuti';
 import { SITO } from '../../config/sito.mjs';
@@ -17,13 +18,15 @@ const dopoZero = lezioni.filter((l) => l.data.ordine > 0);
 const perGradino = Object.fromEntries(GRADINI.map((g) => [g, dopoZero.filter((l) => l.data.gradino === g)])) as Record<(typeof GRADINI)[number], typeof lezioni>;
 const casi = await casiDi(lang);
 const copie = 4;
+/* La parola «Claude» nel titolo dell'hero è l'unico punto in arancio del sito (SPEC, 7/12/2026). */
+const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
 ---
 
 <Base titolo={SITO.nome} descrizione={h?.intro} lang={lang}>
   {h ? (
     <>
       <div class="wrap hero">
-        <h1>{h.titolo}{h.titoloAccento && <> <em>{h.titoloAccento}</em></>}</h1>
+        <h1>{pezziTitolo.map((pz) => (pz === 'Claude' ? <span class="claude">{pz}</span> : pz))}{h.titoloAccento && <> {h.titoloAccento}</>}</h1>
         <p>{h.intro}</p>
         <div class="actions">
           <a class="btn btn-pieno" href={zero ? url.lezione(lang, slugDi(zero.id)) : url.percorso(lang)}>{h.inizia}</a>
@@ -31,11 +34,13 @@ const copie = 4;
         </div>
       </div>
 
+      {h.segnale && <Segnale testi={h.segnale} />}
+
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track" style={`--copie:${copie}`}>
           {Array.from({ length: copie }, () => (
             <div class="marquee-gruppo">
-              {h.marquee.map((voce) => (<><span>{voce}</span>✦</>))}
+              {h.marquee.map((voce) => (<><span>{voce}</span><i></i></>))}
             </div>
           ))}
         </div>

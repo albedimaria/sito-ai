@@ -1,0 +1,268 @@
+---
+/* L'animazione della home, versione C (SPEC, 7/12/2026): i puntini sparsi sono le idee di chi arriva
+   e con lo scroll si compongono in una finestra, cioè nel suo progetto. Le due scritte sono testo
+   vero; puntini e idee di esempio sono decorazione (aria-hidden).
+   Senza JS e in stampa restano solo le due scritte, una sotto l'altra. Con «riduci movimento» la
+   finestra è disegnata già composta e ferma. */
+interface Props {
+  testi: { prima: string; dopo: string; idee: string[] };
+}
+const { testi } = Astro.props;
+---
+
+<section class="sg" data-segnale>
+  <div class="sg-scena">
+    <div class="wrap">
+      <div class="sg-frasi">
+        <p class="sg-frase sg-prima">{testi.prima}</p>
+        <p class="sg-frase sg-dopo">{testi.dopo}</p>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <ul class="sg-idee" aria-hidden="true">
+      {testi.idee.slice(0, 6).map((idea) => <li>{idea}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Stato di base, senza JS: due scritte in colonna, niente scena. */
+  .sg { border-top: 1px solid var(--color-linea); background: var(--color-carta); }
+  .sg-scena { position: relative; padding-block: 48px; }
+  .sg-frasi { display: grid; gap: 10px; max-width: 440px; position: relative; z-index: 2; }
+  .sg-frase {
+    font-family: var(--font-titolo); font-weight: 600; text-transform: uppercase;
+    font-size: 64px; line-height: .96; letter-spacing: .005em; text-wrap: balance;
+  }
+  .sg-prima { color: var(--color-grigio); }
+  .sg canvas, .sg-idee { display: none; }
+
+  /* Con JS: la scena è alta come lo schermo e resta ferma mentre la sezione scorre. */
+  .sg.sg-vivo { height: 260vh; }
+  .sg.sg-vivo .sg-scena { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 0; display: grid; align-items: center; overflow: hidden; }
+  .sg.sg-vivo .sg-frase { grid-area: 1 / 1; align-self: center; }
+  .sg.sg-vivo .sg-dopo { opacity: 0; }
+  /* Con «riduci movimento»: scena ferma, finestra già composta, le due scritte in colonna. */
+  .sg.sg-statico .sg-scena { height: 620px; padding-block: 0; display: grid; align-items: center; overflow: hidden; }
+
+  .sg.sg-vivo canvas, .sg.sg-statico canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .sg.sg-vivo .sg-idee, .sg.sg-statico .sg-idee { display: block; position: absolute; inset: 0; z-index: 2; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+  .sg-idee li {
+    position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1; color: var(--color-grigio);
+    transition: color .3s var(--ease);
+  }
+  .sg-idee li.sg-posata { color: var(--color-inchiostro); }
+
+  @media (max-width: 900px) {
+    .sg-frase { font-size: 48px; }
+    .sg-frasi { max-width: 320px; }
+    /* sul telefono la scritta sta in alto e la finestra sotto */
+    .sg.sg-vivo .sg-scena, .sg.sg-statico .sg-scena { align-items: start; padding-top: 34px; }
+    .sg.sg-vivo .sg-frase { align-self: start; }
+    .sg-idee li { font-size: 10.5px; }
+  }
+  @media print {
+    .sg.sg-vivo, .sg.sg-statico { height: auto; }
+    .sg.sg-vivo .sg-scena, .sg.sg-statico .sg-scena { position: static; height: auto; display: block; padding-block: 24px; }
+    .sg.sg-vivo .sg-frase { grid-area: auto; }
+    .sg.sg-vivo .sg-dopo { opacity: 1 !important; }
+    .sg.sg-vivo .sg-prima { opacity: 1 !important; }
+    .sg canvas, .sg-idee { display: none !important; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  type Punto = { sx: number; sy: number; tx: number; ty: number; ritardo: number; giro: number; acc: boolean };
+  type Idea = { el: HTMLElement; sx: number; sy: number; tx: number; ty: number; rot: number; ritardo: number };
+
+  /* generatore con seme: la nuvola è la stessa a ogni caricamento */
+  function casuale(seme: number) {
+    let a = seme;
+    return () => {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const stringi = (x: number) => Math.min(1, Math.max(0, x));
+  const dolce = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const rgb = (hex: string) => {
+    const h = hex.trim().replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+  };
+
+  function avvia(sez: HTMLElement) {
+    const scena = sez.querySelector<HTMLElement>('.sg-scena')!;
+    const tela = sez.querySelector('canvas')!;
+    const frasi = sez.querySelector<HTMLElement>('.sg-frasi')!;
+    const prima = sez.querySelector<HTMLElement>('.sg-prima')!;
+    const dopo = sez.querySelector<HTMLElement>('.sg-dopo')!;
+    const voci = [...sez.querySelectorAll<HTMLElement>('.sg-idee li')];
+    const ctx = tela.getContext('2d');
+    if (!ctx) return;
+
+    const fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sez.classList.add(fermo ? 'sg-statico' : 'sg-vivo');
+
+    const stile = getComputedStyle(document.documentElement);
+    const grigio = rgb(stile.getPropertyValue('--color-grigio'));
+    const accento = rgb(stile.getPropertyValue('--color-accento'));
+
+    let punti: Punto[] = [];
+    let idee: Idea[] = [];
+    let L = 0, A = 0, raggio = 1.3, avanzamento = fermo ? 1 : 0;
+
+    function componi() {
+      const r = scena.getBoundingClientRect();
+      L = r.width; A = r.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
+      /* misure in px e non in percentuale: la tela non si stira mai rispetto alle etichette */
+      tela.style.width = `${L}px`; tela.style.height = `${A}px`;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const stretto = L < 900;
+      const passo = stretto ? 7 : 8;
+      raggio = stretto ? 1.3 : 1.5;
+      const fr = frasi.getBoundingClientRect();
+      const margine = stretto ? 16 : Math.max(40, (L - 1140) / 2 + 40);
+
+      /* la finestra: a destra della scritta sul pc, sotto la scritta sul telefono */
+      let fx: number, fy: number, fl: number, fa: number;
+      if (stretto) {
+        fl = L - margine * 2; fx = margine;
+        fy = fr.bottom - r.top + 30;
+        fa = Math.min(A - fy - 26, 580);
+      } else {
+        fl = Math.min(640, (L - margine * 2) * 0.58); fa = Math.min(456, A * 0.66);
+        fx = L - margine - fl; fy = (A - fa) / 2;
+      }
+      const g = (v: number) => Math.round(v / passo) * passo;
+      fx = g(fx); fy = g(fy); fl = g(fl); fa = g(fa);
+
+      const mete: { x: number; y: number; acc: boolean }[] = [];
+      const riga = (x0: number, y0: number, x1: number, y1: number, acc = false) => {
+        const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / passo));
+        for (let i = 0; i <= n; i++) mete.push({ x: x0 + ((x1 - x0) * i) / n, y: y0 + ((y1 - y0) * i) / n, acc });
+      };
+      const cornice = (x: number, y: number, l: number, a: number) => {
+        riga(x, y, x + l - passo, y); riga(x + l, y, x + l, y + a - passo);
+        riga(x + l, y + a, x + passo, y + a); riga(x, y + a, x, y + passo);
+      };
+      /* cornice della finestra, barra del titolo con i tre puntini */
+      cornice(fx, fy, fl, fa);
+      const barra = passo * 4;
+      riga(fx + passo, fy + barra, fx + fl - passo, fy + barra);
+      for (let i = 0; i < 3; i++) mete.push({ x: fx + passo * (2 + i * 2), y: fy + passo * 2, acc: false });
+
+      /* sei riquadri, uno per idea: 3 x 2 sul pc, 2 x 3 sul telefono */
+      const col = stretto ? 2 : 3, righe = stretto ? 3 : 2;
+      const bordo = passo * 2, spazio = passo * 2;
+      const cl = g((fl - bordo * 2 - spazio * (col - 1)) / col);
+      const ca = g((fa - barra - bordo * 2 - spazio * (righe - 1)) / righe);
+      const posti: { x: number; y: number }[] = [];
+      for (let k = 0; k < 6; k++) {
+        const cx = fx + bordo + (k % col) * (cl + spazio);
+        const cy = fy + barra + bordo + Math.floor(k / col) * (ca + spazio);
+        cornice(cx, cy, cl, ca);
+        posti.push({ x: cx + passo * 1.5, y: cy + passo * 1.5 });
+        /* dentro ogni riquadro un disegno diverso, nel colore accento */
+        const gx = cx + passo * 2, gy = cy + passo * 5, gl = cl - passo * 4, ga = ca - passo * 7;
+        const nx = Math.max(2, Math.floor(gl / passo)), ny = Math.max(1, Math.floor(ga / passo));
+        if (k === 0) { // barre
+          const alt = [0.45, 0.7, 0.35, 0.9, 0.6, 1, 0.5, 0.8];
+          for (let i = 0; i <= nx; i += 2) riga(gx + i * passo, gy + ny * passo, gx + i * passo, gy + ny * passo * (1 - alt[(i / 2) % alt.length]), true);
+        } else if (k === 1) { // calendario
+          for (let j = 0; j <= ny; j += 2) for (let i = 0; i <= nx; i += 2) if ((i + j * 3) % 5 !== 0) mete.push({ x: gx + i * passo, y: gy + j * passo, acc: true });
+        } else if (k === 2) { // righe di testo
+          const lung = [1, 0.8, 0.92, 0.55, 0.7];
+          for (let j = 0; j <= ny; j += 2) riga(gx, gy + j * passo, gx + Math.round(nx * lung[(j / 2) % lung.length]) * passo, gy + j * passo, true);
+        } else if (k === 3) { // elenco
+          for (let j = 0; j <= ny; j += 2) { mete.push({ x: gx, y: gy + j * passo, acc: true }); riga(gx + passo * 2, gy + j * passo, gx + Math.round(nx * (0.6 + 0.3 * ((j / 2) % 2))) * passo, gy + j * passo, true); }
+        } else if (k === 4) { // curva
+          for (let i = 0; i <= nx; i++) { const u = i / nx; mete.push({ x: gx + i * passo, y: gy + ny * passo * (1 - (0.12 + 0.88 * u * u * (3 - 2 * u))), acc: true }); }
+          riga(gx, gy + ny * passo, gx + nx * passo, gy + ny * passo, false);
+        } else { // caselle
+          for (let j = 0; j + 1 <= ny; j += 3) for (let i = 0; i + 1 <= nx; i += 3) for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) mete.push({ x: gx + (i + dx) * passo, y: gy + (j + dy) * passo, acc: (i / 3 + j / 3) % 3 !== 2 });
+        }
+      }
+
+      const rnd = casuale(20261207);
+      punti = mete.map((m) => ({
+        sx: rnd() * L, sy: rnd() * A, tx: m.x, ty: m.y,
+        ritardo: rnd() * 0.38, giro: (rnd() - 0.5) * 90, acc: m.acc,
+      }));
+
+      /* le idee partono sparse, lontane dalla scritta e fra loro, e si posano sui riquadri */
+      const occupati: { x: number; y: number; l: number; a: number }[] = [
+        { x: fr.left - r.left - 20, y: fr.top - r.top - 20, l: fr.width + 40, a: fr.height + 40 },
+      ];
+      idee = voci.map((el, k) => {
+        const l = el.offsetWidth, a = el.offsetHeight;
+        let x = 0, y = 0;
+        for (let prova = 0; prova < 60; prova++) {
+          x = margine + rnd() * (L - margine * 2 - l); y = 24 + rnd() * (A - 48 - a);
+          if (!occupati.some((o) => x < o.x + o.l && x + l > o.x && y < o.y + o.a && y + a > o.y)) break;
+        }
+        occupati.push({ x: x - 14, y: y - 18, l: l + 28, a: a + 36 });
+        return { el, sx: x, sy: y, tx: posti[k].x, ty: posti[k].y, rot: (rnd() - 0.5) * 14, ritardo: 0.1 + rnd() * 0.25 };
+      });
+      disegna(avanzamento);
+    }
+
+    function disegna(q: number) {
+      avanzamento = q;
+      /* si parte e si arriva con un tratto fermo: la nuvola e la finestra si leggono */
+      const p = stringi((q - 0.06) / 0.76);
+      ctx!.clearRect(0, 0, L, A);
+      for (const pt of punti) {
+        const t = dolce(stringi((p - pt.ritardo) / 0.62));
+        const dx = pt.tx - pt.sx, dy = pt.ty - pt.sy, d = Math.hypot(dx, dy) || 1;
+        const onda = Math.sin(Math.PI * t) * pt.giro;
+        const x = pt.sx + dx * t - (dy / d) * onda, y = pt.sy + dy * t + (dx / d) * onda;
+        const c = pt.acc ? [0, 1, 2].map((i) => Math.round(grigio[i] + (accento[i] - grigio[i]) * t)) : grigio;
+        const alfa = pt.acc ? 0.45 + 0.55 * t : 0.45 + 0.3 * t;
+        ctx!.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alfa})`;
+        ctx!.beginPath(); ctx!.arc(x, y, raggio, 0, 6.2832); ctx!.fill();
+      }
+      for (const id of idee) {
+        const t = dolce(stringi((p - id.ritardo) / 0.62));
+        const x = id.sx + (id.tx - id.sx) * t, y = id.sy + (id.ty - id.sy) * t;
+        id.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(id.rot * (1 - t)).toFixed(2)}deg)`;
+        id.el.classList.toggle('sg-posata', t > 0.9);
+      }
+      if (!fermo) {
+        prima.style.opacity = String(1 - stringi((p - 0.34) / 0.2));
+        dopo.style.opacity = String(stringi((p - 0.5) / 0.2));
+      }
+    }
+
+    componi();
+    document.fonts?.ready.then(componi);
+    /* si ricompone quando cambia la larghezza della scena (finestra, rotazione, barra di scorrimento);
+       sul telefono la barra degli indirizzi cambia solo l'altezza e non conta */
+    let attesa = 0;
+    new ResizeObserver(() => {
+      if (Math.abs(scena.getBoundingClientRect().width - L) < 1) return;
+      clearTimeout(attesa);
+      attesa = window.setTimeout(() => { componi(); ScrollTrigger.refresh(); }, 120);
+    }).observe(scena);
+
+    if (!fermo) {
+      gsap.registerPlugin(ScrollTrigger);
+      /* lo scrub di GSAP ammorbidisce l'avanzamento: la rotella a scatti non fa saltare i puntini */
+      const stato = { q: 0 };
+      gsap.to(stato, {
+        q: 1, ease: 'none', onUpdate: () => disegna(stato.q),
+        scrollTrigger: { trigger: sez, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+      });
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-segnale]').forEach(avvia);
+</script>

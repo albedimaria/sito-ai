@@ -28,7 +28,7 @@ export const NOME_GRADINO: Record<Gradino, string> = {
 
 type Testi = {
   locale: string;
-  menu: { percorso: string; casi: string; capire: string; design: string; lavoro: string; insieme: string };
+  menu: { percorso: string; casi: string; capire: string; design: string; lavoro: string; insieme: string; apri: string };
   cerca: { segnaposto: string; titolo: string; nessuno: string };
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
@@ -46,6 +46,8 @@ type Testi = {
     inizia: string;
     porta: string;
     marquee: string[];
+    /** L'animazione a scroll della home: le due scritte e le idee di esempio (testi di prova, generici). */
+    segnale?: { prima: string; dopo: string; idee: string[] };
     /** La sezione introduttiva sotto l'hero: un paragrafo per voce. */
     percorso: { eyebrow: string; titolo: string; testo: string };
     descrizioniGradini: Record<Gradino, string>;
@@ -83,7 +85,7 @@ type Testi = {
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', insieme: 'lavoriamo insieme' },
+    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', insieme: 'lavoriamo insieme', apri: 'menu' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -101,6 +103,12 @@ export const TESTI: Record<Lingua, Testi> = {
       inizia: 'Inizia il percorso',
       porta: 'Porta il tuo progetto',
       marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
+      // Scritte approvate da Alberto il 7/12/2026, senza virgole. Le idee sono testi di prova generici.
+      segnale: {
+        prima: 'Le tue idee sparse',
+        dopo: 'Il tuo progetto costruito da te',
+        idee: ['fatture del mese', 'turni della settimana', 'preventivo in PDF', 'lista clienti', 'scadenze', 'prenotazioni'],
+      },
       percorso: {
         eyebrow: 'il percorso',
         titolo: 'I gradini del percorso',
@@ -164,7 +172,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', insieme: 'trabajemos juntos' },
+    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', insieme: 'trabajemos juntos', apri: 'menú' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -177,7 +185,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', insieme: 'work with me' },
+    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', insieme: 'work with me', apri: 'menu' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },

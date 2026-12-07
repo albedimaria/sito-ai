@@ -1,10 +1,10 @@
 ---
 import { SITO } from '../config/sito.mjs';
 
-/* Il logo è il nome del sito con l'ultima metà in corsivo verderame, come nel mock.
+/* Il logo è il nome del sito con l'ultima metà nel colore accento, senza corsivo (SPEC, 7/12/2026).
    Cambia da solo quando cambia SITO.nome. */
 const nome = SITO.nome;
 const meta = Math.ceil(nome.length / 2);
 ---
 
-{nome.slice(0, meta)}<em>{nome.slice(meta)}</em>
+{nome.slice(0, meta)}<span>{nome.slice(meta)}</span>

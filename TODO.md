@@ -6,12 +6,12 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 - Nessuna decisione grafica ancora. Simone ha chiesto di partire da com'è oggi il sito e da 2-3 direzioni con prova visiva.
 
 ## Decisioni di Simone (2026-12-07, 16:37)
-- [ ] **Colore: viola (SC).** Accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` nel titolo. K2 (azzurro) scartato: l'azzurro resta a filoconduttore, "per non confondere le robe". La SPEC dice che l'estetica è di Alberto (verderame): va detto a lui.
+- [x] (Nel codice dal 7 dic, ramo `direzione-segnale`.) **Colore: viola (SC).** Accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` nel titolo. K2 (azzurro) scartato: l'azzurro resta a filoconduttore, "per non confondere le robe". La SPEC dice che l'estetica è di Alberto (verderame): va detto a lui.
 - **Animazione in home (puntini che da sparsi si mettono in ordine, con lo scroll):** tra onda e nome preferisce il nome ("nettamente meglio"). Ideale per lui: far capire al cliente che i puntini sparsi sono le sue idee e che quello che si compone è **il suo progetto**.
 - Mio, versione C: idee di esempio inventate che si compongono in una finestra. Scelta alle 16:50, vedi sotto; video in chat, non nel repo.
 
 ## Decisioni di Simone (2026-12-07, 16:50)
-- [ ] **Animazione: versione C approvata** ("si va benissimo"), con le scritte **senza virgole** ("la virgola mi da furia chatgpt"): «Le tue idee sparse» → «Il tuo progetto costruito da te». Su telefono le righe vanno bilanciate (`text-wrap: balance`) per non lasciare «TE» da solo.
+- [x] (Nel codice dal 7 dic, ramo `direzione-segnale`; scritte approvate da Alberto.) **Animazione: versione C approvata** ("si va benissimo"), con le scritte **senza virgole** ("la virgola mi da furia chatgpt"): «Le tue idee sparse» → «Il tuo progetto costruito da te». Su telefono le righe vanno bilanciate (`text-wrap: balance`) per non lasciare «TE» da solo.
 - Le scritte e le idee di esempio sono testi di prova: il copy del sito è di Alberto (CLAUDE.md), le deve approvare lui.
 
 ## Da decidere (Simone)
@@ -41,10 +41,10 @@ Nessuna decisione. Simone (15:58) ha chiesto di provare la home con lo stile di 
 - Mio: SC e K2 reggono uguale; l'azzurro mi sembra più coerente col condensato in maiuscolo, il viola è più caldo.
 - Mio, contraddizione da decidere: due famiglie nuove portano i font a quattro (oggi Literata + Public Sans, regola massimo due), e il sito cambia carattere (da «fratello di filoconduttore» a tool tecnico). Serve un'eccezione scritta o una scelta.
 - Mio: sul telefono la fascia di puntini si legge meno e il titolo a 60 px va su tre righe.
-- [ ] Per Alberto, se la direzione piace: servono due font nuovi e una fascia in canvas; niente di questo è nel repo.
+- [x] (Fatto il 7 dic sul ramo `direzione-segnale`: Barlow Condensed e JetBrains Mono installati, animazione in canvas con GSAP.) Per Alberto, se la direzione piace: servono due font nuovi e una fascia in canvas; niente di questo è nel repo.
 
 ## Business: da decidere con Alberto (2026-12-07, 15:20)
-Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, per un gestore d'azienda il prezzo comunica anche professionalità e vorrebbe posizionarsi molto più in alto; vuole aiutare Alberto a impostare il modello di business (lancio previsto a gennaio). Il numero lo decide Alberto (SPEC).
+Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, per un gestore d'azienda il prezzo comunica anche professionalità e vorrebbe posizionarsi molto più in alto; vuole aiutare Alberto a impostare il modello di business (lancio previsto a metà dicembre). Il numero lo decide Alberto (SPEC).
 - [ ] 1. Target: chi paga. Oggi «chi non programma» è troppo largo. Mio, ipotesi da verificare con interviste: scheda A = titolare o professionista con lavoro ripetitivo (compra ore recuperate, ha budget); scheda B = freelancer o creativo che vuole fare da sé (compra autonomia, budget più basso, pubblico naturale delle lezioni gratuite).
 - [ ] 2. Offerta in una frase: «Aiuto [chi] a [problema che gli costa soldi o tempo] con Claude». Oggi non c'è scritta.
 - [ ] 3. Cosa si vende: ore o risultato a prezzo fisso (mio: un professionista compra il risultato).
@@ -52,13 +52,14 @@ Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, pe
 - [ ] 5. Ore disponibili di Alberto per il 1:1 (il 1:1 non scala).
 - [ ] 6. I 45 € di lancio come scambio e non come sconto: in cambio, un caso o una testimonianza pubblica (coincide con i 2 casi del gate dei contenuti).
 - [ ] 7. Cosa si mostra come prova sul sito (casi con risultati misurabili).
-- Mio: per gennaio il collo di bottiglia è il contenuto in voce di Alberto, non la grafica: `check:content` oggi fallisce (servono ≥6 lezioni, ≥2 casi, un prezzo numerico).
+- Mio: per metà dicembre il collo di bottiglia è il contenuto in voce di Alberto, non la grafica. `check:content` oggi passa, con 30 lezioni e 3 casi (soglie: ≥6 lezioni, ≥2 casi, un prezzo numerico).
 - Interviste (mio, adattate dalle 14 domande del sales call): 3-5 persone per scheda. 1) Cosa ti ruba più tempo nel lavoro? 2) Quante ore a settimana e che valore ha quel tempo? 3) Hai provato Claude o altre AI, cosa ha funzionato? 4) Hai già pagato qualcuno per una cosa simile, com'è andata? 5) Con una bacchetta magica, cosa sistemeresti? 6) Chi decide se spendere? 7) Cosa dovrebbe succedere perché dicessi «soldi ben spesi»? Poi si tace; non si parla di prezzo né del sito.
 - Mio: se A sa dire le ore perse e ha già pagato qualcuno, il prezzo può salire; se risponde «mi piacerebbe imparare», è B e il prezzo resta basso.
 
 ## Per Alberto (tecnico, solo osservazioni di Claude, non decisioni di Simone)
-- [ ] Mio: tre colori sono scritti a mano nel CSS e non sono token (`#8ad6c4` hover del bottone, `#1c2220` hover delle card, `#232a27` sfondo del codice). Se la palette cambia vanno aggiornati a mano.
-- [ ] Mio: le card partono con opacità .2 e compaiono mentre si scorre (animazione `entra`); in uno screenshot a pagina intera o in stampa restano quasi invisibili. Solo da sapere.
+- [x] (Fatto il 7 dic: sono i token `accento-chiaro`, `foglio-su` e `codice`.) Mio: tre colori sono scritti a mano nel CSS e non sono token (`#8ad6c4` hover del bottone, `#1c2220` hover delle card, `#232a27` sfondo del codice). Se la palette cambia vanno aggiornati a mano.
+- [x] (Fatto il 7 dic: l'animazione vale solo a schermo e senza «riduci movimento», è solo CSS quindi funziona anche senza JS, e parte da .35.) Mio: le card partono con opacità .2 e compaiono mentre si scorre (animazione `entra`); in uno screenshot a pagina intera o in stampa restano quasi invisibili. Solo da sapere.
 
 ## Fatto
+- [x] 2026-12-07: direzione viola SC e stile «segnale» costruiti nel codice sul ramo `direzione-segnale` (palette e token, quattro font, angoli a 2px, niente corsivo, animazione C in home, menu del telefono che si apre). Contrasti misurati: testo su carta 15.73, grigio su carta 8.44 e su foglio 7.70, accento su carta 7.36 e su foglio 6.71, testo sul bottone 7.36, «Claude» arancio su carta 7.66, testo errore su carta 8.80. Da fare: `refs/branding.md` descrive ancora il verderame, perché `CLAUDE.md` vieta di toccare `refs/` e serve il via di Alberto.
 - [x] 2026-12-06, 20:40: letti sito e repo, scritto lo stato di oggi in `refs/branding.md`.
