@@ -4,7 +4,7 @@ titolo: Passare a Claude da ChatGPT o Gemini
 descrizione: Un file tuo con chi sei e come vuoi le risposte, da portare su Claude e su qualsiasi altra AI, più quello che serve per spostare i GPT e le conversazioni importanti.
 lingua: it
 gradino: chiedere
-ordine: 12
+ordine: 13
 tempo: 30 min
 serve: la lezione Prima di iniziare e l'accesso all'AI che usavi prima
 stato: pubblicato
