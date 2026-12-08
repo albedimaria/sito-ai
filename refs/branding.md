@@ -8,6 +8,8 @@ Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c
 
 ## Decisioni di Simone
 - **7 dic, 16:37: palette viola SC** (accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` solo nel titolo). L'azzurro resta a filoconduttore. Eccezione alla regola dell'accento unico: l'arancio sta solo su «Claude». La tabella «Palette» sotto descrive ancora il sito com'è nel codice.
+- **8 dic: titoli in Barlow Condensed** (sezioni in maiuscolo; card, numeri e passi del metodo come in `refs/titoli-e-puntini/`), testo in Public Sans, menu, etichette e bottoni in JetBrains Mono maiuscolo spaziato. Superano Literata e, per le etichette, la decisione di Alberto del 5/12 («minuscolo senza spaziatura»).
+- **8 dic: logo a puntini a doppia fila** (`refs/logo/`), il puntino è l'elemento di base della grafica, mai per il testo corrente.
 
 ## Com'è oggi (letto dal codice e dal sito, 6 dic 2026)
 Sito scuro, verde-nero con quadretti molto tenui, titoli in serif, un solo accento verde-acqua («verderame»). Home: hero, striscia in movimento con le parole chiave, lezione zero, tre card dei gradini, metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
@@ -37,7 +39,9 @@ Sito scuro, verde-nero con quadretti molto tenui, titoli in serif, un solo accen
 | Errore bordo / testo | trappola | `#8a4f4f` / `#e08b84` | blocco «errore», avviso, segnaposto |
 
 ## Font
-Literata Variable (titoli, peso 500, `--font-serif`), Public Sans Variable (testo, `--font-sans`). Self-hosted con fontsource, niente Google Fonts a runtime. Corpo 17.5px, interlinea 1.6–1.75.
+Deciso (8 dic 2026): Barlow Condensed (titoli), Public Sans (testo), JetBrains Mono (menu, etichette, bottoni). Mio: sono tre famiglie contro la regola delle due, quindi è un'eccezione scritta. Self-hosted con fontsource, niente Google Fonts a runtime. Corpo 17.5px, interlinea 1.6–1.75.
+
+Nel codice al 6 dic c'erano ancora Literata Variable (titoli) e Public Sans Variable (testo).
 
 ## Contrasti misurati (WCAG), oggi
 | Coppia | Rapporto | Esito |
