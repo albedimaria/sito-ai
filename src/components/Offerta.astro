@@ -1,29 +1,30 @@
 ---
 import { TESTI, url, type Lingua } from '../i18n';
-import { orarioPacchetto, pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
+import { fasciaLeggibile, pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
 import { CAL_URL } from '../config/sito.mjs';
 
 interface Props {
   lang: Lingua;
-  /** Sulla pagina del pacchetto il titolo è già l'h1: qui non si ripete come link. */
+  /** Sulla pagina dell'offerta il titolo è già l'h1: qui non si ripete come link. */
   inPagina?: boolean;
 }
 const { lang, inPagina = false } = Astro.props;
 const t = TESTI[lang];
 const p = await pacchettoDi(lang);
 
-/* Due formule affiancate, ognuna col listino barrato accanto al lancio (SPEC, 24/11/2026).
-   Il pacchetto si distingue solo con il bordo verderame: niente badge, niente urgenza.
-   L'etichetta del prezzo di lancio compare una volta sola, sopra le due formule. */
+/* Due formule a prezzo fisso (SPEC, «Business», 07/12/2026): si vende un risultato, quindi niente
+   ore né prezzi orari, niente tetti né disponibilità. L'Avvio mostra il lancio accanto al listino
+   barrato, con sotto a chi vale; il Progetto ha solo il listino, a fascia. */
 const d = p?.data;
-const orario = d ? orarioPacchetto(d.pacchetto4h) : null;
 const euro = (x: number | string) => prezzoLeggibile(x, d?.valuta ?? 'EUR');
+/* Se il titolo è il nome della sezione, l'etichetta sopra sarebbe un doppione. */
+const conEtichetta = !inPagina && !!d && !!t.offerta && d.titolo.toLowerCase() !== t.offerta.eyebrow.toLowerCase();
 ---
 
-{p && d && orario && t.offerta && (
+{p && d && t.offerta && (
   <div class="offer">
     <div class="l">
-      {!inPagina && <span class="eyebrow">{t.offerta.eyebrow}</span>}
+      {conEtichetta && <span class="eyebrow">{t.offerta.eyebrow}</span>}
       {!inPagina && <h2><a href={url.insieme(lang)} class="no-underline">{d.titolo}</a></h2>}
       <p class:list={{ 'mt-3': inPagina }}>{d.descrizione}</p>
       {d.include.length > 0 && <ul class="mt-5">{d.include.map((voce) => <li>{voce}</li>)}</ul>}
@@ -34,28 +35,24 @@ const euro = (x: number | string) => prezzoLeggibile(x, d?.valuta ?? 'EUR');
       </div>
     </div>
     <div class="r">
-      <span class="u">{t.offerta.lancio}</span>
       <div class="formule">
-        <div class="formula">
-          <span class="step">{t.offerta.oraSingola}</span>
+        <div class="formula dest">
+          <span class="step">{t.offerta.avvio}</span>
+          <span class="formato">{d.avvio.formato}</span>
           <div class="prezzi">
-            <span class="price">{euro(d.oraSingola.lancio)}</span>
-            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(d.oraSingola.listino)}</s>
+            <span class="price">{euro(d.avvio.lancio)}</span>
+            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(d.avvio.listino)}</s>
+          </div>
+          <span class="u">{t.offerta.lancio}</span>
+          <a class="btn btn-pieno self-start mt-auto" href={CAL_URL}>{t.offerta.prenota}</a>
+        </div>
+        <div class="formula">
+          <span class="step">{t.offerta.progetto}</span>
+          <span class="formato">{d.progetto.formato}</span>
+          <div class="prezzi">
+            <span class="price fascia">{fasciaLeggibile(d.progetto.listinoMin, d.progetto.listinoMax, d.valuta)}</span>
           </div>
           <a class="btn btn-vuoto self-start mt-auto" href={CAL_URL}>{t.offerta.prenota}</a>
-        </div>
-        <div class="formula dest">
-          <span class="step">{t.offerta.pacchetto.replace('{ore}', String(d.pacchetto4h.ore))}</span>
-          <div class="prezzi">
-            <span class="price">{euro(d.pacchetto4h.lancio)}</span>
-            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(d.pacchetto4h.listino)}</s>
-          </div>
-          <div class="prezzi ora">
-            <span>{euro(orario.lancio)}</span>
-            <s class="barrato"><span class="sr-only">{t.offerta.listino} </span>{euro(orario.listino)}</s>
-            <span class="u">{t.offerta.allOra}</span>
-          </div>
-          <a class="btn btn-pieno self-start mt-auto" href={CAL_URL}>{t.offerta.prenota}</a>
         </div>
       </div>
     </div>
