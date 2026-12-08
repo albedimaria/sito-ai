@@ -113,3 +113,6 @@ Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, pe
 - [ ] **Il logo sfuma dal crema al viola** invece di avere «SHAN» crema e «NON» viola (Simone: «Mi piace la A»). La sua idea: le idee da confuse diventano ordinate. La S resta quella normale e piena crema; il viola pieno arriva sull'ultima N. File aggiornato: `refs/logo/shannon-logo.svg`. L'icona (`shannon-icona.svg`) non cambia. Supera i due colori netti del logo a doppia fila.
 - Sinusoide del teorema del campionamento (spunto di Alberto): provata come icona, come fascia e girata a S, per ora lasciata perdere (Simone: «per ora lascia perde la sinusoide»).
 - `refs/logo/logo-doppio.png` mostra ancora i colori vecchi.
+
+## Icona sfumata (2026-12-08, 02:19)
+- [ ] **L'icona è la S che sfuma dall'alto verso il basso**, dal crema al viola (Simone: «si confermo B anche io»). File: `refs/logo/shannon-icona.svg`. È anche l'immagine del gruppo Telegram. Supera la S tutta crema.
