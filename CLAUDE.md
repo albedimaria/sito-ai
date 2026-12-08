@@ -19,4 +19,4 @@ Sito che insegna a chi non programma a costruire con Claude (gradini per azione:
 - **Il copy è la voce di Alberto**: niente frasi inventate e presentate come sue. Quello che manca resta segnaposto, marcato come tale.
 - Stile, anche per i segnaposto: titoli di una frase sola, periodi legati; niente frasi corte staccate, niente titolo più slogan, niente code dopo la virgola, niente antitesi «non X, ma Y», niente «davvero». Meglio poco testo neutro che testo a effetto.
 - Non toccare `SPEC.md`, `design/`, `refs/`.
-- Niente repo remoto né deploy senza il via di Alberto.
+- Merge su main e deploy in produzione senza chiedere, se build, check:content, check:noindex e test sono verdi (Alberto, 08/12/2026: «non chiedermelo ogni volta»). Mai force push, segreti o dati di studenti.
