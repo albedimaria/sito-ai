@@ -83,7 +83,28 @@ const { testi } = Astro.props;
   const liscio = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
   /* generatore con seme: i puntini sono gli stessi a ogni caricamento */
   const casuale = (seme: number) => () => ((seme = (seme * 1664525 + 1013904223) >>> 0) / 4294967296);
-  const rgb = (v: string) => { const n = parseInt(v.trim().slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+
+  /* I due colori dei puntini vengono dai token del CSS. Se il token non si legge (foglio di stile
+     non ancora applicato, formato che il browser scrive in un altro modo) valgono questi, gli
+     stessi valori di `--color-grigio` e `--color-accento`: mai più puntini neri (bug dell'8/12/2026). */
+  const RISERVA = { grigio: [163, 160, 181], viola: [181, 140, 255] };
+  const sonda = document.createElement('canvas').getContext('2d');
+  /** Un colore CSS in qualsiasi formato diventa [r, g, b]; se non si capisce, la riserva. */
+  function terna(valore: string, riserva: number[]): number[] {
+    const v = valore.trim();
+    if (!v || !sonda) return riserva;
+    /* il canvas scarta i valori che non capisce e lascia quello di prima: due sentinelle
+       diverse dicono se il valore è stato accettato */
+    sonda.fillStyle = '#010203'; sonda.fillStyle = v; const a = String(sonda.fillStyle);
+    sonda.fillStyle = '#030201'; sonda.fillStyle = v; const b = String(sonda.fillStyle);
+    if (a !== b) return riserva;
+    /* accettato: il browser lo riscrive come #rrggbb, oppure rgba(r, g, b, a) se ha trasparenza */
+    const esa = /^#([0-9a-f]{6})$/i.exec(a);
+    if (esa) { const n = parseInt(esa[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+    const numeri = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i.exec(a);
+    const t = numeri ? [+numeri[1], +numeri[2], +numeri[3]] : riserva;
+    return t.every((x) => Number.isFinite(x) && x >= 0 && x <= 255) ? t : riserva;
+  }
 
   function avvia(sg: HTMLElement) {
     const fascia = sg.querySelector<HTMLElement>('.sg-fascia')!;
@@ -91,9 +112,7 @@ const { testi } = Astro.props;
     const ctx = canvas.getContext('2d')!;
     const prima = sg.querySelector<HTMLElement>('.sg-prima')!, dopo = sg.querySelector<HTMLElement>('.sg-dopo')!;
     const idee = [...sg.querySelectorAll<HTMLElement>('.sg-idee li')];
-    const stile = getComputedStyle(sg);
-    const grigio = rgb(stile.getPropertyValue('--color-grigio'));
-    const viola = rgb(stile.getPropertyValue('--color-accento'));
+    let grigio = RISERVA.grigio, viola = RISERVA.viola;
     const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let L = 0, A = 0, raggio = 1.8;
@@ -103,6 +122,10 @@ const { testi } = Astro.props;
 
     function componi() {
       L = fascia.clientWidth; A = fascia.clientHeight;
+      /* i colori si rileggono a ogni composizione, così un foglio di stile arrivato dopo viene preso */
+      const stile = getComputedStyle(sg);
+      grigio = terna(stile.getPropertyValue('--color-grigio'), RISERVA.grigio);
+      viola = terna(stile.getPropertyValue('--color-accento'), RISERVA.viola);
       const telefono = L < 700;
       raggio = telefono ? 1.3 : 1.8;
       const passo = telefono ? 4 : 6;
@@ -173,6 +196,7 @@ const { testi } = Astro.props;
     }
 
     componi();
+    window.addEventListener('load', componi, { once: true });
     new ResizeObserver(() => { componi(); ScrollTrigger.refresh(); }).observe(fascia);
 
     if (fermo) { sg.classList.add('sg-statico'); return; }
