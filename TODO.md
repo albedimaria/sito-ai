@@ -48,6 +48,10 @@ Simone ha visto le prove in chat e ha seguito il parere di Claude: «mi fido di 
 - Mio: in `refs/logo/` c'è il logo ridisegnato su griglia 5×7, con l'icona e un'anteprima. Simone non ha ancora visto questo ridisegno. Il puntino deve restare leggibile: logo largo almeno 140 px, niente testo corrente a puntini.
 - Nella stessa prova c'erano i titoli in Barlow Condensed al posto di Literata: Simone non li ha nominati, da confermare.
 
+## Idea di Simone sul logo (2026-12-08, 02:05): puntini doppi
+- Simone: «secondo me così è meglio, doppio. mi ricorda anche i live di elvis, puo essere un'idea». Riferimenti a parole (immagini non nel repo): scritte da palco di Las Vegas fatte di lampadine, piene o a contorno. Solo l'idea dell'insegna, niente lettering o marchi altrui.
+- Aperto: scegliere tra doppia fila piena (B) e contorno a lampadine (C), prove in `refs/logo/logo-doppio.png`. Fino alla scelta il logo a fila singola non è definitivo.
+
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
 - [ ] Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
