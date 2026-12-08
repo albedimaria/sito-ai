@@ -9,6 +9,8 @@ Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c
 
 ## Decisioni di Simone
 - **7 dic, 16:37: palette viola SC** (accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` solo nel titolo). L'azzurro resta a filoconduttore. Eccezione alla regola dell'accento unico: l'arancio sta solo su «Claude».
+- **8 dic: titoli in Barlow Condensed** (sezioni in maiuscolo; card, numeri e passi del metodo come in `refs/titoli-e-puntini/`), testo in Public Sans, menu, etichette e bottoni in JetBrains Mono maiuscolo spaziato. Superano Literata e, per le etichette, la decisione di Alberto del 5/12 («minuscolo senza spaziatura»).
+- **8 dic: logo a puntini a doppia fila** (`refs/logo/`), il puntino è l'elemento di base della grafica, mai per il testo corrente. Il logo sfuma dal crema `#e6e3da` (S) al viola `#b58cff` (ultima N); l'icona è la S che sfuma dall'alto (crema) al basso (viola).
 
 ## Com'è oggi (ramo `direzione-segnale`, 7 dic 2026)
 Sito scuro, viola notte a fondo pieno, titoli condensati in maiuscolo, dati in mono minuscolo, un solo accento viola. Home: hero con «Claude» in arancio e, nello stesso schermo sul pc, l'animazione a scroll dei puntini che si compongono in una finestra; poi una riga di voci in movimento fra due linee, il pannello dei gradini con la lezione zero in testa, il metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.

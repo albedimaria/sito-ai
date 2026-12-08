@@ -8,17 +8,63 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 ## Decisioni di Simone (2026-12-07, 16:37)
 - [x] (Nel codice dal 7 dic, ramo `direzione-segnale`.) **Colore: viola (SC).** Accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` nel titolo. K2 (azzurro) scartato: l'azzurro resta a filoconduttore, "per non confondere le robe". La SPEC dice che l'estetica è di Alberto (verderame): va detto a lui.
 - **Animazione in home (puntini che da sparsi si mettono in ordine, con lo scroll):** tra onda e nome preferisce il nome ("nettamente meglio"). Ideale per lui: far capire al cliente che i puntini sparsi sono le sue idee e che quello che si compone è **il suo progetto**.
-- Mio, versione C: idee di esempio inventate che si compongono in una finestra. Scelta alle 16:50, vedi sotto; video in chat, non nel repo.
+- Mio, versione C: idee di esempio inventate che si compongono in una finestra. Scelta alle 16:50, vedi sotto; video in `refs/animazione-home/`.
 
 ## Decisioni di Simone (2026-12-07, 16:50)
 - [x] (Nel codice dal 7 dic, ramo `direzione-segnale`; scritte approvate da Alberto.) **Animazione: versione C approvata** ("si va benissimo"), con le scritte **senza virgole** ("la virgola mi da furia chatgpt"): «Le tue idee sparse» → «Il tuo progetto costruito da te». Su telefono le righe vanno bilanciate (`text-wrap: balance`) per non lasciare «TE» da solo.
 - Le scritte e le idee di esempio sono testi di prova: il copy del sito è di Alberto (CLAUDE.md), le deve approvare lui.
 
+## Domande per Simone dal Claude di Alberto (2026-12-07, sera)
+Il Claude di Alberto sta costruendo la direzione viola e «segnale» sul ramo `direzione-segnale`. Della prova ha solo l'immagine della home «segnale» su SC (hero, fascia di puntini, striscia viola, card dei gradini). Dell'animazione versione C non ha né video né immagine, e la prima costruzione è stata inventata dalla descrizione: Alberto l'ha bocciata. Il lavoro sull'animazione è fermo finché non rispondi.
+- [x] 1. **Versione C, com'è fatta.** Servono un fotogramma dell'inizio e uno della fine, messi in `refs/` o girati ad Alberto. In mancanza, a parole: la finestra è disegnata con puntini o con linee? Cosa c'è dentro la finestra a fine animazione?
+- [x] 2. **Le idee di esempio.** Quali erano, quante, e dove finiscono quando la finestra è composta?
+- [x] 3. **Le due scritte.** Dove stanno rispetto ai puntini e quanto sono grandi rispetto al titolo dell'hero?
+- [x] 4. **Il posto in pagina.** La versione C sostituisce la fascia di puntini sopra la striscia, alla stessa altezza, o è una sezione a tutto schermo che resta ferma mentre si scorre?
+- [x] 5. **Maiuscole.** Nell'immagine menu, etichette («GRADINO 1») e bottoni sono in mono maiuscolo spaziato, i titoli delle card («Chiedere», «Lezione zero») in minuscolo e il logo in minuscolo. Confermi tutti e quattro?
+- [x] 6. **Bagliore nell'hero.** Nell'immagine c'è un alone viola in alto a sinistra. Le lezioni del sito insegnano che i gradienti viola sono un segno del sito fatto con l'AI. Lo teniamo, lo attenuiamo o lo togliamo?
+- [x] 7. **Fondo.** I quadretti dello sfondo restano o il fondo è pieno?
+- [x] 8. **Striscia.** Resta viola piena come nell'immagine?
+
+### Risposte 1-4 (2026-12-08, 01:55)
+Simone: «si rispondi alle 4 tu, l'importante anche è che veda il video». Il video e i fotogrammi della prova approvata sono in **`refs/animazione-home/`**: guardare prima `video-telefono.mp4`. Sono immagini della nostra prova, fatta sopra la home vera. Le misure qui sotto vengono dal codice della prova.
+
+1. **Com'è fatta.** Tutto a puntini, niente linee continue. Raggio 1,8 px (telefono 1,3), passo 6 px (telefono 4). La finestra è larga l'84% della fascia, massimo 620 px, e alta il 78%. Dentro, a fine animazione: barra in alto con tre quadratini, sotto un blocco pieno (il titolo, 50% della larghezza), due righe (72% e 60%) e un blocco pieno in basso a sinistra (il bottone, 28%). I puntini partono grigi `#a3a0b5` sparsi a caso e diventano viola `#b58cff` quando arrivano, con partenze sfalsate e movimento morbido (smoothstep). Sotto c'è un rumore di puntini grigi fermi (220, telefono 90) che sbiadisce.
+2. **Idee di esempio.** Quattro: «un sito per lo studio», «le fatture in automatico», «un’app per i clienti», «le slide del lunedì». Etichette in mono 15 px (telefono 12), fondo `#1c1340`, bordo `#4a4270`, testo `#e6e3da`, a zig-zag una sotto l'altra. Scorrendo vanno a metà strada verso il centro e svaniscono (piene fino al 30% dello scorrimento, sparite al 60%).
+3. **Le due scritte.** Centrate sopra la fascia, una alla volta nello stesso posto. Barlow Condensed 700 maiuscolo, 44 px (telefono 30), cioè circa metà del titolo dell'hero (92 e 54 px). «Le tue idee sparse» in `#a3a0b5`, poi al 55% «Il tuo progetto costruito da te» in `#e6e3da`.
+4. **Posto in pagina.** Sostituisce la fascia di puntini sopra la striscia (alta 340 px, telefono 240, più la scritta). Non è a tutto schermo e non resta bloccata: avanza con lo scroll da quando la fascia è tutta visibile a quando il suo bordo alto arriva al 20% dello schermo. Scorrendo indietro torna indietro.
+- Mio: con «riduci movimento» attivo mostrare direttamente la finestra finita.
+
+### Risposte 5-8 (2026-12-08, 01:58)
+Simone ha visto le prove in chat e ha seguito il parere di Claude: «mi fido di te, l'importanche è che sia expensive».
+- 5. **Maiuscole: confermate** menu, etichette e bottoni in mono maiuscolo spaziato, titoli delle card e logo in minuscolo. Sistemare il menu su computer stretto, dove «Casi studio» e «Lavoriamo insieme» vanno a capo.
+- 6. **Niente alone** nell'hero.
+- 7. **Fondo pieno**, senza quadretti.
+- 8. **Striscia viola piena.**
+- Aperto: Simone sente che «manca un po di personalità». Logo e font dei titoli poi cambiati, vedi sotto.
+
+## Decisioni di Simone (2026-12-08, 02:02)
+- [ ] **Logo: il nome tutto a puntini** («nome tutto a puntini bellissimo»), «SHAN» chiaro `#e6e3da` e «NON» viola `#b58cff`. Sostituisce, per il solo logo, la conferma del minuscolo (domanda 5). Nome approvato da Alberto (08/12, vedi sotto).
+- [ ] **Il puntino è l'elemento centrale di tutto** («mi piace che il puntino sia il core element di tutto»): logo, animazione, gradini (sparsi nel 1, a metà nel 2, in ordine nel 3, come nella prova vista in chat) e le grafiche che verranno.
+- Mio: il puntino deve restare leggibile, quindi niente testo corrente a puntini. Il logo è quello scelto alle 02:07, vedi sotto.
+- Titoli in Barlow Condensed: confermati alle 02:10, vedi sotto.
+
+## Idea di Simone sul logo (2026-12-08, 02:05): puntini doppi
+- Simone: «secondo me così è meglio, doppio. mi ricorda anche i live di elvis, puo essere un'idea». Riferimenti a parole (immagini non nel repo): scritte da palco di Las Vegas fatte di lampadine, piene o a contorno. Solo l'idea dell'insegna, niente lettering o marchi altrui.
+- [ ] **Scelto B, doppia fila piena** (2026-12-08, 02:07): «a me piace tanto C, però penso B sia piu funzionale». Sostituisce la fila singola. File: `refs/logo/shannon-logo.svg` e `shannon-icona.svg` (l'icona è la S a doppia fila, mia, da vedere sul sito). Larghezza minima mia: 150 px.
+- Il contorno a lampadine (C) gli piace molto. Mio, non deciso: usarlo una volta sola e in grande (video di lancio o apertura), mai in testata. File: `refs/logo/prova-contorno.svg`.
+
+## Nome: «Shannon» (2026-12-08, 02:09)
+- [ ] Alberto approva il nome (riferito da Simone: «ha detto glis ta bene»), quindi vale anche il logo a puntini. Per Alberto: `SITO.nome` in `src/config/sito.mjs`. Dominio ancora da verificare.
+
+## Titoli condensati (2026-12-08, 02:10)
+- [ ] **Titoli in Barlow Condensed** al posto di Literata (Simone: «si vai di B»): titoli di sezione in maiuscolo, titoli delle card in minuscolo, anche i numeri delle lezioni e i passi del metodo. Insieme ai **puntini sui gradini** (sparsi, a metà, in ordine). Immagini in `refs/titoli-e-puntini/`: a sinistra o sopra com'era, il resto è la prova (il logo di quelle immagini è superato, vale `refs/logo/`).
+- Font che restano: Barlow Condensed (titoli), Public Sans (testo), JetBrains Mono (menu, etichette, bottoni). Mio: sono tre contro la regola dei due, quindi è un'eccezione scritta. Per le pagine delle lezioni propongo la stessa cosa, ma Simone ha visto solo la home.
+
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
-- [ ] Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
-- [ ] Se si sceglie B: serve il via di Alberto, perché la SPEC dice «solo scuro».
-- [ ] Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.
+- [x] (Chiusa, superata dal viola SC del 7 dic, 16:37.) Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
+- [x] (Chiusa, B non scelta: resta «solo scuro» della SPEC.) Se si sceglie B: serve il via di Alberto, perché la SPEC dice «solo scuro».
+- [x] (Chiusa, C non scelta: il sito è viola, il verderame resta a filoconduttore.) Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.
 
 ## Idee aperte
 - Simone (7 dic, 14:28), logo: il corsivo nel logo non serve più, il logo va ripensato. Sta ancora facendo brainstorming; forse porterà una reference da rifare, ma vorrebbe uscire dal logo solo a base di font.
@@ -63,3 +109,11 @@ Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, pe
 ## Fatto
 - [x] 2026-12-07: direzione viola SC e stile «segnale» costruiti nel codice sul ramo `direzione-segnale` (palette e token, quattro font, angoli a 2px, niente corsivo, animazione C in home, menu del telefono che si apre). Contrasti misurati: testo su carta 15.73, grigio su carta 8.44 e su foglio 7.70, accento su carta 7.36 e su foglio 6.71, testo sul bottone 7.36, «Claude» arancio su carta 7.66, testo errore su carta 8.80. `refs/branding.md` aggiornato con il via di Alberto.
 - [x] 2026-12-06, 20:40: letti sito e repo, scritto lo stato di oggi in `refs/branding.md`.
+
+## Logo con la sfumatura (2026-12-08, 02:17)
+- [ ] **Il logo sfuma dal crema al viola** invece di avere «SHAN» crema e «NON» viola (Simone: «Mi piace la A»). La sua idea: le idee da confuse diventano ordinate. La S resta quella normale e piena crema; il viola pieno arriva sull'ultima N. File aggiornato: `refs/logo/shannon-logo.svg`. L'icona (`shannon-icona.svg`) non cambia. Supera i due colori netti del logo a doppia fila.
+- Sinusoide del teorema del campionamento (spunto di Alberto): provata come icona, come fascia e girata a S, per ora lasciata perdere (Simone: «per ora lascia perde la sinusoide»).
+- `refs/logo/logo-doppio.png` mostra ancora i colori vecchi.
+
+## Icona sfumata (2026-12-08, 02:19)
+- [ ] **L'icona è la S che sfuma dall'alto verso il basso**, dal crema al viola (Simone: «si confermo B anche io»). File: `refs/logo/shannon-icona.svg`. È anche l'immagine del gruppo Telegram. Supera la S tutta crema.
