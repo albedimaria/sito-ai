@@ -1,5 +1,7 @@
 # TODO direzione artistica sito-ai
 
+> **Bacheca condivisa (Simone, 8 dic 2026, 20:30):** https://github.com/users/simone63100/projects/1. Le richieste di Simone da eseguire sono anche issue con l'etichetta `simone`. Quando ne finisci una, scrivi `closes #N` nel commit: la scheda passa da sola in *Done*. Le decisioni e il perché restano qui.
+
 Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/branding.md`. Claude qui non scrive codice: registra solo decisioni, idee e domande. Dove c'è scritto "mio" è un parere di Claude.
 
 ## Decisioni di Simone (2026-12-06, 20:40)
