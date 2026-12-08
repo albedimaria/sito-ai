@@ -108,3 +108,8 @@ Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, pe
 
 ## Fatto
 - [x] 2026-12-06, 20:40: letti sito e repo, scritto lo stato di oggi in `refs/branding.md`.
+
+## Logo con la sfumatura (2026-12-08, 02:17)
+- [ ] **Il logo sfuma dal crema al viola** invece di avere «SHAN» crema e «NON» viola (Simone: «Mi piace la A»). La sua idea: le idee da confuse diventano ordinate. La S resta quella normale e piena crema; il viola pieno arriva sull'ultima N. File aggiornato: `refs/logo/shannon-logo.svg`. L'icona (`shannon-icona.svg`) non cambia. Supera i due colori netti del logo a doppia fila.
+- Sinusoide del teorema del campionamento (spunto di Alberto): provata come icona, come fascia e girata a S, per ora lasciata perdere (Simone: «per ora lascia perde la sinusoide»).
+- `refs/logo/logo-doppio.png` mostra ancora i colori vecchi.
