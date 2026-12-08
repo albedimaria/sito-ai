@@ -177,9 +177,17 @@ body {
   .step { font-size: 14.5px; font-weight: 650; color: var(--color-accento); margin-bottom: 10px; }
   .card.dest { border-color: var(--color-accento-scuro); }
 
-  .metodo { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--color-linea); list-style: none; padding: 0; }
-  .metodo > li { padding: 20px 22px 4px 0; border-right: 1px solid var(--color-linea); margin-right: 22px; }
-  .metodo > li:last-child { border: 0; margin: 0; }
+  /* il metodo: quattro passi senza linee, con una freccia in accento fra un passo e l'altro
+     (Simone, 8/12/2026). La freccia è un disegno e non il carattere «→»: quel carattere non sta
+     nei file di JetBrains Mono che il sito carica, e ogni sistema ne avrebbe mostrata una diversa. */
+  .metodo { --freccia: 28px; --spazio: 76px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--spazio); list-style: none; padding: 0; }
+  .metodo > li { position: relative; }
+  .metodo > li + li::before {
+    content: ""; position: absolute; width: var(--freccia); height: var(--freccia);
+    left: calc((var(--spazio) + var(--freccia)) / -2); top: -1px; background: var(--color-accento);
+    -webkit-mask: var(--disegno-freccia) center / contain no-repeat; mask: var(--disegno-freccia) center / contain no-repeat;
+    --disegno-freccia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cpath d='M3 14h21M15.5 5.5 24 14l-8.5 8.5'/%3E%3C/svg%3E");
+  }
   .metodo h3 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
   .metodo p { color: var(--color-grigio); font-size: 15.5px; line-height: 1.6; }
 
@@ -319,8 +327,9 @@ body {
   .card { padding: 24px; }
   .breve { grid-template-columns: 1fr 1fr; }
   .breve > div { border-right: 0; border-bottom: 1px solid var(--color-linea); }
-  .metodo { grid-template-columns: 1fr 1fr; }
-  .metodo > li { border: 0; margin: 0; padding-right: 16px; }
+  /* sul telefono i passi vanno in colonna e la freccia punta in basso */
+  .metodo { grid-template-columns: 1fr; }
+  .metodo > li + li::before { position: static; display: block; margin: 18px 0 16px; rotate: 90deg; }
   .offer .r { border-left: 0; border-top: 1px solid var(--color-linea); }
   .offer .l, .offer .r { padding: 28px 22px; }
   .lez { grid-template-columns: 1fr; gap: 28px; }
