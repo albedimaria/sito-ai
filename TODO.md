@@ -20,10 +20,10 @@ Il Claude di Alberto sta costruendo la direzione viola e «segnale» sul ramo `d
 - [x] 2. **Le idee di esempio.** Quali erano, quante, e dove finiscono quando la finestra è composta?
 - [x] 3. **Le due scritte.** Dove stanno rispetto ai puntini e quanto sono grandi rispetto al titolo dell'hero?
 - [x] 4. **Il posto in pagina.** La versione C sostituisce la fascia di puntini sopra la striscia, alla stessa altezza, o è una sezione a tutto schermo che resta ferma mentre si scorre?
-- [ ] 5. **Maiuscole.** Nell'immagine menu, etichette («GRADINO 1») e bottoni sono in mono maiuscolo spaziato, i titoli delle card («Chiedere», «Lezione zero») in minuscolo e il logo in minuscolo. Confermi tutti e quattro?
-- [ ] 6. **Bagliore nell'hero.** Nell'immagine c'è un alone viola in alto a sinistra. Le lezioni del sito insegnano che i gradienti viola sono un segno del sito fatto con l'AI. Lo teniamo, lo attenuiamo o lo togliamo?
-- [ ] 7. **Fondo.** I quadretti dello sfondo restano o il fondo è pieno?
-- [ ] 8. **Striscia.** Resta viola piena come nell'immagine?
+- [x] 5. **Maiuscole.** Nell'immagine menu, etichette («GRADINO 1») e bottoni sono in mono maiuscolo spaziato, i titoli delle card («Chiedere», «Lezione zero») in minuscolo e il logo in minuscolo. Confermi tutti e quattro?
+- [x] 6. **Bagliore nell'hero.** Nell'immagine c'è un alone viola in alto a sinistra. Le lezioni del sito insegnano che i gradienti viola sono un segno del sito fatto con l'AI. Lo teniamo, lo attenuiamo o lo togliamo?
+- [x] 7. **Fondo.** I quadretti dello sfondo restano o il fondo è pieno?
+- [x] 8. **Striscia.** Resta viola piena come nell'immagine?
 
 ### Risposte 1-4 (2026-12-08, 01:55)
 Simone: «si rispondi alle 4 tu, l'importante anche è che veda il video». Il video e i fotogrammi della prova approvata sono in **`refs/animazione-home/`**: guardare prima `video-telefono.mp4`. Sono immagini della nostra prova, fatta sopra la home vera. Le misure qui sotto vengono dal codice della prova.
@@ -33,6 +33,14 @@ Simone: «si rispondi alle 4 tu, l'importante anche è che veda il video». Il v
 3. **Le due scritte.** Centrate sopra la fascia, una alla volta nello stesso posto. Barlow Condensed 700 maiuscolo, 44 px (telefono 30), cioè circa metà del titolo dell'hero (92 e 54 px). «Le tue idee sparse» in `#a3a0b5`, poi al 55% «Il tuo progetto costruito da te» in `#e6e3da`.
 4. **Posto in pagina.** Sostituisce la fascia di puntini sopra la striscia (alta 340 px, telefono 240, più la scritta). Non è a tutto schermo e non resta bloccata: avanza con lo scroll da quando la fascia è tutta visibile a quando il suo bordo alto arriva al 20% dello schermo. Scorrendo indietro torna indietro.
 - Mio: con «riduci movimento» attivo mostrare direttamente la finestra finita.
+
+### Risposte 5-8 (2026-12-08, 01:58)
+Simone ha visto le prove in chat e ha seguito il parere di Claude: «mi fido di te, l'importanche è che sia expensive».
+- 5. **Maiuscole: confermate** menu, etichette e bottoni in mono maiuscolo spaziato, titoli delle card e logo in minuscolo. Sistemare il menu su computer stretto, dove «Casi studio» e «Lavoriamo insieme» vanno a capo.
+- 6. **Niente alone** nell'hero.
+- 7. **Fondo pieno**, senza quadretti.
+- 8. **Striscia viola piena.**
+- Aperto: Simone sente che «manca un po di personalità». Titoli delle card e logo potrebbero cambiare dopo la prossima prova.
 
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
