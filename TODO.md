@@ -40,13 +40,13 @@ Simone ha visto le prove in chat e ha seguito il parere di Claude: «mi fido di 
 - 6. **Niente alone** nell'hero.
 - 7. **Fondo pieno**, senza quadretti.
 - 8. **Striscia viola piena.**
-- Aperto: Simone sente che «manca un po di personalità». Titoli delle card e logo potrebbero cambiare dopo la prossima prova.
+- Aperto: Simone sente che «manca un po di personalità». Logo e font dei titoli poi cambiati, vedi sotto.
 
 ## Decisioni di Simone (2026-12-08, 02:02)
 - [ ] **Logo: il nome tutto a puntini** («nome tutto a puntini bellissimo»), «SHAN» chiaro `#e6e3da` e «NON» viola `#b58cff`. Sostituisce, per il solo logo, la conferma del minuscolo (domanda 5). Nome approvato da Alberto (08/12, vedi sotto).
 - [ ] **Il puntino è l'elemento centrale di tutto** («mi piace che il puntino sia il core element di tutto»): logo, animazione, gradini (sparsi nel 1, a metà nel 2, in ordine nel 3, come nella prova vista in chat) e le grafiche che verranno.
 - Mio: il puntino deve restare leggibile, quindi niente testo corrente a puntini. Il logo è quello scelto alle 02:07, vedi sotto.
-- Nella stessa prova c'erano i titoli in Barlow Condensed al posto di Literata: Simone non li ha nominati, da confermare.
+- Titoli in Barlow Condensed: confermati alle 02:10, vedi sotto.
 
 ## Idea di Simone sul logo (2026-12-08, 02:05): puntini doppi
 - Simone: «secondo me così è meglio, doppio. mi ricorda anche i live di elvis, puo essere un'idea». Riferimenti a parole (immagini non nel repo): scritte da palco di Las Vegas fatte di lampadine, piene o a contorno. Solo l'idea dell'insegna, niente lettering o marchi altrui.
@@ -55,6 +55,10 @@ Simone ha visto le prove in chat e ha seguito il parere di Claude: «mi fido di 
 
 ## Nome: «Shannon» (2026-12-08, 02:09)
 - [ ] Alberto approva il nome (riferito da Simone: «ha detto glis ta bene»), quindi vale anche il logo a puntini. Per Alberto: `SITO.nome` in `src/config/sito.mjs`. Dominio ancora da verificare.
+
+## Titoli condensati (2026-12-08, 02:10)
+- [ ] **Titoli in Barlow Condensed** al posto di Literata (Simone: «si vai di B»): titoli di sezione in maiuscolo, titoli delle card in minuscolo, anche i numeri delle lezioni e i passi del metodo. Insieme ai **puntini sui gradini** (sparsi, a metà, in ordine). Immagini in `refs/titoli-e-puntini/`: a sinistra o sopra com'era, il resto è la prova (il logo di quelle immagini è superato, vale `refs/logo/`).
+- Font che restano: Barlow Condensed (titoli), Public Sans (testo), JetBrains Mono (menu, etichette, bottoni). Mio: sono tre contro la regola dei due, quindi è un'eccezione scritta. Per le pagine delle lezioni propongo la stessa cosa, ma Simone ha visto solo la home.
 
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
