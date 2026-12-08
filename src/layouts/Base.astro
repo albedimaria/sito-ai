@@ -46,6 +46,7 @@ const menu = [
   { href: url.usi(lang), testo: t.menu.usi, sez: 'usi' },
   { href: url.insieme(lang), testo: t.menu.insieme, sez: 'lavoriamo-insieme' },
 ];
+const inTestata = menu.filter((m) => ['percorso', 'casi', 'capire', 'lavoriamo-insieme'].includes(m.sez));
 const anno = new Date().getFullYear();
 // Nel piede va il titolo del pacchetto, come nel mock; senza pacchetto, la voce di menu.
 const pacchetto = await pacchettoDi(lang);
@@ -73,17 +74,18 @@ const pacchetto = await pacchettoDi(lang);
     <header class="top" data-pagefind-ignore>
       <div class="top-in">
         <a class="logo" href={url.home(lang)}><Logo /></a>
-        <div class="top-col">
-        <form class="search" action={url.cerca(lang)} method="get" role="search">
-          <input type="search" name="q" placeholder={`⌕ ${t.cerca.segnaposto}`} aria-label={t.cerca.titolo} />
-        </form>
+        {/* In testata quattro voci (Alberto, 8/12/2026); design, lavoro e usi stanno nel piede,
+            in fondo al percorso e nel menu del telefono. La ricerca è una lente che porta alla sua pagina. */}
         <nav class="nav-g" aria-label="principale">
-          {menu.map((m) => (
+          {inTestata.map((m) => (
             <a href={m.href} aria-current={sezione === m.sez ? 'page' : undefined}>{m.testo}</a>
           ))}
         </nav>
-        </div>
-        {/* Sul telefono le sei voci stanno in un menu che si apre, senza JS: in riga andavano su due righe. */}
+        <div class="top-fine">
+        <a class="lente" href={url.cerca(lang)} aria-label={t.cerca.titolo} aria-current={sezione === 'cerca' ? 'page' : undefined}>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+        </a>
+        {/* Sul telefono le voci stanno tutte in un menu che si apre, senza JS. */}
         <details class="menu-m">
           <summary>{t.menu.apri}</summary>
           <nav aria-label="principale">
@@ -99,6 +101,7 @@ const pacchetto = await pacchettoDi(lang);
             </>
           ))}
         </span>
+        </div>
       </div>
     </header>
 
@@ -114,7 +117,7 @@ const pacchetto = await pacchettoDi(lang);
         </div>
         <div>
           <span class="eyebrow text-grigio">{t.piede.sezioni}</span>
-          <ul>{[...menu.slice(0, 4), ...menu.filter((m) => m.sez === 'usi')].map((m) => <li><a href={m.href}>{m.testo}</a></li>)}</ul>
+          <ul>{menu.map((m) => <li><a href={m.href}>{m.testo}</a></li>)}</ul>
         </div>
         <div>
           <span class="eyebrow text-grigio">{SITO.nome}</span>

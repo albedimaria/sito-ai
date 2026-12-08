@@ -46,4 +46,12 @@ const vuoto = GRADINI.every((g) => perGradino[g].length === 0);
       </section>
     ))
   )}
+  {/* Le sezioni fuori dalla testata si raggiungono da qui e dal piede. */}
+  <nav class="wrap" aria-label={t.piede.sezioni}>
+    <div class="altre">
+      <a href={url.usi(lang)}>{t.menu.usi} <span>→</span></a>
+      <a href={url.design(lang)}>{t.menu.design} <span>→</span></a>
+      <a href={url.lavoro(lang)}>{t.menu.lavoro} <span>→</span></a>
+    </div>
+  </nav>
 </Base>
