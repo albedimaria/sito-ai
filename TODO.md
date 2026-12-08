@@ -62,9 +62,9 @@ Simone ha visto le prove in chat e ha seguito il parere di Claude: «mi fido di 
 
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
-- [ ] Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
-- [ ] Se si sceglie B: serve il via di Alberto, perché la SPEC dice «solo scuro».
-- [ ] Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.
+- [x] (Chiusa, superata dal viola SC del 7 dic, 16:37.) Scegliere la direzione fra oggi, A asciugato, B quaderno (chiaro), C inchiostro blu. Descrizione e contrasti in `refs/branding.md`; le prove stanno nella chat, non nel repo.
+- [x] (Chiusa, B non scelta: resta «solo scuro» della SPEC.) Se si sceglie B: serve il via di Alberto, perché la SPEC dice «solo scuro».
+- [x] (Chiusa, C non scelta: il sito è viola, il verderame resta a filoconduttore.) Se si sceglie C: si lascia il verderame, quindi la parentela con filoconduttore; da dire ad Alberto.
 
 ## Idee aperte
 - Simone (7 dic, 14:28), logo: il corsivo nel logo non serve più, il logo va ripensato. Sta ancora facendo brainstorming; forse porterà una reference da rifare, ma vorrebbe uscire dal logo solo a base di font.
