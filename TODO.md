@@ -131,3 +131,7 @@ Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, pe
 - [ ] Gradini animati: approvati («top»). Per Alberto: i puntini dei tre gradini si muovono (vedi la richiesta delle 16:15); con «riduci movimento» restano fermi, e `overflow: visible` sull'svg perché i puntini che vagano non vengano tagliati.
 - [ ] Metodo in quattro passi: le frecce a puntini e quella sulla linea non vanno («fanno tutti cacare»). Deciso da Simone: più semplice, un passo, una freccia al centro, il passo dopo. Per Alberto: via le linee che separano i passi, una freccia → in accento (JetBrains Mono, 28px) nello spazio tra le colonne, allineata ai titoli; sul telefono i passi vanno in colonna con ↓ in accento tra uno e l'altro. Prova approvata da confermare a vista.
 - Favicon: già impostata (`public/favicon.svg`, la S a puntini sfumata, linkata in `Base.astro`). Nota mia: c'è solo l'SVG, manca un'icona PNG per l'iPhone («Aggiungi a Home»); si fa con `shannon-icona.svg` esportata a 180×180.
+
+## Decisioni di Simone (2026-12-08, 17:06)
+- [x] Metodo in quattro passi con una freccia semplice tra un passo e l'altro: approvato da Simone («bello»).
+- Puntini neri della finestra in home: Simone usa Safari. Nel nostro render (Chromium) sono viola. Safari non l'abbiamo potuto provare qui, quindi la causa resta un'ipotesi mia (colore letto male in `Segnale.astro`); Alberto o Simone devono verificarlo in Safari, e un colore di riserva nel codice che legge `--color-grigio` e `--color-accento` basta a evitare il nero.
