@@ -2,10 +2,10 @@
  * Configurazione del sito in un posto solo.
  *
  * `nome` è l'UNICA fonte del nome del sito: testata, titoli, footer e meta lo leggono
- * da qui. Finché Alberto non sceglie nome e dominio resta `[nome]`.
+ * da qui. «Shannon» dall'8/12/2026 (TODO.md); il dominio è ancora da verificare.
  */
 export const SITO = {
-  nome: '[nome]',
+  nome: 'Shannon',
   // Segnaposto: si cambia insieme al nome, quando il dominio .com è comprato.
   url: 'https://example.com',
   autore: 'Alberto Di Maria',

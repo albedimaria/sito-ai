@@ -12,8 +12,8 @@ Scritto da Claude per Simone (direzione artistica), il 6 dic 2026, 20:40. Dove c
 - **8 dic: titoli in Barlow Condensed** (sezioni in maiuscolo; card, numeri e passi del metodo come in `refs/titoli-e-puntini/`), testo in Public Sans, menu, etichette e bottoni in JetBrains Mono maiuscolo spaziato. Superano Literata e, per le etichette, la decisione di Alberto del 5/12 («minuscolo senza spaziatura»).
 - **8 dic: logo a puntini a doppia fila** (`refs/logo/`), il puntino è l'elemento di base della grafica, mai per il testo corrente. Il logo sfuma dal crema `#e6e3da` (S) al viola `#b58cff` (ultima N); l'icona è la S che sfuma dall'alto (crema) al basso (viola).
 
-## Com'è oggi (ramo `direzione-segnale`, 7 dic 2026)
-Sito scuro, viola notte a fondo pieno, titoli condensati in maiuscolo, dati in mono minuscolo, un solo accento viola. Home: hero con «Claude» in arancio e, nello stesso schermo sul pc, l'animazione a scroll dei puntini che si compongono in una finestra; poi una riga di voci in movimento fra due linee, il pannello dei gradini con la lezione zero in testa, il metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
+## Com'è oggi (ramo `direzione-segnale`, 8 dic 2026)
+Sito scuro, viola notte a fondo pieno, titoli condensati, menu, etichette e bottoni in mono maiuscolo spaziato, un solo accento viola. Logo «Shannon» a puntini a doppia fila, dal crema al viola. Home: hero con «Claude» in arancio, la fascia dell'animazione a puntini, la striscia viola piena, lezione zero e tre card dei gradini con i puntini (sparsi, a metà, in ordine), il metodo in quattro passi, tre casi, blocco prezzi, piede. Pagine di lezione: indice a sinistra, testo a colonna stretta, blocchi con l'etichetta sul bordo. Tutto è `noindex` finché non si lancia.
 
 ## Regole vs gusto
 | Tema | La regola dice | Oggi | Nota |
@@ -21,13 +21,13 @@ Sito scuro, viola notte a fondo pieno, titoli condensati in maiuscolo, dati in m
 | Quanti colori | pochi, con un ruolo | 14 token: 7 neutri, 3 viola, 1 testo su accento, 1 arancio, 2 per l'errore | ogni valore è un token in `@theme`, nessun colore scritto a mano nel CSS |
 | Accento | uno solo, usato poco | viola pieno solo sul bottone; poi link, etichette, puntini della striscia e disegni dentro la finestra dell'animazione | eccezione scritta: l'arancio `#f08a5d` sta solo sulla parola «Claude» nel titolo dell'hero |
 | Gradienti | niente gradienti viola (PM, 7/12/2026) | nessuno: il viola è sempre pieno su fondo scuro, niente bagliori né ombre | l'unica `linear-gradient` è il taglio netto della barra di avanzamento |
-| Font | al massimo due famiglie | quattro: Barlow Condensed, JetBrains Mono, Literata, Public Sans | eccezione scritta nella SPEC (7/12/2026) |
+| Font | al massimo due famiglie | tre: Barlow Condensed, JetBrains Mono, Public Sans | eccezione scritta (Simone, 8/12/2026); Literata tolta |
 | Corsivo | niente corsivo, nemmeno nel logo | nessuno: i file italic non si caricano e `em` è reso in peso | — |
-| Tema scuro | niente nero/bianco puri | `#130b2a` e `#ece8f6` | ok |
+| Tema scuro | niente nero/bianco puri | `#130b2a` e `#e6e3da` | ok |
 | Solo scuro | SPEC: «Solo scuro» | solo scuro | ok |
 | Angoli | più squadrati | 2px su card, bottoni e blocchi; 0 sui tag | — |
 | Trame | una sola | fondo pieno, i puntini sono l'unico motivo; i quadretti di filoconduttore sono stati tolti il 7/12/2026 | — |
-| Superfici | piene solo dove c'è un oggetto da aprire | pannello dei gradini e blocco offerta pieni; metodo fra linee; casi col solo bordo | niente riquadri dentro riquadri |
+| Superfici | piene solo dove c'è un oggetto da aprire | card separate come nella prova: lezione zero in una fascia, tre card dei gradini con i puntini, casi e blocco offerta | — |
 
 ## Palette (da `src/styles/global.css`)
 | Ruolo | Nome | Hex | Dove |
@@ -36,8 +36,8 @@ Sito scuro, viola notte a fondo pieno, titoli condensati in maiuscolo, dati in m
 | Superficie | foglio | `#1c1340` | card, blocchi, offerta |
 | Superficie al passaggio | foglio-su | `#241a50` | card con il puntatore sopra |
 | Sfondo del codice | codice | `#2a1f5c` | codice in linea nelle lezioni |
-| Testo | inchiostro | `#ece8f6` | testo e titoli |
-| Testo secondario | grigio | `#b0a9c9` | sottotitoli, dati, puntini sparsi |
+| Testo | inchiostro | `#e6e3da` | testo e titoli |
+| Testo secondario | grigio | `#a3a0b5` | sottotitoli, dati, puntini sparsi |
 | Linee | linea | `#34286a` | bordi e separatori |
 | Accento | accento | `#b58cff` | bottone pieno, link, etichette, puntini della striscia |
 | Accento chiaro | accento-chiaro | `#cbb0ff` | bottone pieno al passaggio |
@@ -50,16 +50,15 @@ Sito scuro, viola notte a fondo pieno, titoli condensati in maiuscolo, dati in m
 Tutti self-hosted con fontsource, niente Google Fonts a runtime.
 | Famiglia | Ruolo | Come |
 |---|---|---|
-| Barlow Condensed 600 | titoli di pagina, di sezione e delle card, logo, scritte dell'animazione | maiuscolo |
-| JetBrains Mono Variable | etichette, menu, numeri, tag, prezzi, bottoni, briciole, piede | minuscolo, senza spaziatura |
-| Literata Variable 500 | titoli dentro il testo delle lezioni, nome del gradino nell'indice, lezione precedente e successiva | minuscolo |
+| Barlow Condensed 700 | titoli di pagina e di sezione e scritte dell'animazione in maiuscolo; titoli delle card, passi del metodo, numeri delle lezioni e titoli dentro il testo in minuscolo | — |
+| JetBrains Mono Variable | menu, etichette e bottoni in maiuscolo spaziato; tag, prezzi, briciole e piede in minuscolo | — |
 | Public Sans Variable | testo, descrizioni, indice delle lezioni | corpo 17.5px, interlinea 1.6–1.75 |
 
 ## Contrasti misurati (WCAG), ramo `direzione-segnale`
 | Coppia | Rapporto | Esito |
 |---|---|---|
-| inchiostro su carta / su foglio | 15.73 / 14.34 | passa |
-| grigio su carta / su foglio / su foglio-su | 8.44 / 7.70 / 7.00 | passa |
+| inchiostro su carta / su foglio | 14.76 / 13.45 | passa |
+| grigio su carta / su foglio / su foglio-su | 7.44 / 6.78 / 6.17 | passa |
 | accento su carta / su foglio / su foglio-su | 7.36 / 6.71 / 6.10 | passa |
 | testo scuro su accento (bottone) | 7.36 | passa |
 | testo scuro su accento-chiaro (bottone al passaggio) | 10.09 | passa |
@@ -70,7 +69,7 @@ Tutti self-hosted con fontsource, niente Google Fonts a runtime.
 | bordo linea su carta | 1.49 | decorativo, non è testo |
 
 ## Animazione della home (versione C, approvata il 7/12/2026)
-I puntini sparsi e sei idee di esempio si compongono con lo scroll in una finestra con sei riquadri. Sul pc l'hero resta fermo a sinistra e la scena sta a destra nello stesso schermo; sul telefono l'hero sta sopra e la scena sotto, a tutto schermo. Scritte: «Le tue idee sparse» poi «Il tuo progetto costruito da te», senza virgole, bilanciate con `text-wrap: balance`. Le idee di esempio sono testi di prova generici. Con «riduci movimento» la finestra è già composta e ferma; senza JS e in stampa restano le due scritte. Codice in `src/components/Segnale.astro` (canvas e GSAP ScrollTrigger).
+Rifatta l'8/12/2026 sulle risposte di Simone e sul video in `refs/animazione-home/`. Una fascia a tutta larghezza fra l'hero e la striscia (340px, telefono 240px), con la scritta centrata sopra: puntini grigi sparsi e quattro idee di esempio si compongono con lo scroll in una finestra tutta a puntini (cornice, barra con tre quadratini, titolo, due righe, bottone). Non resta bloccata: avanza da quando la fascia è tutta visibile a quando il suo bordo alto arriva al 20% dello schermo, e torna indietro. Scritte: «Le tue idee sparse» e, dal 55%, «Il tuo progetto costruito da te». Con «riduci movimento» si vede subito la finestra finita; senza JS la fascia non si mostra. Canvas e GSAP ScrollTrigger in `src/components/Segnale.astro`.
 
 ## Proposte in prova (6 dic 2026, 20:40; tutte idee mie, superate dalla scelta del 7/12)
 Prove fatte sul sito com'era con il verderame (home e «lezione zero», pc e telefono), solo con un foglio di stile sovrapposto: nel repo non è cambiato nulla.

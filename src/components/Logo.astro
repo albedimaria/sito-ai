@@ -1,10 +1,8 @@
 ---
 import { SITO } from '../config/sito.mjs';
 
-/* Il logo è il nome del sito con l'ultima metà nel colore accento, senza corsivo (SPEC, 7/12/2026).
-   Cambia da solo quando cambia SITO.nome. */
-const nome = SITO.nome;
-const meta = Math.ceil(nome.length / 2);
+/* Il logo è il nome a puntini a doppia fila, che sfuma dal crema al viola (Simone, 8/12/2026).
+   Il file è la copia di refs/logo/shannon-logo.svg: se cambia SITO.nome va ridisegnato. */
 ---
 
-{nome.slice(0, meta)}<span>{nome.slice(meta)}</span>
+<img src="/logo.svg" alt={SITO.nome} width="168" height="30" />
