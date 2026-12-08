@@ -1,18 +1,22 @@
 ---
-# Prezzi decisi da Alberto il 24/11/2026 (SPEC): due formule, entrambe prenotabili.
-# Il prezzo orario del pacchetto si calcola (listino 50 €/h, lancio 40 €/h).
-# Titolo, descrizione e voci di `include` vengono dal mock della direzione A e restano
-# da rivedere con la voce di Alberto.
-titolo: Costruiamo insieme il tuo progetto
-descrizione: Porti un'idea e ne esci con uno strumento che funziona e con il metodo per farne altri da solo.
+# Prezzi confermati da Alberto il 07/12/2026 (SPEC, «Business»): si vende un risultato a
+# prezzo fisso, non ore. Due formule: Avvio (una sessione di 2 ore, listino e lancio) e
+# Progetto (3 sessioni in 2 settimane, listino a fascia, senza prezzo di lancio).
+# Il sito non mostra ore, prezzi orari, tetti né disponibilità.
+# La descrizione è la frase base della SPEC, da rifinire con Alberto. Il titolo è il nome
+# della sezione: quello vero lo scrive lui. Le voci di `include` vengono dal mock della
+# direzione A e restano da rivedere.
+titolo: Lavoriamo insieme
+descrizione: Formo titolari e professionisti all'uso di Claude sul proprio lavoro, affinché possano automatizzare le attività ripetitive risparmiando tempo e denaro.
 lingua: it
-oraSingola:
-  listino: 60
-  lancio: 45
-pacchetto4h:
-  ore: 4
-  listino: 200
-  lancio: 160
+avvio:
+  formato: una sessione
+  listino: 350
+  lancio: 150
+progetto:
+  formato: 3 sessioni in 2 settimane
+  listinoMin: 900
+  listinoMax: 1200
 valuta: EUR
 include:
   - sul tuo progetto

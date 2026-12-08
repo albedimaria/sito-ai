@@ -62,17 +62,17 @@ export async function pacchettoDi(lang: Lingua) {
   return p;
 }
 
-/**
- * Il prezzo orario del pacchetto, calcolato dal totale e dalle ore. Se un prezzo è ancora
- * un segnaposto (stringa) resta stringa e `prezzoLeggibile` lo mostra «€ —».
- */
-export function orarioPacchetto(p: { ore: number; listino: number | string; lancio: number | string }) {
-  const per = (x: number | string) => (typeof x === 'number' ? Math.round((x / p.ore) * 100) / 100 : x);
-  return { listino: per(p.listino), lancio: per(p.lancio) };
-}
+/** Il punto delle migliaia anche a quattro cifre («1.200»): `it-IT` da solo lo mette da cinque. */
+const migliaia = (n: number) => n.toLocaleString('it-IT', { useGrouping: 'always' });
 
 /** Il prezzo come si legge sul sito: un numero diventa «€ 480», un segnaposto «€ —». */
 export function prezzoLeggibile(prezzo: number | string, valuta: 'EUR' | 'USD') {
   const simbolo = valuta === 'EUR' ? '€' : '$';
-  return typeof prezzo === 'number' ? `${simbolo} ${prezzo.toLocaleString('it-IT')}` : `${simbolo} —`;
+  return typeof prezzo === 'number' ? `${simbolo} ${migliaia(prezzo)}` : `${simbolo} —`;
+}
+
+/** Una fascia di prezzo come si legge sul sito: «€ 900–1.200»; se i due estremi coincidono, uno solo. */
+export function fasciaLeggibile(min: number | string, max: number | string, valuta: 'EUR' | 'USD') {
+  if (typeof min !== 'number' || typeof max !== 'number' || min === max) return prezzoLeggibile(min, valuta);
+  return `${prezzoLeggibile(min, valuta)}–${migliaia(max)}`;
 }

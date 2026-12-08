@@ -373,6 +373,11 @@ h1, h2 { text-transform: uppercase; }
 .price { font-size: 52px; font-weight: 500; letter-spacing: -.03em; }
 .price, .prezzi { word-spacing: -.3em; } /* in mono lo spazio fra € e cifra è largo una lettera */
 .formula .price { font-size: 42px; }
+/* com'è fatta la formula: una riga di testo sotto il nome, non un dato */
+.formula .formato { font-size: 16px; line-height: 1.4; color: var(--color-inchiostro); margin-top: -4px; }
+.formula .u { line-height: 1.5; }
+/* la fascia è più lunga di un prezzo solo: più piccola, sempre su una riga */
+.formula .price.fascia { font-size: 30px; line-height: 1.4; white-space: nowrap; }
 .barrato { font-size: 18px; }
 .prezzi.ora { font-size: 18px; font-weight: 500; }
 .prezzi.ora .barrato { font-size: 14.5px; }

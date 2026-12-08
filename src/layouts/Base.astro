@@ -50,6 +50,8 @@ const inTestata = menu.filter((m) => ['percorso', 'casi', 'capire', 'lavoriamo-i
 const anno = new Date().getFullYear();
 // Nel piede va il titolo del pacchetto, come nel mock; senza pacchetto, la voce di menu.
 const pacchetto = await pacchettoDi(lang);
+const etichettaOfferta = t.offerta?.eyebrow ?? t.menu.insieme;
+const titoloOfferta = pacchetto?.data.titolo ?? t.menu.insieme;
 ---
 
 <!doctype html>
@@ -112,8 +114,8 @@ const pacchetto = await pacchettoDi(lang);
     <footer class="piede" data-pagefind-ignore>
       <div class="wrap">
         <div>
-          <span class="eyebrow">{t.offerta?.eyebrow ?? t.menu.insieme}</span>
-          <b><a href={url.insieme(lang)}>{pacchetto?.data.titolo ?? t.menu.insieme}</a></b>
+          {titoloOfferta.toLowerCase() !== etichettaOfferta.toLowerCase() && <span class="eyebrow">{etichettaOfferta}</span>}
+          <b><a href={url.insieme(lang)}>{titoloOfferta}</a></b>
         </div>
         <div>
           <span class="eyebrow text-grigio">{t.piede.sezioni}</span>

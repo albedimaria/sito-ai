@@ -4,10 +4,10 @@
  *
  *  - ≥ 6 lezioni IT pubblicate, almeno 2 per gradino (chiedere, affidare, costruire);
  *  - ≥ 2 casi studio IT pubblicati, ognuno con almeno 1 link a una lezione IT pubblicata;
- *  - pacchetto IT con le due formule (`oraSingola`, `pacchetto4h`) a prezzi numerici > 0,
- *    il lancio minore del listino in entrambe, il prezzo orario del pacchetto minore
- *    dell'ora singola sia a listino sia al lancio, e nessun segnaposto (`TBD`, `XX`, `€?`)
- *    nel file;
+ *  - pacchetto IT con le due formule a prezzo fisso (`avvio`, `progetto`; SPEC, «Business»,
+ *    07/12/2026) a prezzi numerici > 0: nell'Avvio il lancio minore del listino, nel Progetto
+ *    la fascia in ordine (`listinoMin` ≤ `listinoMax`) e più cara dell'Avvio a listino, e
+ *    nessun segnaposto (`TBD`, `XX`, `€?`) nel file;
  *  - `CAL_URL` in src/config/sito.mjs è un link https vero, senza `[…]` segnaposto.
  *
  * Le schede della sezione "Capire" restano fuori dal gate di lancio (SPEC, 24/11/2026):
@@ -99,10 +99,10 @@ const pacchetto = leggi('pacchetto').find(it);
 if (!pacchetto) {
   errori.push('pacchetto IT mancante (src/content/pacchetto/it.md)');
 } else {
-  const ora = pacchetto.data.oraSingola ?? {};
-  const pac = pacchetto.data.pacchetto4h ?? {};
-  const campi = { 'oraSingola.listino': ora.listino, 'oraSingola.lancio': ora.lancio,
-    'pacchetto4h.ore': pac.ore, 'pacchetto4h.listino': pac.listino, 'pacchetto4h.lancio': pac.lancio };
+  const avvio = pacchetto.data.avvio ?? {};
+  const prog = pacchetto.data.progetto ?? {};
+  const campi = { 'avvio.listino': avvio.listino, 'avvio.lancio': avvio.lancio,
+    'progetto.listinoMin': prog.listinoMin, 'progetto.listinoMax': prog.listinoMax };
   let numeri = true;
   for (const [campo, v] of Object.entries(campi)) {
     if (typeof v !== 'number' || !(v > 0)) {
@@ -111,16 +111,17 @@ if (!pacchetto) {
     }
   }
   if (numeri) {
-    for (const [nome, f] of [['oraSingola', ora], ['pacchetto4h', pac]])
-      if (!(f.lancio < f.listino))
-        errori.push(`${pacchetto.file}: in \`${nome}\` il lancio (${f.lancio}) deve essere minore del listino (${f.listino})`);
-    // Il pacchetto deve convenire rispetto all'ora singola, a listino e al lancio (SPEC).
-    for (const voce of ['listino', 'lancio']) {
-      const orario = pac[voce] / pac.ore;
-      if (!(orario < ora[voce]))
-        errori.push(`${pacchetto.file}: al ${voce} il pacchetto costa ${orario} €/h, deve costare meno dell'ora singola (${ora[voce]} €)`);
-    }
+    if (!(avvio.lancio < avvio.listino))
+      errori.push(`${pacchetto.file}: in \`avvio\` il lancio (${avvio.lancio}) deve essere minore del listino (${avvio.listino})`);
+    if (!(prog.listinoMin <= prog.listinoMax))
+      errori.push(`${pacchetto.file}: in \`progetto\` la fascia è al contrario (${prog.listinoMin} > ${prog.listinoMax})`);
+    // Il Progetto sono più sessioni: a listino deve costare più dell'Avvio (SPEC).
+    if (!(prog.listinoMin > avvio.listino))
+      errori.push(`${pacchetto.file}: il Progetto parte da ${prog.listinoMin} €, deve costare più dell'Avvio a listino (${avvio.listino} €)`);
   }
+  for (const nome of ['avvio', 'progetto'])
+    if (typeof pacchetto.data[nome]?.formato !== 'string' || !pacchetto.data[nome].formato.trim())
+      errori.push(`${pacchetto.file}: in \`${nome}\` manca \`formato\``);
   if (!vero(pacchetto)) errori.push(`${pacchetto.file}: è ancora marcato \`segnaposto: true\``);
   // I commenti YAML si tolgono solo dal frontmatter: nel corpo una riga con `#` è un titolo.
   const testoSenzaCommenti = pacchetto.testo.replace(/^---\r?\n[\s\S]*?\r?\n---/, (fm) =>
