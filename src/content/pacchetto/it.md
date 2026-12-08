@@ -3,10 +3,10 @@
 # prezzo fisso, non ore. Due formule: Avvio (una sessione di 2 ore, listino e lancio) e
 # Progetto (3 sessioni in 2 settimane, listino a fascia, senza prezzo di lancio).
 # Il sito non mostra ore, prezzi orari, tetti né disponibilità.
-# La descrizione è la frase base della SPEC, da rifinire con Alberto. Il titolo è il nome
-# della sezione: quello vero lo scrive lui. Le voci di `include` vengono dal mock della
-# direzione A e restano da rivedere.
-titolo: Lavoriamo insieme
+# La descrizione è la frase base della SPEC, da rifinire con Alberto. Il titolo è un'etichetta
+# neutra messa l'08/12/2026: quello vero lo scrive lui. `include` è vuoto: le voci del mock
+# avevano il tono colloquiale che la SPEC esclude, le nuove le scrive Alberto.
+titolo: Formazione 1:1
 descrizione: Formo titolari e professionisti all'uso di Claude sul proprio lavoro, affinché possano automatizzare le attività ripetitive risparmiando tempo e denaro.
 lingua: it
 avvio:
@@ -18,7 +18,5 @@ progetto:
   listinoMin: 900
   listinoMax: 1200
 valuta: EUR
-include:
-  - sul tuo progetto
-  - le prove di fine scritte insieme
+include: []
 ---
