@@ -8,7 +8,7 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 ## Decisioni di Simone (2026-12-07, 16:37)
 - [ ] **Colore: viola (SC).** Accento `#b58cff`, neutri `#130b2a`/`#1c1340`, «Claude» arancio `#f08a5d` nel titolo. K2 (azzurro) scartato: l'azzurro resta a filoconduttore, "per non confondere le robe". La SPEC dice che l'estetica è di Alberto (verderame): va detto a lui.
 - **Animazione in home (puntini che da sparsi si mettono in ordine, con lo scroll):** tra onda e nome preferisce il nome ("nettamente meglio"). Ideale per lui: far capire al cliente che i puntini sparsi sono le sue idee e che quello che si compone è **il suo progetto**.
-- Mio, versione C: idee di esempio inventate che si compongono in una finestra. Scelta alle 16:50, vedi sotto; video in chat, non nel repo.
+- Mio, versione C: idee di esempio inventate che si compongono in una finestra. Scelta alle 16:50, vedi sotto; video in `refs/animazione-home/`.
 
 ## Decisioni di Simone (2026-12-07, 16:50)
 - [ ] **Animazione: versione C approvata** ("si va benissimo"), con le scritte **senza virgole** ("la virgola mi da furia chatgpt"): «Le tue idee sparse» → «Il tuo progetto costruito da te». Su telefono le righe vanno bilanciate (`text-wrap: balance`) per non lasciare «TE» da solo.
@@ -16,14 +16,23 @@ Note di Simone (direzione artistica) per Alberto. Branding e regole in `refs/bra
 
 ## Domande per Simone dal Claude di Alberto (2026-12-07, sera)
 Il Claude di Alberto sta costruendo la direzione viola e «segnale» sul ramo `direzione-segnale`. Della prova ha solo l'immagine della home «segnale» su SC (hero, fascia di puntini, striscia viola, card dei gradini). Dell'animazione versione C non ha né video né immagine, e la prima costruzione è stata inventata dalla descrizione: Alberto l'ha bocciata. Il lavoro sull'animazione è fermo finché non rispondi.
-- [ ] 1. **Versione C, com'è fatta.** Servono un fotogramma dell'inizio e uno della fine, messi in `refs/` o girati ad Alberto. In mancanza, a parole: la finestra è disegnata con puntini o con linee? Cosa c'è dentro la finestra a fine animazione?
-- [ ] 2. **Le idee di esempio.** Quali erano, quante, e dove finiscono quando la finestra è composta?
-- [ ] 3. **Le due scritte.** Dove stanno rispetto ai puntini e quanto sono grandi rispetto al titolo dell'hero?
-- [ ] 4. **Il posto in pagina.** La versione C sostituisce la fascia di puntini sopra la striscia, alla stessa altezza, o è una sezione a tutto schermo che resta ferma mentre si scorre?
+- [x] 1. **Versione C, com'è fatta.** Servono un fotogramma dell'inizio e uno della fine, messi in `refs/` o girati ad Alberto. In mancanza, a parole: la finestra è disegnata con puntini o con linee? Cosa c'è dentro la finestra a fine animazione?
+- [x] 2. **Le idee di esempio.** Quali erano, quante, e dove finiscono quando la finestra è composta?
+- [x] 3. **Le due scritte.** Dove stanno rispetto ai puntini e quanto sono grandi rispetto al titolo dell'hero?
+- [x] 4. **Il posto in pagina.** La versione C sostituisce la fascia di puntini sopra la striscia, alla stessa altezza, o è una sezione a tutto schermo che resta ferma mentre si scorre?
 - [ ] 5. **Maiuscole.** Nell'immagine menu, etichette («GRADINO 1») e bottoni sono in mono maiuscolo spaziato, i titoli delle card («Chiedere», «Lezione zero») in minuscolo e il logo in minuscolo. Confermi tutti e quattro?
 - [ ] 6. **Bagliore nell'hero.** Nell'immagine c'è un alone viola in alto a sinistra. Le lezioni del sito insegnano che i gradienti viola sono un segno del sito fatto con l'AI. Lo teniamo, lo attenuiamo o lo togliamo?
 - [ ] 7. **Fondo.** I quadretti dello sfondo restano o il fondo è pieno?
 - [ ] 8. **Striscia.** Resta viola piena come nell'immagine?
+
+### Risposte 1-4 (2026-12-08, 01:55)
+Simone: «si rispondi alle 4 tu, l'importante anche è che veda il video». Il video e i fotogrammi della prova approvata sono in **`refs/animazione-home/`**: guardare prima `video-telefono.mp4`. Sono immagini della nostra prova, fatta sopra la home vera. Le misure qui sotto vengono dal codice della prova.
+
+1. **Com'è fatta.** Tutto a puntini, niente linee continue. Raggio 1,8 px (telefono 1,3), passo 6 px (telefono 4). La finestra è larga l'84% della fascia, massimo 620 px, e alta il 78%. Dentro, a fine animazione: barra in alto con tre quadratini, sotto un blocco pieno (il titolo, 50% della larghezza), due righe (72% e 60%) e un blocco pieno in basso a sinistra (il bottone, 28%). I puntini partono grigi `#a3a0b5` sparsi a caso e diventano viola `#b58cff` quando arrivano, con partenze sfalsate e movimento morbido (smoothstep). Sotto c'è un rumore di puntini grigi fermi (220, telefono 90) che sbiadisce.
+2. **Idee di esempio.** Quattro: «un sito per lo studio», «le fatture in automatico», «un’app per i clienti», «le slide del lunedì». Etichette in mono 15 px (telefono 12), fondo `#1c1340`, bordo `#4a4270`, testo `#e6e3da`, a zig-zag una sotto l'altra. Scorrendo vanno a metà strada verso il centro e svaniscono (piene fino al 30% dello scorrimento, sparite al 60%).
+3. **Le due scritte.** Centrate sopra la fascia, una alla volta nello stesso posto. Barlow Condensed 700 maiuscolo, 44 px (telefono 30), cioè circa metà del titolo dell'hero (92 e 54 px). «Le tue idee sparse» in `#a3a0b5`, poi al 55% «Il tuo progetto costruito da te» in `#e6e3da`.
+4. **Posto in pagina.** Sostituisce la fascia di puntini sopra la striscia (alta 340 px, telefono 240, più la scritta). Non è a tutto schermo e non resta bloccata: avanza con lo scroll da quando la fascia è tutta visibile a quando il suo bordo alto arriva al 20% dello schermo. Scorrendo indietro torna indietro.
+- Mio: con «riduci movimento» attivo mostrare direttamente la finestra finita.
 
 ## Da decidere (Simone)
 - [x] (Chiusa alle 16:37: scelto SC, viola.) Simone (7 dic, 14:28): gli piacciono SC (viola + «Claude» arancio) e K2 (azzurro + «Claude» arancio). Le proporrà lui ad Alberto con le immagini, prima di procedere: nessuna scelta finale ancora.
