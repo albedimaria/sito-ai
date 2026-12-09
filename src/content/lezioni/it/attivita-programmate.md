@@ -26,13 +26,13 @@ La skill **attività** ti fa le domande (cosa deve fare, da dove legge, quando, 
 > 1. Scarica [attivita.zip](/scarica/attivita.zip) e caricalo come nella lezione Prima di iniziare.
 > 2. In una chat scrivi: «Usa la skill attività: vorrei che ogni [quando] tu [cosa]».
 > 3. Rispondi alle domande e copia le istruzioni che Claude ti scrive.
-> 4. Nella barra laterale apri **Scheduled**, poi **New task**, incolla le istruzioni e scegli la frequenza.
+> 4. Apri le attività programmate, da **Pianificate** (Scheduled) nella barra laterale o, se hai il menu nuovo, da **Libreria > Programmate**, crea un'attività nuova, incolla le istruzioni e scegli la frequenza.
 > 5. Falla girare una volta a mano e controlla il risultato prima di lasciarla andare da sola.
 
 ## I tre errori
 
 > [!errore]
-> **L'attività dipende dal computer.** Quando le attività giravano sul computer funzionavano solo con il computer acceso e l'app aperta, e a me è saltata due volte su quattro in un mese. Oggi girano nel cloud anche a computer spento e quelle create sul computer ci si spostano da sole, quindi controlla nella pagina **Scheduled** che le tue siano passate, e ricorda che un'attività nel cloud usa i connettori e i file salvati nel tuo account Claude, e non le cartelle del computer ([Help Center](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
+> **L'attività dipende dal computer.** Quando le attività giravano sul computer funzionavano solo con il computer acceso e l'app aperta, e a me è saltata due volte su quattro in un mese. Oggi girano nel cloud anche a computer spento e quelle create sul computer ci si spostano da sole, quindi controlla fra le attività programmate che le tue siano passate, e ricorda che un'attività nel cloud usa i connettori e i file salvati nel tuo account Claude, e non le cartelle del computer ([Help Center](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
 
 > [!errore]
 > **La fonte non si raggiunge e il riassunto esce vuoto.** Un riassunto vuoto sembra «oggi non è arrivato niente», quindi l'attività deve scrivere in cima che non è riuscita a leggere la fonte invece di consegnare un risultato vuoto che sembra a posto.
@@ -47,7 +47,7 @@ La skill **attività** ti fa le domande (cosa deve fare, da dove legge, quando, 
 > - Per la prima settimana controlla tutti i risultati, poi solo quando qualcosa non torna.
 
 > [!verifica]
-> - [ ] L'attività è nella pagina Scheduled con la frequenza giusta.
+> - [ ] L'attività è fra quelle programmate, con la frequenza giusta.
 > - [ ] Il primo giro a mano ha prodotto il risultato nel posto previsto.
 > - [ ] Hai provato a staccare la fonte (per esempio togliendo l'accesso a una cartella) e l'attività ha scritto che non riusciva a leggerla.
 > - [ ] Le istruzioni dicono che l'attività non manda, non paga e non cancella niente.

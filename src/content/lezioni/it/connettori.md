@@ -58,7 +58,7 @@ La skill **collega** ti chiede cosa vuoi fare, con quale servizio e se Claude de
 > **Connettori dimenticati.** Ogni connettore acceso è una porta aperta sui tuoi dati, quindi togli quelli che non usi più dalla pagina **Plugin**, con il menu **...** sulla riga del servizio e poi **Rimuovi** (Remove).
 
 > [!approfondimento] Se il servizio non è nella directory
-> Puoi aggiungere un connettore personalizzato dalla pagina **Plugin**, con il menu **Aggiungi** (Add), incollando l'indirizzo del server MCP che ti ha dato il servizio. Sul piano gratuito se ne può aggiungere uno solo, e visto che Anthropic non li controlla conviene usare solo quelli pubblicati da chi gestisce il servizio. Per le cose che stanno sul tuo computer, come un programma installato, servono invece le estensioni dell'app desktop, in **Settings > Desktop app**, alla voce **Extensions** ([Help Center](https://support.claude.com/en/articles/11725091)).
+> Puoi aggiungere un connettore personalizzato dalla pagina **Plugin**, con il menu **Aggiungi** (Add), incollando l'indirizzo del server MCP che ti ha dato il servizio. Sul piano gratuito se ne può aggiungere uno solo, e visto che Anthropic non li controlla conviene usare solo quelli pubblicati da chi gestisce il servizio. Per le cose che stanno sul tuo computer, come un programma installato, servono invece le estensioni dell'app desktop, in **Impostazioni > App desktop** (Settings > Desktop app), alla voce **Extensions** ([Help Center](https://support.claude.com/en/articles/11725091)).
 
 > [!approfondimento] Con un piano a pagamento
 > Su Pro, Max e Ultra puoi dire a Claude di chiederti il permesso prima di usare uno strumento preciso, per esempio quello che manda le mail. L'impostazione si trova fra quelle del connettore, e i passaggi aggiornati sono nell'Help Center ([Help Center](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)).
@@ -74,6 +74,6 @@ La skill **collega** ti chiede cosa vuoi fare, con quale servizio e se Claude de
 
 > [!verifica]
 > - [ ] Hai collegato un servizio dalla pagina **Plugin**, con il filtro **Connettori**.
-> - [ ] Sai accenderlo in una chat da **+** e **Connectors**.
+> - [ ] Sai accenderlo in una chat da **+**, **Plugin** e **Connettori**.
 > - [ ] La prima richiesta era solo di lettura e hai controllato il risultato nel servizio.
 > - [ ] Sai dove si scollega un connettore.

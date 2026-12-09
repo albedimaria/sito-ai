@@ -29,7 +29,7 @@ Il compito si descrive come lo descriveresti a un collega, cioè con il risultat
 
 ## Le cartelle del computer
 
-Nell'app desktop puoi dare a Claude l'accesso a una cartella, e da lì legge, sistema e crea file senza che tu debba caricarli o scaricarli. Le cartelle a cui hai dato accesso le ritrovi in **Settings**, sotto **Trusted folders**.
+Nell'app desktop puoi dare a Claude l'accesso a una cartella, e da lì legge, sistema e crea file senza che tu debba caricarli o scaricarli. Le cartelle a cui hai dato accesso le ritrovi in **Impostazioni** (Settings), sotto **Trusted folders**.
 
 > [!errore]
 > Claude può leggere, modificare e cancellare tutto quello che c'è nella cartella che gli dai, quindi crea una cartella apposta per il lavoro, tieni fuori i documenti con dati personali o finanziari e fai una copia dei file importanti prima di cominciare. Prima di cancellare per sempre un file in una cartella collegata Claude ti chiede il permesso, e tu devi scegliere **Allow**.
@@ -43,7 +43,7 @@ Quando il compito passa da un sito Claude apre le pagine, legge, clicca, scrive 
 | **il browser dell'app desktop** | si apre di fianco al compito, senza niente da installare, e non tocca le tue schede | quando vuoi lasciargli la parte sul web e continuare a lavorare |
 | **Claude in Chrome** | lavora nel tuo Chrome, sulla pagina che hai davanti e con gli account a cui hai già fatto l'accesso | quando il lavoro è su una pagina che stai guardando |
 
-Per scegliere quale usa apri **Settings > Cowork > Preferred browser** ([Help Center](https://support.claude.com/en/articles/16607400)).
+Per scegliere quale usa apri **Impostazioni > Cowork** (Settings > Cowork), alla voce **Preferred browser** ([Help Center](https://support.claude.com/en/articles/16607400)).
 
 > [!procedura]
 > 1. Apri Chrome e cerca **Claude** nel Chrome Web Store, poi premi **Add to Chrome**.
@@ -109,6 +109,6 @@ La skill **compito** trasforma «fammi questa cosa» in un brief pronto da manda
 > [!verifica]
 > - [ ] Hai affidato un compito, scegliendo **Cowork** nella casella o scrivendolo in una chat della versione nuova.
 > - [ ] Hai dato a Claude l'accesso a una cartella fatta apposta, senza documenti sensibili.
-> - [ ] Hai installato Claude in Chrome, oppure hai scelto il browser dell'app in **Settings > Cowork > Preferred browser**.
+> - [ ] Hai installato Claude in Chrome, oppure hai scelto il browser dell'app in **Impostazioni > Cowork**.
 > - [ ] Sai passare da **Auto** a **Manual** e sai quando farlo.
 > - [ ] Il tuo brief dice a Claude di fermarsi prima di inviare, pagare, cancellare o pubblicare.

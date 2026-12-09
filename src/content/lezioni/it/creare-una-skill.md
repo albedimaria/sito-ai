@@ -21,7 +21,7 @@ Nella pagina **Plugin** (Plugins), con il filtro **Skills**, ci sono già le ski
 Per creare le skill Claude usa una sua skill che si chiama skill-creator, che c'è anche sul piano gratuito e che ti fa le domande sul tuo modo di lavorare, scrive il file `SKILL.md` con le istruzioni e mette insieme gli esempi e i file che gli dai, quindi a te resta da spiegare il lavoro come lo spiegheresti a una persona brava che non l'ha mai fatto.
 
 > [!procedura]
-> 1. Controlla in **Settings > Capabilities** che sia attiva l'opzione **Code execution and file creation** (nelle impostazioni nuove si chiama **Create and edit files**).
+> 1. Controlla in **Impostazioni > Funzionalità** (Settings > Capabilities) che sia accesa **Creazione e modifica di file** (Create and edit files).
 > 2. Apri una chat nuova, carica due esempi di risultato che ti andava bene e incolla il prompt qui sotto, completato.
 > 3. Rispondi alle domande di Claude, e quando ha finito salva la skill che ti prepara.
 > 4. Se ti dà un file zip, caricalo dalla pagina **Plugin** con **Aggiungi** (Add) e **Carica plugin** (Upload plugin).

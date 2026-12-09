@@ -28,7 +28,7 @@ In pratica, quando una risposta finisce in qualcosa che mandi, pubblichi o usi p
 
 ## I tuoi dati
 
-Sui piani Free, Pro e Max sei tu a decidere se le tue chat servono ad allenare i modelli di Anthropic, dall'impostazione **Help improve our AI models** in **Settings > Privacy**, e le chat in incognito non vengono usate in nessun caso. Una chat cancellata sparisce subito dalla cronologia e dai server entro 30 giorni ([Privacy Center](https://privacy.claude.com/en/articles/10023548)).
+Sui piani Free, Pro e Max sei tu a decidere se le tue chat servono ad allenare i modelli di Anthropic, dall'impostazione **Contribuisci a migliorare i nostri modelli di IA** (Help improve our AI models) in **Impostazioni > Privacy**, e le chat in incognito non vengono usate in nessun caso. Una chat cancellata sparisce subito dalla cronologia e dai server entro 30 giorni ([Privacy Center](https://privacy.claude.com/en/articles/10023548)).
 
 Anche con l'impostazione spenta, in una chat non vanno mai password, codici, numeri di carte o di documenti, dati sanitari e dati di altre persone che non servono al lavoro. Io per esempio nelle istruzioni del progetto di questo sito ho scritto una regola fissa, cioè che nei file e nei commit non entra mai il nome di uno studente, così Claude la segue senza che io debba ricordarglielo.
 

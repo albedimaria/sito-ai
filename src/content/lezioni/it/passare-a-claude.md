@@ -55,7 +55,7 @@ Se preferisci scriverlo a mano, questo è il modello:
 
 ## Dove metterlo
 
-**Nella memoria di Claude.** Claude ha un import ufficiale della memoria, su tutti i piani: apri **Settings > Your Claude**, oppure **Settings > Memory** se hai le impostazioni vecchie, premi **Start import** e lì incolli il file. Claude lo divide in voci che puoi rivedere una per una. La funzione è ancora segnata come sperimentale e tiene soprattutto le informazioni di lavoro ([Help Center](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)).
+**Nella memoria di Claude.** Claude ha un import ufficiale della memoria, su tutti i piani: apri **Impostazioni > Il tuo Claude** (Settings > Your Claude), alla voce **Importa memoria da altri provider AI** premi **Importa** e incolli il file. Claude lo divide in voci che puoi rivedere una per una. La funzione è ancora segnata come sperimentale e tiene soprattutto le informazioni di lavoro ([Help Center](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)).
 
 **In un progetto.** Ogni GPT o Gem che usavi diventa un progetto di Claude: le sue istruzioni vanno nelle istruzioni del progetto e i suoi file tra i file del progetto. Per le conversazioni importanti chiedi all'AI di prima di riassumerle, una per una, e carica i riassunti nel progetto giusto. Come si costruisce un progetto è nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/).
 

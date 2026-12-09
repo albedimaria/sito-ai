@@ -14,7 +14,7 @@ Un artifact è quello che Claude costruisce per te quando il risultato va messo 
 
 ## Prima di cominciare
 
-Gli artifacts funzionano solo se è accesa l'opzione che permette a Claude di creare file. Su claude.ai apri **Settings > Capabilities** e controlla che **Create and edit files** sia acceso.
+Gli artifacts funzionano solo se è accesa l'opzione che permette a Claude di creare file. Su claude.ai apri **Impostazioni > Funzionalità** (Settings > Capabilities) e controlla che **Creazione e modifica di file** (Create and edit files) sia accesa.
 
 ## I tre modelli del piano gratuito
 
@@ -24,7 +24,7 @@ Gli artifacts funzionano solo se è accesa l'opzione che permette a Claude di cr
 | **Slides** | una presentazione | PowerPoint, PDF, Google Slides |
 | **Design** | una pagina o un volantino da guardare | PDF, PowerPoint, HTML, zip |
 
-Per crearne uno premi **Output** nella casella del messaggio e scegli il modello, oppure chiedi a Claude in una chat qualsiasi e lui crea l'artifact da solo quando il risultato è lungo e fatto per essere riusato. Tutti gli artifacts finiscono nella scheda **Artifacts**, su claude.ai/artifacts, anche quelli fatti dall'app sul telefono.
+Per crearne uno apri **Libreria** (Library) nel menu a sinistra, premi **Nuovo** (New) e scegli il tipo, per esempio **Documenti** o **Presentazioni**, oppure chiedi a Claude in una chat qualsiasi e lui crea l'artifact da solo quando il risultato è lungo e fatto per essere riusato. Tutti gli artifacts finiscono nella **Libreria**, scheda **Artefatti** (Artifacts), su claude.ai/artifacts, anche quelli fatti dall'app sul telefono.
 
 Per le presentazioni c'è già la lezione Le slide con Claude, con una skill apposta, mentre qui si parte da tutto il resto.
 
@@ -40,15 +40,15 @@ Puoi chiedere le modifiche a Claude nella chat, oppure in un documento selezioni
 Un artifact nasce privato, quindi lo vedi solo tu finché non decidi di mandarlo.
 
 > [!procedura]
-> 1. Apri l'artifact e premi **Share**.
-> 2. Sotto **Who has access** scegli **Anyone with the link**.
+> 1. Apri l'artifact e premi **Condividi** (Share).
+> 2. Apri il menu **Solo tu** (Only you) e scegli **Chiunque abbia il link** (Anyone with the link).
 > 3. Copia il link e mandalo.
-> 4. Per toglierlo a tutti torni su **Share** e scegli **Only you**.
+> 4. Per toglierlo a tutti torni su **Condividi** e scegli **Solo persone invitate**.
 
 Dallo stesso menu puoi scegliere cosa può fare chi lo riceve, cioè solo guardare e commentare con **Viewer**, commentare e scaricare i file con **Commenter** oppure modificare con **Editor**. In beta c'è anche l'invito per email, fino a cinquanta persone per artifact, ma chi viene invitato deve avere un account Claude con quell'indirizzo.
 
 > [!errore]
-> Un documento condiviso con il link si apre solo a chi ha fatto l'accesso a un account Claude. Se lo mandi a un cliente che non usa Claude, esportalo in PDF con **Export** e manda il file.
+> Un documento condiviso con il link si apre solo a chi ha fatto l'accesso a un account Claude. Se lo mandi a un cliente che non usa Claude, esportalo in PDF con **Esporta** (Export), in fondo al pannello **Condividi**, e manda il file.
 
 Le impostazioni di condivisione si cambiano solo dal sito o dall'app per computer, perché l'app sul telefono non le ha.
 
@@ -69,7 +69,7 @@ La skill **pagina** ti chiede chi riceverà l'artifact, cosa deve fare dopo aver
 > 4. Controlla l'artifact, chiedi le modifiche e poi condividilo o esportalo.
 
 > [!approfondimento] Con un piano a pagamento
-> Da Pro in su ci sono altri modelli: **Data** per i grafici e le dashboard, e in beta **Sheets** per i fogli di calcolo e **Whiteboards** per le lavagne. Un artifact può anche salvare dati, fino a 100 MB, per esempio le risposte a un modulo o una lista che più persone aggiornano, e può collegarsi alle tue app, come Google Calendar, Asana o Slack, dove ognuno usa i propri collegamenti. Infine un artifact può usare Claude al suo interno, senza nessuna chiave da configurare, e chi lo usa consuma i limiti del proprio piano, non del tuo ([Help Center](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)).
+> Da Pro in su ci sono altri modelli: **Data** per i grafici e le dashboard, e in beta **Foglio di calcolo** (Sheets) e **Whiteboards** per le lavagne. Un artifact può anche salvare dati, fino a 100 MB, per esempio le risposte a un modulo o una lista che più persone aggiornano, e può collegarsi alle tue app, come Google Calendar, Asana o Slack, dove ognuno usa i propri collegamenti. Infine un artifact può usare Claude al suo interno, senza nessuna chiave da configurare, e chi lo usa consuma i limiti del proprio piano, non del tuo ([Help Center](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)).
 
 > [!approfondimento] Se lavori in un'azienda con Team o Enterprise
 > Su Team ed Enterprise puoi condividere l'artifact solo con le persone che inviti o con tutta l'azienda, e il link aperto a chiunque funziona solo se l'amministratore ha acceso **External sharing**. C'è anche il modello **Motion**, in beta, per le animazioni da esportare in video MP4.
@@ -84,7 +84,7 @@ La skill **pagina** ti chiede chi riceverà l'artifact, cosa deve fare dopo aver
 > - Condividila con il link o esportala in PDF, e mandala.
 
 > [!verifica]
-> - [ ] **Create and edit files** è acceso.
-> - [ ] Hai creato un artifact con **Output** o con la skill pagina.
-> - [ ] L'hai condiviso con **Anyone with the link** e aperto il link per controllare che si veda, oppure l'hai esportato in PDF.
-> - [ ] Sai tornare a **Only you** per toglierlo.
+> - [ ] **Creazione e modifica di file** è accesa.
+> - [ ] Hai creato un artifact da **Libreria > Nuovo** o con la skill pagina.
+> - [ ] L'hai condiviso con **Chiunque abbia il link** e aperto il link per controllare che si veda, oppure l'hai esportato in PDF.
+> - [ ] Sai tornare a **Solo persone invitate** per toglierlo.

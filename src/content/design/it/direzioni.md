@@ -17,7 +17,7 @@ Due direzioni che cambiano solo il colore sono la stessa direzione. Devono cambi
 
 ## Claude Design
 
-Le direzioni si vedono meglio in **Claude Design**, che affianca la chat a una tela dove Claude disegna la pagina, e dove puoi commentare un punto preciso o spostare gli elementi a mano. È disponibile su tutti i piani, anche il gratuito: si apre chiedendo un design in una chat, oppure da **Output > Design** sotto la casella di scrittura ([Help Center](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)).
+Le direzioni si vedono meglio in **Claude Design**, che affianca la chat a una tela dove Claude disegna la pagina, e dove puoi commentare un punto preciso o spostare gli elementi a mano. È disponibile su tutti i piani, anche il gratuito: si apre chiedendo un design in una chat, oppure da **Design** nel menu a sinistra ([Help Center](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)).
 
 ## La skill direzioni
 

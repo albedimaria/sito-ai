@@ -27,7 +27,7 @@ Per una mail o un post basta rileggere, mentre per un lavoro che ha una risposta
 
 > [!procedura]
 > 1. Finito il lavoro nella prima chat, chiedile il **brief cieco** con il primo prompt qui sotto: il compito e le fonti, senza il risultato.
-> 2. Apri una chat nuova, fuori dal progetto se fra i file del progetto c'è già il risultato, e prima del primo messaggio spegni **Memory** dal menu **+** della chat, così non porta niente dalla prima.
+> 2. Apri una chat nuova, fuori dal progetto se fra i file del progetto c'è già il risultato, e prima del primo messaggio spegni **Memoria** (Memory) dal menu **+** della chat, così non porta niente dalla prima.
 > 3. Incolla il brief e allega le stesse fonti, poi lascia che rifaccia il lavoro.
 > 4. Solo quando ha finito, incolla il risultato della prima chat con il secondo prompt e fatti dire dove i due non coincidono e chi ha ragione.
 

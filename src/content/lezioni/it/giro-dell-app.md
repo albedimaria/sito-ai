@@ -25,6 +25,8 @@ Screenshot del 06/12/2026.
 5. **Il modello**, con accanto l'impegno, che apre il menu dei modelli.
 6. **Progetto** (Project), per aprire la chat dentro un progetto.
 7. **Il menu a sinistra**: **Nuovo** (New chat) apre una chat nuova, **Cerca** (Search) cerca fra le chat, poi **Progetti** (Projects), **Artefatti** (Artifacts) e, a seconda del piano, altre voci come **Pianificate** (Scheduled), **Design** e **Plugin** (Plugins).
+
+Il menu a sinistra sta cambiando: su alcuni account, dal 09/12/2026, al posto di **Artefatti** e **Pianificate** c'è **Libreria** (Library), con le schede **Artefatti**, **Chat** e **Programmate**, e una voce nuova, **Esplora**, in beta.
 8. **La cronologia**, cioè le chat recenti, divise per data.
 9. **Il tuo account**, con il piano accanto al nome, che apre il menu delle impostazioni.
 

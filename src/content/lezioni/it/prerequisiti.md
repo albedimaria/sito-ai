@@ -49,7 +49,7 @@ Se non sei sicuro dei modelli disponibili oggi, dimmelo e ti scrivo io quelli ch
 > [!approfondimento] Con un piano a pagamento
 > Le skill funzionano anche sul piano gratuito, ma le interviste delle skill richiedono parecchi messaggi e sul gratuito il limite arriva presto, quindi per seguire tutto il percorso conviene un piano a pagamento.
 >
-> I piani a pagamento hanno anche più modelli, compresi i più potenti, che si trovano sotto **More models**. I modelli più grandi e gli effort più alti consumano il limite di utilizzo più in fretta, quindi conviene tenerli per i lavori che ne hanno bisogno.
+> I piani a pagamento hanno anche più modelli, compresi i più potenti, che si trovano sotto **Altri modelli** (More models). I modelli più grandi e gli effort più alti consumano il limite di utilizzo più in fretta, quindi conviene tenerli per i lavori che ne hanno bisogno.
 
 ## Facoltativo: ui-ux-pro-max
 

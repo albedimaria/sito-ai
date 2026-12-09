@@ -41,8 +41,8 @@ La skill **istruzioni** ti fa le domande sul lavoro e ti consegna tre testi: le 
 > 1. Scarica [istruzioni.zip](/scarica/istruzioni.zip) e caricalo come nella lezione Prima di iniziare.
 > 2. In una chat nuova carica `chi-sono.md` e scrivi: «Usa la skill istruzioni: voglio preparare un progetto per [il tuo lavoro]».
 > 3. Rispondi alle domande e conferma il riassunto.
-> 4. Su claude.ai apri **Projects**, poi **+ New Project**, e dagli un nome.
-> 5. Premi **Set project instructions**, incolla le istruzioni e salva.
+> 4. Su claude.ai apri **Progetti** (Projects), poi **Nuovo progetto** (New project), e dagli un nome.
+> 5. Nella pagina del progetto, accanto a **Istruzioni** (Instructions), premi **Modifica**, incolla le istruzioni e salva.
 > 6. Carica `stato.md` e il materiale tra i file del progetto, con il **+** sulla destra.
 > 7. Apri una chat per ogni parte dell'elenco, incollando il primo messaggio che ti ha dato la skill.
 
@@ -50,13 +50,13 @@ Il piano gratuito permette fino a cinque progetti, che bastano per cominciare.
 
 ## La memoria nei progetti
 
-Ogni progetto ha una memoria sua, separata da quella degli altri progetti, e Claude ci aggiunge quello che ricorda di te dalle chat fuori dai progetti. Se un lavoro deve restare isolato, per esempio quello di un cliente, nella pagina del progetto spegni **Use account memory** sotto **Memory**. Per una chat che non deve finire nella memoria, prima del primo messaggio spegni **Memory** dal menu **+** della chat.
+Ogni progetto ha una memoria sua, separata da quella degli altri progetti, e Claude ci aggiunge quello che ricorda di te dalle chat fuori dai progetti. Se un lavoro deve restare isolato, per esempio quello di un cliente, nella pagina del progetto apri **Memoria** (Memory) con **Visualizza** e spegni **Usa la memoria dell'account** (Use account memory). Per una chat che non deve finire nella memoria, prima del primo messaggio spegni **Memoria** dal menu **+** della chat.
 
 > [!approfondimento] Con un piano a pagamento
 > Su Pro, Max e Ultra quando i file di un progetto si avvicinano al limite di quello che Claude può leggere in una volta, Claude passa da solo a una modalità di ricerca nei file e la capacità del progetto cresce fino a dieci volte.
 
 > [!approfondimento] Se hai la versione nuova dei progetti
-> Su Pro, Max e Ultra sta arrivando a scaglioni una versione nuova dei progetti, in beta: il progetto diventa una conversazione che coordina, tu descrivi il lavoro e Claude lo divide da solo in più thread che lavorano in parallelo nel cloud, anche a computer chiuso. È il metodo di questa lezione fatto da Claude, con il file di stato e le chat separate gestiti in automatico. Si apre da **Projects** nella scheda Code dell'app desktop o su claude.ai/code, con **New project** e l'interruttore **Project coordinator** acceso, e le istruzioni stanno in **Project settings > Memory > Project instructions**. I thread in parallelo consumano il piano più in fretta, e per ora i progetti nuovi non si possono condividere ([Help Center](https://support.claude.com/en/articles/9517075-what-are-projects), [documentazione](https://code.claude.com/docs/en/claude-projects)).
+> Su Pro, Max e Ultra sta arrivando a scaglioni una versione nuova dei progetti, in beta: il progetto diventa una conversazione che coordina, tu descrivi il lavoro e Claude lo divide da solo in più thread che lavorano in parallelo nel cloud, anche a computer chiuso. È il metodo di questa lezione fatto da Claude, con il file di stato e le chat separate gestiti in automatico. Su claude.ai la trovi nella pagina del progetto, nel riquadro **Lascia che Claude coordini questo progetto** con il pulsante **Inizia**; nella scheda Code dell'app desktop si apre da **Projects** con l'interruttore **Project coordinator**. I thread in parallelo consumano il piano più in fretta, e per ora i progetti nuovi non si possono condividere ([Help Center](https://support.claude.com/en/articles/9517075-what-are-projects), [documentazione](https://code.claude.com/docs/en/claude-projects)).
 
 > [!esercizio]
 > Scegli un lavoro che ti porterà via più di qualche giorno, come un cliente, un esame o un trasloco, e aprigli un progetto con la skill istruzioni.
