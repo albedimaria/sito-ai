@@ -21,12 +21,14 @@ Un connettore è il collegamento fra Claude e un servizio, e funziona con MCP, c
 ## Collegare un servizio
 
 > [!procedura]
-> 1. Su claude.ai o nell'app apri **Customize > Connectors**.
-> 2. Premi **+** accanto a **Connectors** e cerca il servizio, per esempio Gmail.
-> 3. Leggi cosa può fare e premi **Connect**.
+> 1. Apri **Plugin** (Plugins) dal menu a sinistra, oppure vai su claude.ai/plugins, e scegli il filtro **Connettori**.
+> 2. Cerca il servizio, per esempio Gmail, fra **Più utilizzati** o con la casella **Cerca**.
+> 3. Leggi cosa può fare e premi il **+** sulla sua riga.
 > 4. Fai l'accesso con l'account del servizio e concedi i permessi.
 
-Per usarlo in una chat premi **+** in basso a sinistra, passa su **Connectors** e accendi l'interruttore del servizio, poi scrivi la richiesta, per esempio «trova le mail di questa settimana su [argomento] e fammi un riepilogo», e Claude usa il connettore quando serve senza che tu debba nominarlo.
+Un connettore che hai già aggiunto ma è spento lo trovi in **Impostazioni > Plugin**, sotto **Non attivi**, con il pulsante **Collega**.
+
+Per usarlo in una chat premi **+** in basso a sinistra, passa su **Plugin** e accendi l'interruttore del servizio, poi scrivi la richiesta, per esempio «trova le mail di questa settimana su [argomento] e fammi un riepilogo», e Claude usa il connettore quando serve senza che tu debba nominarlo.
 
 Claude vede quello che vede il tuo account nel servizio e niente di più, quindi se un file o una cartella non li puoi aprire tu non li apre neanche lui.
 
@@ -71,7 +73,7 @@ La skill **collega** ti chiede cosa vuoi fare, con quale servizio e se Claude de
 > - Dopo una settimana scollega quello che non hai usato.
 
 > [!verifica]
-> - [ ] Hai collegato un servizio da **Customize > Connectors**.
+> - [ ] Hai collegato un servizio dalla pagina **Plugin**, con il filtro **Connettori**.
 > - [ ] Sai accenderlo in una chat da **+** e **Connectors**.
 > - [ ] La prima richiesta era solo di lettura e hai controllato il risultato nel servizio.
 > - [ ] Sai dove si scollega un connettore.

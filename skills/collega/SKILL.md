@@ -17,7 +17,7 @@ Fai una domanda per messaggio, ognuna con una tua proposta di risposta. Se la pe
 
 ## 2. Il connettore
 
-1. Cerca se il servizio ha un connettore nella directory ufficiale. Dai i passi: **Customize > Connectors**, poi **+** accanto a **Connectors**, poi il servizio, poi **Connect** e l'accesso con l'account del servizio.
+1. Cerca se il servizio ha un connettore nella directory ufficiale. Dai i passi: **Plugin** nel menu a sinistra (o claude.ai/plugins), filtro **Connettori**, il **+** sulla riga del servizio, poi l'accesso con l'account del servizio.
 2. Se il connettore ufficiale non c'è, dillo chiaramente. Spiega che esistono i connettori personalizzati (MCP), che Anthropic non controlla, e che si aggiungono solo se vengono da chi gestisce il servizio o da un'organizzazione di cui la persona si fida. Sul piano gratuito se ne può aggiungere uno solo.
 3. Se il servizio sta sul computer e non online, come una cartella o un programma installato, spiega che serve un'estensione dell'app desktop e non un connettore web.
 
