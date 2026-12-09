@@ -15,11 +15,9 @@ In italiano (ricerca del 06/12/2026, sui risultati di ricerca, senza aprire le p
 Udemy, Datazen e Codefinity sono a pagamento o vendono un corso. La scaletta è quella di Claude 101 per tutti. Nessuno lega le lezioni a progetti veri di chi insegna, e nessuno ha un giro dell'app con le immagini annotate. Claude 101 ufficiale non esiste in italiano.
 
 ## In corso
-- **Il giro dell'app**: la chat Lezioni chiede ad Alberto da quale account fare gli screenshot.
 
 ## Coda
 
-1b. **Revisione dei nomi dell'app in tutte le lezioni** (subito dopo il giro, prima della voce 2). L'interfaccia di claude.ai è in italiano e le lezioni citano i menu in inglese. Forma: nome italiano in grassetto con l'inglese tra parentesi la prima volta in ogni lezione, poi solo l'italiano. Fonte unica: la tabella dei nomi del giro (italiano, inglese, dove si trova, piano), salvata nel repo per la revisione e per le versioni ES/EN.
 
 ### Dal vault di Alberto (06/12/2026)
 
