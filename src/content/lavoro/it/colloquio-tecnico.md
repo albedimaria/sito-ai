@@ -20,7 +20,7 @@ Se il ruolo chiede un linguaggio che non usi tutti i giorni, la preparazione fun
 Nella parte di ragionamento la domanda tipica è «per questo problema, con questo vincolo, cosa useresti?», e la risposta buona dice la soluzione, il vincolo che la fa scegliere e quando invece sceglieresti altro. Per prepararla, Claude ricava dall'annuncio i problemi tipici del ruolo e per ognuno scrive le due o tre soluzioni possibili, con i vincoli che fanno scegliere l'una o l'altra. La parte che rende di più è quando la soluzione semplice batte quella di moda: per correggere l'equalizzazione di un suono in tempo reale, per esempio, conviene una rete piccola che stima i parametri e lascia il lavoro a un filtro classico, invece di una rete grande che rigenera tutto l'audio.
 
 > [!procedura]
-> 1. Scarica [tecnico.zip](/scarica/tecnico.zip) e caricalo come nella lezione [Scrivere con il tuo stile](/it/usi/scrivere-con-il-tuo-stile/), da **Personalizza > Competenze** (Customize > Skills).
+> 1. Scarica [tecnico.zip](/scarica/tecnico.zip) e caricalo come nella lezione [Scrivere con il tuo stile](/it/usi/scrivere-con-il-tuo-stile/), dalla pagina **Plugin** (Plugins) con **Aggiungi** (Add) e **Carica plugin** (Upload plugin).
 > 2. In una chat del progetto «Candidature» incolla l'annuncio e scrivi «Usa la skill tecnico: ho un colloquio il [giorno]».
 > 3. Conferma cosa chiede il ruolo e di' cosa sai già.
 > 4. Se serve, fai i giri di esercizi sul linguaggio, uno per chat, salvando il registro.
