@@ -9,7 +9,7 @@ serve: la lezione Le reference, con NOTES.md pronto
 stato: pubblicato
 ---
 
-Una proposta sola si accetta o si rifiuta, e spesso la si accetta perché non si sa cosa chiedere di diverso, mentre con due o tre direzioni diverse fra loro sulla stessa pagina capisci in pochi minuti cosa ti piace, e solo dopo Claude scrive il codice del sito.
+Una proposta sola si accetta o si rifiuta, e spesso la si accetta perché non si sa cosa chiedere di diverso, mentre con due o tre direzioni diverse fra loro sulla stessa pagina capisci cosa ti piace, e solo dopo Claude scrive il codice del sito.
 
 ## Diverse, non varianti
 

@@ -24,7 +24,7 @@ Claude è utile proprio perché risponde con sicurezza e fa le cose al posto tuo
 
 Claude a volte scrive cose sbagliate che sembrano giuste, come una citazione che nessuno ha mai detto, un numero preciso senza una fonte o una notizia vecchia presentata come attuale, e lo fa con lo stesso tono delle risposte corrette. Anthropic lo dice chiaramente nel suo Help Center, dove consiglia di non usare Claude come unica fonte e di controllare le fonti citate quando cerca sul web ([Help Center](https://support.claude.com/en/articles/8525154)).
 
-In pratica, quando una risposta finisce in qualcosa che mandi, pubblichi o usi per decidere, apri la fonte originale e controlla che dica quello che Claude riporta. Se non sei sicuro che Claude sappia una cosa aggiornata, come un prezzo, un limite o il nome di un menu, chiedigli esplicitamente di fare una ricerca online prima di rispondere.
+Quando una risposta finisce in qualcosa che mandi, pubblichi o usi per decidere, apri la fonte originale e controlla che dica quello che Claude riporta. Se non sei sicuro che Claude sappia una cosa aggiornata, come un prezzo, un limite o il nome di un menu, chiedigli esplicitamente di fare una ricerca online prima di rispondere.
 
 ## I tuoi dati
 

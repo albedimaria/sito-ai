@@ -2,7 +2,7 @@
 # BOZZA (5/12/2026): i primi tre paragrafi sono il testo di «Lo scopo del corso» della home;
 # le tre sezioni sono scritte dalle indicazioni di Alberto del 05/12, da rileggere.
 titolo: Lezione zero
-descrizione: Qui impari a scrivere a Claude nel modo corretto e a sfruttare tutte le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole.
+descrizione: Qui impari a chiedere a Claude quello che ti serve e a usare le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole.
 lingua: it
 gradino: chiedere
 ordine: 0
@@ -11,7 +11,7 @@ panoramica: true
 stato: pubblicato
 ---
 
-Qui impari a scrivere a Claude nel modo corretto e a sfruttare tutte le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole, e soprattutto a capire che molte delle cose che fai a mano ogni giorno si possono automatizzare.
+Qui impari a chiedere a Claude quello che ti serve e a usare le sue funzioni, dalle chat ai progetti fino alle attività che lavorano da sole, e soprattutto a vedere quali delle cose che fai a mano ogni giorno può fare lui.
 
 Le lezioni sono piene di piccole accortezze, come farti consigliare da Claude il modello da usare, e si aggiornano quando escono funzioni nuove.
 

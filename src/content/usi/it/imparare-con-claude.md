@@ -13,7 +13,7 @@ Se chiedi a Claude di spiegarti una cosa ti dà una spiegazione buona e completa
 
 ## Come lavora un buon tutor
 
-Un tutor misura prima cosa sai, poi spiega un concetto per volta con un esempio, ti fa fare esercizi brevi uno dopo l'altro, e quando sbagli ti dà un indizio invece della risposta. La cosa che fa la differenza è il registro degli errori che tornano: chi arriva da un'altra lingua o da un altro linguaggio porta con sé le abitudini di prima, che diventano sempre gli stessi errori, e sapere quali sono ti fa ripartire da lì nella sessione dopo invece che da capo.
+Un tutor misura prima cosa sai, poi spiega un concetto con un esempio, ti fa fare esercizi brevi uno dopo l'altro, e quando sbagli ti dà un indizio invece della risposta. Il pezzo più utile è il registro degli errori che tornano: chi arriva da un'altra lingua o da un altro linguaggio porta con sé le abitudini di prima, che diventano sempre gli stessi errori, e sapere quali sono ti fa ripartire da lì nella sessione dopo invece che da capo.
 
 ## La skill tutor
 

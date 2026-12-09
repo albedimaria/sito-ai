@@ -18,7 +18,7 @@ Le cose che cambiano di più la risposta sono tre: a chi serve il risultato e pe
 
 ## Farsi fare le domande
 
-Quando non sai bene cosa ti serve, o la richiesta è lunga, la mossa che rende di più è chiedere a Claude di farti le domande prima di rispondere, una per messaggio, ognuna con una sua proposta: tu rispondi «sì», «va bene così» o correggi, e in pochi minuti lui ha il contesto che ti sarebbe costato una pagina da scrivere.
+Quando non sai bene cosa ti serve, o la richiesta è lunga, la mossa che rende di più è chiedere a Claude di farti le domande prima di rispondere, una per messaggio, ognuna con una sua proposta: tu rispondi «sì», «va bene così» o correggi, e lui ha il contesto che ti sarebbe costato una pagina da scrivere.
 
 ```text
 Mi serve [cosa], per [chi e per cosa].

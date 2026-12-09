@@ -9,7 +9,7 @@ serve: una pagina pronta e la lezione Il giro con lo screenshot
 stato: pubblicato
 ---
 
-Il giudizio su una pagina ha due parti che conviene tenere separate, cioè il gusto, che non si misura e resta tuo, e la conformità, che si misura, come un testo che non si legge, un pulsante troppo piccolo per il dito o una pagina che sul telefono scorre di lato, difetti che chi ha costruito la pagina smette di vedere e che un controllo trova in pochi minuti.
+Il giudizio su una pagina ha due parti che conviene tenere separate, cioè il gusto, che non si misura e resta tuo, e la conformità, che si misura, come un testo che non si legge, un pulsante troppo piccolo per il dito o una pagina che sul telefono scorre di lato, difetti che chi ha costruito la pagina smette di vedere e che un controllo trova.
 
 ## Cosa si misura
 

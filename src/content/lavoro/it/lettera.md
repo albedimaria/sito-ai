@@ -24,7 +24,7 @@ Molte candidature rapide chiedono solo il CV, e una lettera non richiesta non ag
 
 ## Com'è fatta
 
-In apertura c'è il motivo per cui vuoi quel posto, scritto per quel posto, che è la parte che Claude non può inventare e che fa la differenza. Poi una prova per ognuno dei requisiti principali, raccontata in una frase con quello che hai fatto, poi un dettaglio personale vicino al ruolo se c'è, la disponibilità e una chiusura sobria, in meno di una pagina.
+In apertura c'è il motivo per cui vuoi quel posto, scritto per quel posto, che è la parte che Claude non può inventare. Poi una prova per ognuno dei requisiti principali, raccontata in una frase con quello che hai fatto, poi un dettaglio personale vicino al ruolo se c'è, la disponibilità e una chiusura sobria, in meno di una pagina.
 
 > [!errore]
 > **L'annuncio ripetuto.** Se la lettera dice «lavoro anche con» seguito dai requisiti dell'annuncio, sembra che tu abbia preso la loro lista e messo un sì accanto a ogni voce, quindi le parole dell'annuncio si usano solo dentro una prova, quando descrivono una cosa che hai fatto.

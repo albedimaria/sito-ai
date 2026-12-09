@@ -10,7 +10,7 @@ serve: le lezioni sui connettori e Una skill per il lavoro che rifai sempre ugua
 stato: pubblicato
 ---
 
-Online si trovano raccolte di skill pronte e connettori per quasi ogni servizio, e installarli costa un minuto, ma una skill (nell'app le trovi nella pagina **Plugin**) è un insieme di istruzioni e a volte di programmi che Claude segue come se gliele avessi scritte tu, e un connettore dà a Claude la possibilità di leggere e modificare i dati di un servizio a tuo nome. Per questo Anthropic, nell'Help Center, chiede di installare skill solo da fonti attendibili e di collegare solo server di chi conosci, e i controlli di questa lezione servono a decidere in pochi minuti se una cosa trovata online entra o resta fuori.
+Online si trovano raccolte di skill pronte e connettori per quasi ogni servizio, e installarli costa un minuto, ma una skill (nell'app le trovi nella pagina **Plugin**) è un insieme di istruzioni e a volte di programmi che Claude segue come se gliele avessi scritte tu, e un connettore dà a Claude la possibilità di leggere e modificare i dati di un servizio a tuo nome. Per questo Anthropic, nell'Help Center, chiede di installare skill solo da fonti attendibili e di collegare solo server di chi conosci, e i controlli di questa lezione servono a decidere se una cosa trovata online entra o resta fuori.
 
 ## Cosa dice Anthropic
 
