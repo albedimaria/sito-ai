@@ -23,8 +23,8 @@ Un connettore è il collegamento fra Claude e un servizio, e funziona con MCP, c
 > [!procedura]
 > 1. Apri **Plugin** (Plugins) dal menu a sinistra, oppure vai su claude.ai/plugins, e scegli il filtro **Connettori**.
 > 2. Cerca il servizio, per esempio Gmail, fra **Più utilizzati** o con la casella **Cerca**.
-> 3. Leggi cosa può fare e premi il **+** sulla sua riga.
-> 4. Fai l'accesso con l'account del servizio e concedi i permessi.
+> 3. Apri la sua pagina, leggi cosa può fare e a quali indirizzi può mandare dati, e premi **Aggiungi** (Add).
+> 4. Nel riquadro **Connettori** della stessa pagina premi **Collega** (Connect), fai l'accesso con l'account del servizio e concedi i permessi.
 
 Un connettore che hai già aggiunto ma è spento lo trovi in **Impostazioni > Plugin**, sotto **Non attivi**, con il pulsante **Collega**.
 
@@ -55,13 +55,13 @@ La skill **collega** ti chiede cosa vuoi fare, con quale servizio e se Claude de
 > **Un account di lavoro che non si collega.** Con un account di lavoro o della scuola il collegamento può fermarsi finché l'amministratore non dà il permesso, e in quel caso la strada è chiederlo a chi gestisce gli account, oppure usare un account personale per le cose personali.
 
 > [!errore]
-> **Connettori dimenticati.** Ogni connettore acceso è una porta aperta sui tuoi dati, quindi scollega quelli che non usi più da **Customize > Connectors**, aprendo il servizio e premendo **Disconnect**.
+> **Connettori dimenticati.** Ogni connettore acceso è una porta aperta sui tuoi dati, quindi togli quelli che non usi più dalla pagina **Plugin**, con il menu **...** sulla riga del servizio e poi **Rimuovi** (Remove).
 
 > [!approfondimento] Se il servizio non è nella directory
-> Puoi aggiungere un connettore personalizzato da **Customize > Connectors**, premendo **Add**, poi **Custom** e **Web**, e incollando l'indirizzo del server MCP che ti ha dato il servizio. Sul piano gratuito se ne può aggiungere uno solo, e visto che Anthropic non li controlla conviene usare solo quelli pubblicati da chi gestisce il servizio. Per le cose che stanno sul tuo computer, come un programma installato, servono invece le estensioni dell'app desktop, in **Settings > Desktop app**, alla voce **Extensions** ([Help Center](https://support.claude.com/en/articles/11725091)).
+> Puoi aggiungere un connettore personalizzato dalla pagina **Plugin**, con il menu **Aggiungi** (Add), incollando l'indirizzo del server MCP che ti ha dato il servizio. Sul piano gratuito se ne può aggiungere uno solo, e visto che Anthropic non li controlla conviene usare solo quelli pubblicati da chi gestisce il servizio. Per le cose che stanno sul tuo computer, come un programma installato, servono invece le estensioni dell'app desktop, in **Settings > Desktop app**, alla voce **Extensions** ([Help Center](https://support.claude.com/en/articles/11725091)).
 
 > [!approfondimento] Con un piano a pagamento
-> Su Pro, Max e Ultra puoi dire a Claude di chiederti il permesso prima di usare uno strumento preciso, per esempio quello che manda le mail. Apri **Customize > Connectors**, scegli il servizio, apri la scheda **Permissions** e sulla riga dello strumento scegli **Always ask** ([Help Center](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)).
+> Su Pro, Max e Ultra puoi dire a Claude di chiederti il permesso prima di usare uno strumento preciso, per esempio quello che manda le mail. L'impostazione si trova fra quelle del connettore, e i passaggi aggiornati sono nell'Help Center ([Help Center](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)).
 
 > [!approfondimento] Se lavori in un'azienda con Team o Enterprise
 > L'amministratore decide quali connettori sono disponibili e può permettere a un connettore di leggere ma non di scrivere, per esempio cercare nella posta senza poter mandare mail. Se un connettore non c'è, dalla sua pagina nella directory puoi premere **Request** per chiederlo.

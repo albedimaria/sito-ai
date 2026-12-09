@@ -17,7 +17,7 @@ Fai una domanda per messaggio, ognuna con una tua proposta di risposta. Se la pe
 
 ## 2. Il connettore
 
-1. Cerca se il servizio ha un connettore nella directory ufficiale. Dai i passi: **Plugin** nel menu a sinistra (o claude.ai/plugins), filtro **Connettori**, il **+** sulla riga del servizio, poi l'accesso con l'account del servizio.
+1. Cerca se il servizio ha un connettore nella directory ufficiale. Dai i passi: **Plugin** nel menu a sinistra (o claude.ai/plugins), filtro **Connettori**, la pagina del servizio, **Aggiungi**, poi **Collega** e l'accesso con l'account del servizio.
 2. Se il connettore ufficiale non c'è, dillo chiaramente. Spiega che esistono i connettori personalizzati (MCP), che Anthropic non controlla, e che si aggiungono solo se vengono da chi gestisce il servizio o da un'organizzazione di cui la persona si fida. Sul piano gratuito se ne può aggiungere uno solo.
 3. Se il servizio sta sul computer e non online, come una cartella o un programma installato, spiega che serve un'estensione dell'app desktop e non un connettore web.
 
@@ -27,7 +27,7 @@ Spiega in tre righe:
 
 - cosa Claude potrà leggere, che è tutto quello che l'account della persona vede in quel servizio;
 - cosa potrà fare, se il connettore ha strumenti che mandano, creano o cancellano;
-- dove si toglie il collegamento: **Customize > Connectors**, il servizio, poi **Disconnect**.
+- dove si toglie il collegamento: la pagina **Plugin**, il menu **...** sulla riga del servizio, poi **Rimuovi**.
 
 Poi spiega come si accende in una chat: **+** in basso a sinistra, **Connectors**, e l'interruttore del servizio.
 
