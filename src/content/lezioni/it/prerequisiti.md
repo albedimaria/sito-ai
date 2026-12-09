@@ -15,8 +15,8 @@ Ogni lezione del percorso ti dà una skill da scaricare, cioè un file che inseg
 ## Le impostazioni
 
 > [!procedura]
-> 1. Apri claude.ai e vai in **Settings > Capabilities**.
-> 2. Attiva **Code execution and file creation**, che nelle impostazioni nuove si chiama **Create and edit files**: senza questa opzione le skill non si caricano ([Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
+> 1. Apri il menu dell'account in basso a sinistra e vai in **Impostazioni > Funzionalità** (Settings > Capabilities).
+> 2. Controlla che **Creazione e modifica di file** sia accesa: senza questa opzione le skill non funzionano ([Help Center](https://support.claude.com/it/articles/12512180), consultato il 09/12/2026).
 
 ## La skill kickoff
 
@@ -24,22 +24,22 @@ Il kickoff è la skill che chiede a cosa serve il lavoro, chi lo guarda, che mat
 
 > [!procedura]
 > 1. Scarica [kickoff.zip](/scarica/kickoff.zip) e non aprirlo.
-> 2. Su claude.ai vai in **Customize > Skills**.
-> 3. Premi **+**, poi **Create skill**, poi **Upload a skill**.
+> 2. Apri **Plugin** (Plugins) dal menu a sinistra, oppure vai su claude.ai/plugins.
+> 3. Premi **Aggiungi** (Add), poi **Carica plugin** (Upload plugin).
 > 4. Carica lo zip così com'è.
-> 5. Controlla che **kickoff** compaia nella lista con l'interruttore acceso.
+> 5. Controlla che **kickoff** compaia fra i tuoi plugin, nel filtro **Skills**.
 
 > [!errore]
 > Se Claude dice che lo zip non contiene una skill, di solito lo zip è stato aperto e richiuso: scaricalo di nuovo e caricalo senza aprirlo.
 
 ## Il modello giusto
 
-Il modello si sceglie dal suo nome accanto al pulsante di invio, e da lì anche l'**Effort**, cioè quanto Claude ragiona prima di rispondere, da **Low** a **Max**. Per le cose di tutti i giorni le impostazioni di partenza vanno bene, mentre per un lavoro complesso, come analizzare un documento lungo o pianificare un progetto, conviene alzare l'effort, e il modello si può cambiare anche a metà chat ([Help Center](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)).
+Il modello si sceglie dal suo nome accanto al pulsante di invio, e da lì anche l'**Impegno** (Effort), cioè quanto Claude ragiona prima di rispondere, su più livelli. Per le cose di tutti i giorni le impostazioni di partenza vanno bene, mentre per un lavoro complesso, come analizzare un documento lungo o pianificare un progetto, conviene alzare l'impegno, e il modello si può cambiare anche a metà chat ([Help Center](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)).
 
 Se non sai quale scegliere, chiedilo a Claude stesso descrivendo il lavoro:
 
 ```text
-Devo [descrivi il lavoro]. Quale modello e quale livello di effort mi consigli tra quelli del menu, e perché?
+Devo [descrivi il lavoro]. Quale modello e quale livello di impegno mi consigli tra quelli del menu, e perché?
 Se non sei sicuro dei modelli disponibili oggi, dimmelo e ti scrivo io quelli che vedo nel menu.
 ```
 

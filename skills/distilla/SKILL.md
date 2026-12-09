@@ -44,7 +44,7 @@ Scrivi il `SKILL.md` della nuova skill:
 - **Il corpo**: l'idea di fondo in pochi punti, come rispondere nelle situazioni della domanda 2, quando aprire `principi.md`, `casi.md` e `indice.md`, e la regola di citare la fonte.
 - In testa una riga che dice da quale materiale è distillata e che non parla a nome dell'autore.
 
-Consegna la cartella come zip, con la cartella della skill al primo livello, pronta per **Customize > Skills > + > Create skill > Upload a skill** su claude.ai, oppure da copiare in `~/.claude/skills/` per Claude Code.
+Consegna la cartella come zip, con la cartella della skill al primo livello, pronta per **Plugin > Aggiungi > Carica plugin** (in inglese Plugins > Add > Upload plugin) su claude.ai, oppure da copiare in `~/.claude/skills/` per Claude Code.
 
 ## 5. La prova
 

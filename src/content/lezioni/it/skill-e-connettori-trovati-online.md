@@ -10,7 +10,7 @@ serve: le lezioni sui connettori e Una skill per il lavoro che rifai sempre ugua
 stato: pubblicato
 ---
 
-Online si trovano raccolte di skill pronte e connettori per quasi ogni servizio, e installarli costa un minuto, ma una skill (nell'app le skill si chiamano competenze) è un insieme di istruzioni e a volte di programmi che Claude segue come se gliele avessi scritte tu, e un connettore dà a Claude la possibilità di leggere e modificare i dati di un servizio a tuo nome. Per questo Anthropic, nell'Help Center, chiede di installare skill solo da fonti attendibili e di collegare solo server di chi conosci, e i controlli di questa lezione servono a decidere in pochi minuti se una cosa trovata online entra o resta fuori.
+Online si trovano raccolte di skill pronte e connettori per quasi ogni servizio, e installarli costa un minuto, ma una skill (nell'app le trovi nella pagina **Plugin**) è un insieme di istruzioni e a volte di programmi che Claude segue come se gliele avessi scritte tu, e un connettore dà a Claude la possibilità di leggere e modificare i dati di un servizio a tuo nome. Per questo Anthropic, nell'Help Center, chiede di installare skill solo da fonti attendibili e di collegare solo server di chi conosci, e i controlli di questa lezione servono a decidere in pochi minuti se una cosa trovata online entra o resta fuori.
 
 ## Cosa dice Anthropic
 
@@ -50,7 +50,7 @@ Per le cose che trovo online, come skill, plugin e server MCP per Claude Code, h
 
 > [!esercizio]
 > Cerca online una skill che ti potrebbe servire e passala per i quattro passi prima di decidere se tenerla.
-> - Fai leggere lo zip a Claude con il prompt della lezione, senza caricarlo fra le competenze.
+> - Fai leggere lo zip a Claude con il prompt della lezione, senza caricarlo fra i plugin.
 > - Se decidi di installarla, provala su un documento di prova.
 > - Apri un file con l'elenco di quello che hai installato, con la fonte e la data.
 

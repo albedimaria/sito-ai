@@ -1,11 +1,11 @@
 ---
-# BOZZA del 07/12/2026 dall'idea di Alberto, con gli screenshot del 06/12/2026: il testo va riletto. Le sezioni Impostazioni e Plugin aspettano i loro screenshot.
+# BOZZA del 07/12/2026 dall'idea di Alberto, con gli screenshot del 06/12/2026: il testo va riletto. Impostazioni e Plugin aggiunte il 09/12/2026.
 titolo: Il giro dell'app
 descrizione: Dove sono la casella, il menu dei modelli, il più, i progetti, le impostazioni e la cronologia, con le immagini dell'app e i clic per arrivare a ciascuno.
 lingua: it
 gradino: chiedere
 ordine: 2
-tempo: 10 min
+tempo: 15 min
 serve: un account Claude, anche gratuito
 stato: pubblicato
 ---
@@ -69,11 +69,50 @@ Screenshot del 06/12/2026.
 
 ## Le impostazioni
 
-Questa sezione arriva con gli screenshot delle impostazioni.
+Si aprono dal menu dell'account, con **Impostazioni** (Settings), e hanno l'elenco delle sezioni a sinistra. Quelle che servono nelle lezioni sono quattro.
+
+![La sezione Il tuo Claude delle impostazioni, con quattro zone numerate](/img/giro-app/6-il-tuo-claude.webp)
+
+Screenshot del 09/12/2026.
+
+1. **Il tuo Claude**, la sezione con le istruzioni e la memoria.
+2. **Istruzioni**, il testo che Claude legge in tutte le tue chat, come chi sei e come vuoi le risposte.
+3. **Cerca e consulta le chat** e **Genera memoria dalle chat**, gli interruttori della memoria, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/).
+4. **Memoria di Claude**, con **Apri** per vedere e correggere quello che Claude ricorda di te.
+
+![La sezione Funzionalità delle impostazioni, con tre zone numerate](/img/giro-app/7-funzionalita.webp)
+
+Screenshot del 09/12/2026.
+
+1. **Funzionalità** (Capabilities), dove si accendono gli strumenti di Claude.
+2. **Artefatti** (Artifacts), le pagine che Claude apre accanto alla chat, come nella lezione [Gli artifacts, da mandare con un link](/it/percorso/artifacts/).
+3. **Creazione e modifica di file**, che deve restare accesa perché senza di lei le skill non funzionano.
+
+![La sezione Privacy delle impostazioni, con tre zone numerate](/img/giro-app/8-privacy.webp)
+
+Screenshot del 09/12/2026.
+
+1. **Privacy**, dove decidi cosa succede ai tuoi dati.
+2. **Contribuisci a migliorare i nostri modelli di IA**, l'interruttore che decide se le tue chat servono ad allenare i modelli di Anthropic, come nella scheda [Cosa controllare prima di fidarti di Claude](/it/capire/limiti-e-rischi/).
+3. **I tuoi dati**, con **Esporta dati** per scaricare tutte le tue chat.
+
+> [!approfondimento] Se usi Claude Code nell'app desktop
+> ![La sezione Code delle impostazioni, con due zone numerate](/img/giro-app/9-code.webp)
+>
+> Screenshot del 09/12/2026. La sezione **Code** (1) raccoglie le impostazioni di Claude Code, e **Istruzioni personali** (2) apre il file di istruzioni che vale per tutti i tuoi progetti sul computer, quello della lezione [Quando esce un modello nuovo, rifai le istruzioni](/it/percorso/modello-nuovo-istruzioni/).
 
 ## I plugin
 
-Questa sezione arriva con gli screenshot dei plugin.
+Le skill e i connettori stanno insieme nella pagina **Plugin** (Plugins), che si apre dalla voce **Plugin** nel menu a sinistra, da claude.ai/plugins o dalle impostazioni.
+
+![La pagina dei plugin, con due zone numerate](/img/giro-app/10-plugin.webp)
+
+Screenshot del 09/12/2026.
+
+1. **Plugin**, la pagina con tutto quello che hai installato.
+2. I filtri **Tutto**, **Connettori** e **Skills**, per vedere solo i connettori, come nella lezione [Collegare Claude alla posta, al calendario e ai documenti](/it/percorso/connettori/), o solo le skill.
+
+Per caricare una skill scaricata da questo sito premi **Aggiungi** (Add), poi **Carica plugin** (Upload plugin), e scegli lo zip così com'è: la skill compare fra i tuoi plugin ([Help Center](https://support.claude.com/it/articles/12512180), consultato il 09/12/2026).
 
 > [!errore]
 > **Cercare la voce dall'immagine.** Quando l'app cambia aspetto le voci si spostano, quindi se un'immagine non corrisponde più cerca il nome in grassetto, oppure chiedi a Claude dov'è, scrivendo il nome della voce.
@@ -89,3 +128,4 @@ Questa sezione arriva con gli screenshot dei plugin.
 > - [ ] Sai cambiare modello e impegno.
 > - [ ] Sai allegare un file dal più.
 > - [ ] Sai arrivare a **Impostazioni** e a **Utilizzo** dal menu dell'account.
+> - [ ] Sai aprire la pagina **Plugin** e vedere le skill che hai installato.

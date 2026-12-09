@@ -17,12 +17,12 @@ Un tutor misura prima cosa sai, poi spiega un concetto per volta con un esempio,
 
 ## La skill tutor
 
-La skill **tutor** (nell'app le skill si chiamano competenze) lavora così: ti chiede cosa vuoi imparare e per cosa, misura il livello con tre o quattro domande, propone un piano di argomenti, poi fa un concetto per volta con gli esercizi uno per messaggio, e a fine sessione ti consegna il registro degli errori da incollare nella sessione dopo.
+La skill **tutor** (nell'app le trovi nella pagina **Plugin**) lavora così: ti chiede cosa vuoi imparare e per cosa, misura il livello con tre o quattro domande, propone un piano di argomenti, poi fa un concetto per volta con gli esercizi uno per messaggio, e a fine sessione ti consegna il registro degli errori da incollare nella sessione dopo.
 
 > [!procedura]
 > 1. Scarica [tutor.zip](/scarica/tutor.zip) e non aprirlo.
-> 2. Su claude.ai vai in **Personalizza > Competenze** (Customize > Skills), premi **+ Crea competenza** e poi **Carica una competenza**.
-> 3. Carica lo zip così com'è e controlla che **tutor** compaia nella lista, accesa.
+> 2. Apri **Plugin** (Plugins) dal menu a sinistra, premi **Aggiungi** (Add) e poi **Carica plugin** (Upload plugin).
+> 3. Carica lo zip così com'è e controlla che **tutor** compaia fra i tuoi plugin, nel filtro **Skills**.
 > 4. Apri una chat nuova e incolla il prompt qui sotto, completato.
 > 5. A fine sessione salva il registro degli errori in un documento, e la volta dopo incollalo nel prompt.
 

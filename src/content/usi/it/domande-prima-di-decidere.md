@@ -17,12 +17,12 @@ Nella lezione [Chiedere bene](/it/percorso/chiedere-bene/) Claude ti fa le doman
 
 ## La skill domande
 
-La skill **domande** (nell'app le skill si chiamano competenze) fa questo lavoro con un metodo fisso, e alla fine ti chiede dove salvare il riepilogo.
+La skill **domande** (nell'app le trovi nella pagina **Plugin**) fa questo lavoro con un metodo fisso, e alla fine ti chiede dove salvare il riepilogo.
 
 > [!procedura]
 > 1. Scarica [domande.zip](/scarica/domande.zip) e non aprirlo.
-> 2. Su claude.ai vai in **Personalizza > Competenze** (Customize > Skills), premi **+ Crea competenza** e poi **Carica una competenza**.
-> 3. Carica lo zip così com'è e controlla che **domande** compaia nella lista, accesa.
+> 2. Apri **Plugin** (Plugins) dal menu a sinistra, premi **Aggiungi** (Add) e poi **Carica plugin** (Upload plugin).
+> 3. Carica lo zip così com'è e controlla che **domande** compaia fra i tuoi plugin, nel filtro **Skills**.
 > 4. Apri una chat nuova e incolla il prompt qui sotto, completato. Se hai dei documenti sulla decisione, come preventivi o appunti, allegali.
 
 ```text

@@ -26,12 +26,12 @@ Ci sono poi dei segni che si trovano quasi sempre nei testi fatti con l'AI, e co
 
 ## La skill voce
 
-La skill **voce** (nell'app le skill si chiamano competenze) fa il lavoro con un metodo fisso: ti chiede a chi va il testo, i tuoi esempi e le tue regole, ti descrive lo stile che vede negli esempi perché tu lo corregga, scrive la bozza e poi la rilegge contro le tue regole e contro i segni del testo da AI, dicendoti in una riga cosa ha corretto.
+La skill **voce** (nell'app le trovi nella pagina **Plugin**) fa il lavoro con un metodo fisso: ti chiede a chi va il testo, i tuoi esempi e le tue regole, ti descrive lo stile che vede negli esempi perché tu lo corregga, scrive la bozza e poi la rilegge contro le tue regole e contro i segni del testo da AI, dicendoti in una riga cosa ha corretto.
 
 > [!procedura]
 > 1. Scarica [voce.zip](/scarica/voce.zip) e non aprirlo.
-> 2. Su claude.ai vai in **Personalizza > Competenze** (Customize > Skills), premi **+ Crea competenza** e poi **Carica una competenza**.
-> 3. Carica lo zip così com'è e controlla che **voce** compaia nella lista, accesa.
+> 2. Apri **Plugin** (Plugins) dal menu a sinistra, premi **Aggiungi** (Add) e poi **Carica plugin** (Upload plugin).
+> 3. Carica lo zip così com'è e controlla che **voce** compaia fra i tuoi plugin, nel filtro **Skills**.
 > 4. Apri una chat nuova e incolla il prompt qui sotto, completato.
 
 ```text

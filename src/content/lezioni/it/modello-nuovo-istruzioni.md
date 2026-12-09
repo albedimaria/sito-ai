@@ -44,12 +44,12 @@ Una regola sul modello si rimette solo se, dopo averla tolta, il problema torna,
 
 ## La skill rinnovo
 
-La skill **rinnovo** (nell'app le skill si chiamano competenze) legge le istruzioni che le incolli, divide ogni regola fra quelle sul tuo lavoro e quelle sul modello, e ti propone una versione nuova con l'elenco di cosa ha tolto, cosa ha riscritto e perché, più tre prove da fare prima di sostituire le istruzioni vecchie.
+La skill **rinnovo** (nell'app le trovi nella pagina **Plugin**) legge le istruzioni che le incolli, divide ogni regola fra quelle sul tuo lavoro e quelle sul modello, e ti propone una versione nuova con l'elenco di cosa ha tolto, cosa ha riscritto e perché, più tre prove da fare prima di sostituire le istruzioni vecchie.
 
 > [!procedura]
 > 1. Scarica [rinnovo.zip](/scarica/rinnovo.zip) e non aprirlo.
-> 2. Su claude.ai vai in **Personalizza > Competenze** (Customize > Skills), premi **+ Crea competenza** e poi **Carica una competenza**.
-> 3. Carica lo zip così com'è e controlla che **rinnovo** compaia nella lista, accesa.
+> 2. Apri **Plugin** (Plugins) dal menu a sinistra, premi **Aggiungi** (Add) e poi **Carica plugin** (Upload plugin).
+> 3. Carica lo zip così com'è e controlla che **rinnovo** compaia fra i tuoi plugin, nel filtro **Skills**.
 > 4. Copia le istruzioni che vuoi rileggere e incollale in una chat nuova con il prompt qui sotto.
 
 ```text

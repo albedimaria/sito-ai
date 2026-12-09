@@ -50,7 +50,7 @@ Negli ultimi trenta minuti non si cambia niente: si controlla che la versione on
 
 ## La skill gara
 
-La skill **gara** (nell'app le skill si chiamano competenze) segue i quattro momenti: il giorno prima ti fa la lista dei controlli, al minuto zero legge il brief con te e prepara la tabella dei punti e la SPEC, durante il lavoro ti ricorda la copertura dei test e un cambiamento per giro, e negli ultimi trenta minuti ti ferma.
+La skill **gara** (nell'app le trovi nella pagina **Plugin**) segue i quattro momenti: il giorno prima ti fa la lista dei controlli, al minuto zero legge il brief con te e prepara la tabella dei punti e la SPEC, durante il lavoro ti ricorda la copertura dei test e un cambiamento per giro, e negli ultimi trenta minuti ti ferma.
 
 > [!procedura]
 > 1. Copia l'indirizzo di [questo link](/scarica/gara/SKILL.md).

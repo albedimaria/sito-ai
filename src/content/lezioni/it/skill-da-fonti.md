@@ -20,7 +20,7 @@ La skill **distilla** ti chiede di che materiale si tratta e per cosa userai la 
 > 1. Scarica [distilla.zip](/scarica/distilla.zip) e caricalo come nella lezione Prima di iniziare.
 > 2. Raccogli il materiale in file di testo o PDF: i capitoli del libro, le dispense del corso, le trascrizioni dei video, i tuoi appunti.
 > 3. In una chat nuova carica i file e incolla il prompt qui sotto.
-> 4. Scarica lo zip della skill nuova e caricalo in **Customize > Skills**.
+> 4. Scarica lo zip della skill nuova e caricalo dalla pagina **Plugin** (Plugins) con **Aggiungi** e **Carica plugin**.
 
 ## Il prompt
 
@@ -57,7 +57,7 @@ Il materiale resta del suo autore, quindi una skill come questa è per uso perso
 > - Prova la skill su un problema tuo e confronta la risposta con quella che ti darebbe la fonte.
 
 > [!verifica]
-> - [ ] La skill nuova compare in **Customize > Skills**, accesa.
+> - [ ] La skill nuova compare fra i tuoi plugin, nel filtro **Skills**.
 > - [ ] Ogni principio in `principi.md` ha la sua fonte.
 > - [ ] Facendo una delle richieste di prova, Claude risponde con il metodo e cita da dove viene.
 > - [ ] La skill dice in testa da quale materiale è ricavata.

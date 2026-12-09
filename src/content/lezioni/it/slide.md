@@ -24,7 +24,7 @@ Le slide si fanno con il modello Slides di Claude e si scaricano in PDF, da mand
 
 > [!procedura]
 > 1. Scarica [slide.zip](/scarica/slide.zip) e non aprirlo.
-> 2. Su claude.ai vai in **Customize > Skills**, premi **+**, poi **Create skill**, poi **Upload a skill**.
+> 2. Apri **Plugin** (Plugins) dal menu a sinistra, premi **Aggiungi** (Add) e poi **Carica plugin** (Upload plugin).
 > 3. Carica lo zip così com'è e controlla che **slide** compaia nella lista, acceso.
 
 ## Il prompt

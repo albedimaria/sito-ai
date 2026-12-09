@@ -14,7 +14,7 @@ Le skill servono soprattutto per i lavori meccanici, quelli in cui ti serve semp
 
 ## Prima guarda se c'è già
 
-In **Customize > Skills** ci sono già le skill di Anthropic, per esempio quelle per i documenti Word, le presentazioni e i fogli di calcolo, che si accendono con un interruttore, e prima di crearne una nuova conviene chiedere a Claude se per il tuo lavoro ne esiste già una, o se basta il percorso: se il lavoro nasce da un libro, da un corso o dai video di qualcuno, la lezione giusta è [Una skill da quello che studi](/it/percorso/skill-da-fonti/).
+Nella pagina **Plugin** (Plugins), con il filtro **Skills**, ci sono già le skill di Anthropic, per esempio quelle per i documenti Word, le presentazioni e i fogli di calcolo, che si accendono con un interruttore, e prima di crearne una nuova conviene chiedere a Claude se per il tuo lavoro ne esiste già una, o se basta il percorso: se il lavoro nasce da un libro, da un corso o dai video di qualcuno, la lezione giusta è [Una skill da quello che studi](/it/percorso/skill-da-fonti/).
 
 ## Come si crea
 
@@ -24,7 +24,7 @@ Per creare le skill Claude usa una sua skill che si chiama skill-creator, che c'
 > 1. Controlla in **Settings > Capabilities** che sia attiva l'opzione **Code execution and file creation** (nelle impostazioni nuove si chiama **Create and edit files**).
 > 2. Apri una chat nuova, carica due esempi di risultato che ti andava bene e incolla il prompt qui sotto, completato.
 > 3. Rispondi alle domande di Claude, e quando ha finito salva la skill che ti prepara.
-> 4. Se ti dà un file zip, caricalo da **Customize > Skills** con **+**, poi **+ Create skill** e **Upload a skill**.
+> 4. Se ti dà un file zip, caricalo dalla pagina **Plugin** con **Aggiungi** (Add) e **Carica plugin** (Upload plugin).
 > 5. Apri una chat nuova e chiedi il lavoro con le parole che useresti di solito, senza nominare la skill.
 
 ## Il prompt
@@ -62,7 +62,7 @@ Per le candidature, a ogni annuncio rispiegavo a Claude cosa guardare e cosa non
 > - Provala su un caso nuovo e correggila finché il risultato non ti torna.
 
 > [!verifica]
-> - [ ] La skill nuova compare in **Customize > Skills**, accesa.
+> - [ ] La skill nuova compare fra i tuoi plugin, nel filtro **Skills**.
 > - [ ] Chiedendo il lavoro in una chat nuova, senza nominarla, Claude la usa.
 > - [ ] Su un caso nuovo il risultato ha la forma degli esempi che le hai dato.
 > - [ ] Su una richiesta simile ma diversa la skill non parte.
