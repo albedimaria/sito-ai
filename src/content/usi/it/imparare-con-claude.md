@@ -3,7 +3,7 @@
 titolo: Imparare una cosa nuova con Claude
 descrizione: Usare Claude come tutor per un linguaggio, una lingua o un esame, con un concetto per volta, esercizi senza la soluzione già pronta e un registro degli errori che tornano, da cui ripartire nella sessione dopo.
 lingua: it
-ordine: 3
+ordine: 4
 tempo: 25 min
 serve: la lezione Chiedere bene, dalla prima conversazione
 stato: pubblicato

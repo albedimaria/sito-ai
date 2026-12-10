@@ -4,7 +4,7 @@ titolo: Un secondo controllo che rifà il lavoro da zero
 descrizione: Per i lavori che devono essere giusti, una seconda chat riceve solo il compito, senza vedere il risultato della prima, lo rifà da capo e poi confronta, perché chi rilegge un lavoro già fatto tende a dargli ragione.
 lingua: it
 gradino: affidare
-ordine: 25
+ordine: 24
 tempo: 25 min
 serve: la lezione Dire a Claude quando ha finito
 stato: pubblicato

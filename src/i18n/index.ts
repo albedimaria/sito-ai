@@ -163,7 +163,7 @@ export const TESTI: Record<Lingua, Testi> = {
       // BOZZA da far rileggere ad Alberto.
       titolo: 'Usi di ogni giorno',
       testo:
-        'Tre usi di Claude che non servono per andare avanti nel percorso ma tornano utili presto, per scrivere testi con il tuo stile, farti fare le domande difficili prima di una decisione e imparare una cosa nuova, ognuno con la sua skill.',
+        'Quattro usi di Claude che non servono per andare avanti nel percorso ma tornano utili presto, per fare una presentazione da zero, scrivere testi con il tuo stile, farti fare le domande difficili prima di una decisione e imparare una cosa nuova, ognuno con la sua skill.',
     },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
     capire: {

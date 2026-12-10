@@ -3,7 +3,7 @@
 titolo: Farsi fare le domande difficili prima di decidere
 descrizione: Prima di un piano, un acquisto o un progetto, farsi interrogare da Claude con una domanda per messaggio e una sua proposta per ognuna, finché le scelte sono chiare, e tenere il riepilogo delle decisioni.
 lingua: it
-ordine: 2
+ordine: 3
 tempo: 25 min
 serve: la lezione Chiedere bene, dalla prima conversazione
 stato: pubblicato

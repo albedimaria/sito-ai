@@ -4,7 +4,7 @@ titolo: Quando esce un modello nuovo, rifai le istruzioni
 descrizione: A ogni modello nuovo si rileggono le istruzioni, quelle dei progetti e le skill, si tolgono le regole scritte per i limiti del modello vecchio e si riscrivono in frasi normali quelle in maiuscolo, perché troppi vincoli frenano il modello nuovo.
 lingua: it
 gradino: affidare
-ordine: 23
+ordine: 22
 tempo: 30 min
 serve: la lezione Una skill per il lavoro che rifai sempre uguale, e qualche settimana di istruzioni accumulate
 stato: pubblicato

@@ -1,10 +1,9 @@
 ---
 # BOZZA dall'intervista del 25/11/2026: il testo va riletto e approvato da Alberto.
-titolo: Le slide con Claude
+titolo: Una presentazione da zero
 descrizione: Una skill che ti fa le domande giuste, propone la scaletta e costruisce slide su misura del tuo materiale, da scaricare in PDF o PowerPoint.
 lingua: it
-gradino: affidare
-ordine: 18
+ordine: 1
 tempo: 20 min
 serve: la lezione Prima di iniziare
 stato: pubblicato

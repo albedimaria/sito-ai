@@ -26,7 +26,7 @@ Gli artifacts funzionano solo se è accesa l'opzione che permette a Claude di cr
 
 Per crearne uno apri **Libreria** (Library) nel menu a sinistra, premi **Nuovo** (New) e scegli il tipo, per esempio **Documenti** o **Presentazioni**, oppure chiedi a Claude in una chat qualsiasi e lui crea l'artifact da solo quando il risultato è lungo e fatto per essere riusato. Tutti gli artifacts finiscono nella **Libreria**, scheda **Artefatti** (Artifacts), su claude.ai/artifacts, anche quelli fatti dall'app sul telefono.
 
-Per le presentazioni c'è già la lezione Le slide con Claude, con una skill apposta, mentre qui si parte da tutto il resto.
+Per le presentazioni c'è già la lezione [Una presentazione da zero](/it/usi/presentazione-da-zero/), con una skill apposta, mentre qui si parte da tutto il resto.
 
 ## Modificarlo
 
