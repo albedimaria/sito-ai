@@ -48,6 +48,8 @@ type Testi = {
     marquee: string[];
     /** L'animazione a scroll della home: le due scritte e le idee di esempio (testi di prova, generici). */
     segnale: { prima: string; dopo: string; idee: string[] };
+    /** L'etichetta sopra l'accesso diretto alle pagine più usate, in home. */
+    rapide?: string;
     /** La sezione introduttiva sotto l'hero: un paragrafo per voce. */
     percorso: { eyebrow: string; titolo: string; testo: string };
     descrizioniGradini: Record<Gradino, string>;
@@ -104,6 +106,7 @@ export const TESTI: Record<Lingua, Testi> = {
       porta: 'Porta il tuo progetto',
       marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
       // Scritte approvate da Alberto il 7/12/2026, senza virgole. Le idee sono testi di prova generici.
+      rapide: 'le cose più usate',
       segnale: {
         prima: 'Le tue idee sparse',
         dopo: 'Il tuo progetto costruito da te',

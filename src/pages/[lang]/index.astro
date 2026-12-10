@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Offerta from '../../components/Offerta.astro';
 import Segnale from '../../components/Segnale.astro';
 import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../i18n';
-import { casiDi, lezioniDi, slugDi } from '../../lib/contenuti';
+import { casiDi, lezioniDi, slugDi, usiDi } from '../../lib/contenuti';
 import { SITO } from '../../config/sito.mjs';
 
 export const getStaticPaths = pathsLingue;
@@ -17,6 +17,21 @@ const zero = lezioni.find((l) => l.data.ordine === 0);
 const dopoZero = lezioni.filter((l) => l.data.ordine > 0);
 const perGradino = Object.fromEntries(GRADINI.map((g) => [g, dopoZero.filter((l) => l.data.gradino === g)])) as Record<(typeof GRADINI)[number], typeof lezioni>;
 const casi = await casiDi(lang);
+
+/* L'accesso diretto alle pagine più usate, sotto la striscia (Alberto, 10/12/2026). Titolo e
+   indirizzo vengono dai contenuti: una pagina che non esiste in questa lingua non compare. */
+const RAPIDE = [
+  { dove: 'usi', slug: 'presentazione-da-zero' },
+  { dove: 'usi', slug: 'scrivere-con-il-tuo-stile' },
+  { dove: 'percorso', slug: 'file-pdf-e-foto' },
+] as const;
+const usi = await usiDi(lang);
+const rapide = RAPIDE.flatMap((r) => {
+  const pagina = (r.dove === 'usi' ? usi : lezioni).find((x) => slugDi(x.id) === r.slug);
+  if (!pagina) return [];
+  const href = r.dove === 'usi' ? url.lezioneUsi(lang, r.slug) : url.lezione(lang, r.slug);
+  return [{ titolo: pagina.data.titolo, sezione: t.menu[r.dove], href }];
+});
 const copie = 4;
 /* La parola «Claude» nel titolo dell'hero è l'unico punto in arancio del sito (SPEC, 7/12/2026). */
 const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
@@ -67,6 +82,16 @@ function puntini(stato: number): string {
         </div>
       </div>
 
+      {h.rapide && rapide.length > 0 && (
+        <nav class="wrap rapide" aria-label={h.rapide}>
+          <span class="eyebrow">{h.rapide}</span>
+          <ul>
+            {rapide.map((r) => (
+              <li><a href={r.href}><span class="dove">{r.sezione}</span><b>{r.titolo}</b><span class="ar">→</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <section class="wrap sec">
         <div class="sec-h">

@@ -403,6 +403,28 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
 /* 4. Il logo è il nome a puntini (refs/logo/): mai sotto i 150px di larghezza. */
 .logo { display: block; line-height: 0; }
 .logo img { display: block; width: 168px; max-width: none; height: auto; }
+/* L'accesso diretto in home: tre collegamenti in una riga fra due linee, più leggeri delle card
+   dei gradini che stanno sotto. Al passaggio il titolo prende l'accento e la freccia avanza. */
+.rapide { padding-top: 56px; }
+.rapide .eyebrow { display: block; margin-bottom: 16px; }
+.rapide ul { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--color-linea); list-style: none; padding: 0; }
+.rapide li + li { border-left: 1px solid var(--color-linea); }
+.rapide a { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 16px; height: 100%; padding: 22px 28px 24px; text-decoration: none; }
+.rapide li:first-child a { padding-left: 0; }
+.rapide li:last-child a { padding-right: 0; }
+.rapide .dove { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--color-grigio); }
+.rapide b { font-family: var(--font-titolo); font-weight: 700; font-size: 28px; line-height: 1.05; text-wrap: balance; transition: color var(--dur) var(--ease); }
+.rapide .ar { color: var(--color-accento); font-size: 20px; line-height: 1.3; transition: transform var(--dur) var(--ease); }
+.rapide a:hover b, .rapide a:focus-visible b { color: var(--color-accento); }
+.rapide a:hover .ar, .rapide a:focus-visible .ar { transform: translateX(6px); }
+@media (max-width: 900px) {
+  .rapide { padding-top: 40px; }
+  .rapide ul { grid-template-columns: 1fr; }
+  .rapide li + li { border-left: 0; border-top: 1px solid var(--color-linea); }
+  .rapide a, .rapide li:first-child a, .rapide li:last-child a { padding: 18px 0 20px; }
+  .rapide b { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .rapide b, .rapide .ar { transition: none; } .rapide a:hover .ar { transform: none; } }
 /* 5. I puntini sopra i gradini: sparsi nel primo, a metà nel secondo, in ordine nel terzo. */
 .card .puntini { display: block; width: 198px; max-width: 100%; height: auto; margin-bottom: 26px; }
 .card .puntini .g { fill: var(--color-grigio); opacity: .75; }
