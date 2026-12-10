@@ -173,3 +173,4 @@ Nessuna decisione presa. Simone (15:10): 45 €/h gli sembra una ripetizione, pe
   - **Fig. 1.**: la figura di Chladni finita impaginata come una figura del Primer, con «Fig. 1.» sottolineata, il numero di pagina «3.» centrato e una didascalia a macchina tra parentesi sotto.
   - **Gradini a onde**: al posto delle nuvole di puntini, fasci di onde fatte di puntini (dal FUKT): in Chiedere sono rumore, in Affidare il rumore diventa onda a metà, in Costruire è un'onda pulita con una riga rossa. Restano puntini, quindi la regola «il puntino è l'elemento di base» tiene.
 - Contraddizione da dire (mia): il corsivo serif del FUKT sarebbe la quarta famiglia di font (oggi Barlow Condensed, Public Sans, JetBrains Mono, già un'eccezione alla regola delle due). Lo lascerei fuori.
+
