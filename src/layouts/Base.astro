@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITO } from '../config/sito.mjs';
+import { CF_ANALYTICS_TOKEN, SITO } from '../config/sito.mjs';
 import { LINGUE, TESTI, url, type Lingua } from '../i18n';
 import Logo from '../components/Logo.astro';
 import { pacchettoDi, skillDi } from '../lib/contenuti';
@@ -171,5 +171,7 @@ const titoloOfferta = pacchetto?.data.titolo ?? t.menu.insieme;
         </div>
       </div>
     </footer>
+    {/* Cloudflare Web Analytics: nessun cookie, nessun banner. */}
+    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
   </body>
 </html>

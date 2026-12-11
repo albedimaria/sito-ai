@@ -28,3 +28,10 @@ export const CAL_URL = 'https://cal.com/albertodimaria';
 
 /** La mail di contatto: la apre il pulsante «Scrivimi per un preventivo» dell'offerta per aziende. */
 export const MAIL_CONTATTO = 'ing.albertodimaria@gmail.com';
+
+/**
+ * Cloudflare Web Analytics (senza cookie). Il token è pubblico: finisce nello script di ogni pagina.
+ * Il sito è registrato per sito-ai.ing-albertodimaria.workers.dev: al cambio di dominio va
+ * aggiunto il nuovo hostname nel dashboard (Web Analytics, «Configured hostname(s)»).
+ */
+export const CF_ANALYTICS_TOKEN = 'c638a615dff343d5a54dad5d01081bda';
