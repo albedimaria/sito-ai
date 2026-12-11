@@ -170,4 +170,26 @@ const usi = defineCollection({
   }),
 });
 
-export const collections = { lezioni, casi, schede, pacchetto, design, lavoro, usi };
+/**
+ * Una pagina della sezione «Skill che uso» (10/12/2026): le skill che Alberto usa nei suoi
+ * progetti. Stesso schema di `usi`, più `gruppo`, che dice in quale momento del lavoro serve
+ * e raggruppa l'indice. Una pagina può raccogliere due skill piccole: resta un file solo.
+ * Sezione a sé, fuori dai gradini e fuori dal gate di lancio.
+ */
+export const GRUPPI_SKILL = ['prima di iniziare', 'mentre costruisci', 'prima di consegnare', 'la routine'] as const;
+const skill = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/skill' }),
+  schema: z.object({
+    titolo: z.string().min(1),
+    descrizione: z.string().min(1),
+    lingua,
+    ordine: z.number().int().positive(),
+    tempo: z.string().optional(),
+    serve: z.string().optional(),
+    gruppo: z.enum(GRUPPI_SKILL).optional(),
+    stato,
+    segnaposto,
+  }),
+});
+
+export const collections = { lezioni, casi, schede, pacchetto, design, lavoro, usi, skill };

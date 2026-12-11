@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
-import { lezioniPerGradino, slugDi } from '../../../lib/contenuti';
+import { lezioniPerGradino, slugDi, skillDi } from '../../../lib/contenuti';
 
 export const getStaticPaths = pathsLingue;
 
@@ -9,6 +9,7 @@ const lang = Astro.params.lang as Lingua;
 const t = TESTI[lang];
 const perGradino = await lezioniPerGradino(lang);
 const vuoto = GRADINI.every((g) => perGradino[g].length === 0);
+const conSkill = (await skillDi(lang)).length > 0;
 ---
 
 <Base titolo={t.menu.percorso} lang={lang}>
@@ -50,6 +51,7 @@ const vuoto = GRADINI.every((g) => perGradino[g].length === 0);
   <nav class="wrap" aria-label={t.piede.sezioni}>
     <div class="altre">
       <a href={url.usi(lang)}>{t.menu.usi} <span>→</span></a>
+      {conSkill && <a href={url.skill(lang)}>{t.menu.skill} <span>→</span></a>}
       <a href={url.design(lang)}>{t.menu.design} <span>→</span></a>
       <a href={url.lavoro(lang)}>{t.menu.lavoro} <span>→</span></a>
     </div>

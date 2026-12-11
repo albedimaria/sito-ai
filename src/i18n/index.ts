@@ -28,7 +28,7 @@ export const NOME_GRADINO: Record<Gradino, string> = {
 
 type Testi = {
   locale: string;
-  menu: { percorso: string; casi: string; capire: string; design: string; lavoro: string; usi: string; insieme: string; apri: string };
+  menu: { percorso: string; casi: string; capire: string; design: string; lavoro: string; usi: string; skill: string; insieme: string; apri: string };
   cerca: { segnaposto: string; titolo: string; nessuno: string };
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
@@ -76,6 +76,8 @@ type Testi = {
   lavoro?: { titolo: string; testo: string };
   /** L'intestazione della sezione Usi di ogni giorno. */
   usi?: { titolo: string; testo: string };
+  /** L'intestazione della sezione Skill che uso. */
+  skill?: { titolo: string; testo: string };
   caso?: { lezioniCollegate: string; scheda: string };
   capire?: {
     titolo: string;
@@ -89,7 +91,7 @@ type Testi = {
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', usi: 'usi', insieme: 'lavoriamo insieme', apri: 'menu' },
+    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', usi: 'usi', skill: 'skill che uso', insieme: 'lavoriamo insieme', apri: 'menu' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -171,6 +173,11 @@ export const TESTI: Record<Lingua, Testi> = {
       testo:
         'Quattro usi di Claude che non servono per andare avanti nel percorso ma tornano utili presto, per fare una presentazione da zero, scrivere testi con il tuo stile, farti fare le domande difficili prima di una decisione e imparare una cosa nuova, ognuno con la sua skill.',
     },
+    skill: {
+      // BOZZA: il testo lo riscrive la chat Lezioni e lo approva Alberto.
+      titolo: 'Skill che uso',
+      testo: 'Le skill che uso nei miei progetti e il momento del lavoro in cui servono.',
+    },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
     capire: {
       // Una frase sola e piatta: SEGNAPOSTO finché Alberto non la riscrive.
@@ -183,7 +190,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', usi: 'usos', insieme: 'trabajemos juntos', apri: 'menú' },
+    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', usi: 'usos', skill: 'skills que uso', insieme: 'trabajemos juntos', apri: 'menú' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -196,7 +203,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', usi: 'everyday', insieme: 'work with me', apri: 'menu' },
+    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', usi: 'everyday', skill: 'skills I use', insieme: 'work with me', apri: 'menu' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
@@ -224,6 +231,8 @@ export const url = {
   lezioneLavoro: (l: Lingua, slug: string) => `/${l}/lavoro/${slug}/`,
   usi: (l: Lingua) => `/${l}/usi/`,
   lezioneUsi: (l: Lingua, slug: string) => `/${l}/usi/${slug}/`,
+  skill: (l: Lingua) => `/${l}/skill/`,
+  paginaSkill: (l: Lingua, slug: string) => `/${l}/skill/${slug}/`,
   insieme: (l: Lingua) => `/${l}/lavoriamo-insieme/`,
   cerca: (l: Lingua) => `/${l}/cerca/`,
 };

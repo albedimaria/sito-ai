@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { SITO } from '../config/sito.mjs';
 import { LINGUE, TESTI, url, type Lingua } from '../i18n';
 import Logo from '../components/Logo.astro';
-import { pacchettoDi } from '../lib/contenuti';
+import { pacchettoDi, skillDi } from '../lib/contenuti';
 import { briciole, lezione as nodoLezione, sitoWeb } from '../lib/schema';
 
 interface Props {
@@ -36,7 +36,7 @@ const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nom
 const conPrefisso = Astro.url.pathname.match(/^\/(?:it|es|en)\/(.*)$/);
 const resto = conPrefisso ? conPrefisso[1] : null;
 const sezione = resto?.split('/')[0] ?? '';
-const sezioniComuni = ['', 'percorso', 'casi', 'capire', 'design', 'lavoro', 'usi', 'lavoriamo-insieme', 'cerca'];
+const sezioniComuni = ['', 'percorso', 'casi', 'capire', 'design', 'lavoro', 'usi', 'skill', 'lavoriamo-insieme', 'cerca'];
 const tradotta = resto !== null && resto.split('/').filter(Boolean).length <= 1 && sezioniComuni.includes(sezione);
 const versione = (l: Lingua) => (tradotta ? `/${l}/${resto}` : url.home(l));
 
@@ -47,6 +47,8 @@ const menu = [
   { href: url.design(lang), testo: t.menu.design, sez: 'design' },
   { href: url.lavoro(lang), testo: t.menu.lavoro, sez: 'lavoro' },
   { href: url.usi(lang), testo: t.menu.usi, sez: 'usi' },
+  /* «Skill che uso» compare nel menu solo se in questa lingua ha almeno una pagina pubblicata. */
+  ...((await skillDi(lang)).length > 0 ? [{ href: url.skill(lang), testo: t.menu.skill, sez: 'skill' }] : []),
   { href: url.insieme(lang), testo: t.menu.insieme, sez: 'lavoriamo-insieme' },
 ];
 const inTestata = menu.filter((m) => ['percorso', 'casi', 'capire', 'lavoriamo-insieme'].includes(m.sez));
