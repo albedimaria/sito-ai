@@ -50,7 +50,7 @@ Il piano gratuito permette fino a cinque progetti, che bastano per cominciare.
 
 ## La memoria nei progetti
 
-Ogni progetto ha una memoria sua, separata da quella degli altri progetti, e Claude ci aggiunge quello che ricorda di te dalle chat fuori dai progetti. Se un lavoro deve restare isolato, per esempio quello di un cliente, nella pagina del progetto apri **Memoria** (Memory) con **Visualizza** e spegni **Usa la memoria dell'account** (Use account memory). Per una chat che non deve finire nella memoria, prima del primo messaggio spegni **Memoria** dal menu **+** della chat.
+Ogni progetto ha una memoria sua, separata da quella degli altri progetti, e Claude ci aggiunge quello che ricorda di te dalle chat fuori dai progetti. Se un lavoro deve restare isolato, per esempio quello di un cliente, nella pagina del progetto apri **Memoria** (Memory) con **Visualizza** e spegni **Usa la memoria dell'account** (Use account memory). Per una chat che non deve finire nella memoria, prima del primo messaggio spegni **Memoria** dal menu **+** della chat. Come la memoria si riempie, e come chiederle di ricordare una cosa, è nella lezione [Come funziona la memoria](/it/percorso/come-funziona-la-memoria/).
 
 > [!approfondimento] Con un piano a pagamento
 > Su Pro, Max e Ultra quando i file di un progetto si avvicinano al limite di quello che Claude può leggere in una volta, Claude passa da solo a una modalità di ricerca nei file e la capacità del progetto cresce fino a dieci volte.
