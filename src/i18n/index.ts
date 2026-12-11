@@ -174,9 +174,10 @@ export const TESTI: Record<Lingua, Testi> = {
         'Quattro usi di Claude che non servono per andare avanti nel percorso ma tornano utili presto, per fare una presentazione da zero, scrivere testi con il tuo stile, farti fare le domande difficili prima di una decisione e imparare una cosa nuova, ognuno con la sua skill.',
     },
     skill: {
-      // BOZZA: il testo lo riscrive la chat Lezioni e lo approva Alberto.
+      // BOZZA della chat Lezioni del 10/12/2026: il testo va riletto da Alberto.
       titolo: 'Skill che uso',
-      testo: 'Le skill che uso nei miei progetti e il momento del lavoro in cui servono.',
+      testo:
+        'Le skill che lancio nei miei progetti, divise per il momento del lavoro in cui servono, con quello che fanno, quando le uso e un caso vero per ciascuna. Quelle che si possono scaricare sono ripulite dai riferimenti al mio computer.',
     },
     caso: { lezioniCollegate: 'le lezioni collegate', scheda: 'la scheda del progetto su albertodimaria.com' },
     capire: {
