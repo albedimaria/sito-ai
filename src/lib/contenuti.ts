@@ -40,6 +40,12 @@ export async function usiDi(lang: Lingua) {
   return tutte.sort((a, b) => a.data.ordine - b.data.ordine);
 }
 
+/** Le pagine della sezione «Skill che uso», in ordine. */
+export async function skillDi(lang: Lingua) {
+  const tutte = await getCollection('skill', (d) => d.data.lingua === lang && d.data.stato === 'pubblicato');
+  return tutte.sort((a, b) => a.data.ordine - b.data.ordine);
+}
+
 export async function schedeDi(lang: Lingua) {
   const schede = await getCollection('schede', (s) => s.data.lingua === lang && s.data.stato === 'pubblicato');
   return schede.sort((a, b) => a.data.ordine - b.data.ordine);

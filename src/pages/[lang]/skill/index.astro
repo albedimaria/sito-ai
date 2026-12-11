@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+import { skillDi, slugDi } from '../../../lib/contenuti';
+import { GRUPPI_SKILL } from '../../../content.config';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const pagine = await skillDi(lang);
+/* L'indice è raggruppato per `gruppo`, nell'ordine dei momenti del lavoro. Le pagine senza
+   gruppo stanno in fondo, senza titolo. */
+const gruppi = [
+  ...GRUPPI_SKILL.map((g) => ({ nome: g as string | null, pagine: pagine.filter((p) => p.data.gruppo === g) })),
+  { nome: null, pagine: pagine.filter((p) => !p.data.gruppo) },
+].filter((g) => g.pagine.length > 0);
+---
+
+<Base titolo={t.skill?.titolo ?? t.menu.skill} descrizione={t.skill?.testo} lang={lang}>
+  <div class="wrap page-h">
+    <h1>{t.skill?.titolo ?? t.menu.skill}</h1>
+    {t.skill && <p>{t.skill.testo}</p>}
+  </div>
+
+  {pagine.length === 0 ? (
+    <section class="wrap sec"><p class="text-grigio">{t.inPreparazione}</p></section>
+  ) : (
+    gruppi.map((g) => (
+      <section class="wrap sec">
+        {g.nome && <div class="sec-h"><h2>{g.nome}</h2></div>}
+        <div class="scala lista">
+          {g.pagine.map((p) => (
+            <a class="card" href={url.paginaSkill(lang, slugDi(p.id))}>
+              <h3>{p.data.titolo}</h3>
+              <p>{p.data.descrizione}</p>
+              <div class="foot">
+                {p.data.segnaposto ? <span class="tag tag-segnaposto">{t.segnaposto}</span> : <span class="u">{p.data.tempo}</span>}
+                <span class="ar">→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+  )}
+</Base>
