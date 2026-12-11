@@ -385,6 +385,9 @@ h1, h2 { text-transform: uppercase; }
 /* com'è fatta la formula: una riga di testo sotto il nome, non un dato */
 .formula .formato { font-size: 16px; line-height: 1.4; color: var(--color-inchiostro); margin-top: -4px; }
 .formula .u { line-height: 1.5; }
+/* la voce per aziende e team: una riga sotto le due formule, titolo a sinistra e pulsante a destra */
+.aziende { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; border-top: 1px solid var(--color-linea); padding-top: 24px; margin-top: 8px; }
+.aziende h3 { font-size: 26px; line-height: 1.05; }
 /* la fascia è più lunga di un prezzo solo: più piccola, sempre su una riga */
 .formula .price.fascia { font-size: 30px; line-height: 1.4; white-space: nowrap; }
 .barrato { font-size: 18px; }

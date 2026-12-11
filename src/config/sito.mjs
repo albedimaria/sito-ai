@@ -19,3 +19,6 @@ export const SITO = {
  * Finché contiene `[utente]` è un segnaposto e `npm run check:content` fallisce.
  */
 export const CAL_URL = 'https://cal.com/albertodimaria';
+
+/** La mail di contatto: la apre il pulsante «Scrivimi per un preventivo» dell'offerta per aziende. */
+export const MAIL_CONTATTO = 'ing.albertodimaria@gmail.com';

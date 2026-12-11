@@ -104,6 +104,8 @@ const pacchetto = defineCollection({
     lingua,
     avvio: z.object({ formato: z.string().min(1), listino: prezzo, lancio: prezzo }),
     progetto: z.object({ formato: z.string().min(1), listinoMin: prezzo, listinoMax: prezzo }),
+    /** La voce per aziende e team: senza cifra, si chiede un preventivo per mail (10/12/2026). */
+    aziende: z.object({ titolo: z.string().min(1) }).optional(),
     valuta: z.enum(['EUR', 'USD']).default('EUR'),
     include: z.array(z.string()).default([]),
     segnaposto,

@@ -17,6 +17,9 @@ progetto:
   formato: 3 sessioni in 2 settimane
   listinoMin: 900
   listinoMax: 1200
+# Voce per aziende e team: titolo approvato da Alberto il 10/12/2026, senza cifra.
+aziende:
+  titolo: Formazione per aziende e team
 valuta: EUR
 include: []
 ---

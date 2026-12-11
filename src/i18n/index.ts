@@ -66,6 +66,8 @@ type Testi = {
     listino: string;
     alternativa: string;
     preventivo: string;
+    /** Il pulsante della voce per aziende e team: apre la mail di contatto. */
+    chiediPreventivo: string;
   };
   lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
   /** L'intestazione della sezione Design. */
@@ -106,7 +108,7 @@ export const TESTI: Record<Lingua, Testi> = {
       porta: 'Porta il tuo progetto',
       marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
       // Scritte approvate da Alberto il 7/12/2026, senza virgole. Le idee sono testi di prova generici.
-      rapide: 'le cose più usate',
+      rapide: 'le funzioni più usate',
       segnale: {
         prima: 'Le tue idee sparse',
         dopo: 'Il tuo progetto costruito da te',
@@ -148,6 +150,7 @@ export const TESTI: Record<Lingua, Testi> = {
       listino: 'prezzo di listino',
       alternativa: 'una prima call gratuita di 30 minuti',
       preventivo: 'Gli interventi diretti sul tuo progetto sono a preventivo.',
+      chiediPreventivo: 'Scrivimi per un preventivo',
     },
     lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
     design: {
