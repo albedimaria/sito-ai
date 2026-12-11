@@ -47,7 +47,7 @@ const breve = GRADINI.map((g) => {
 const totale = breve.reduce((s, r) => s + r.min, 0);
 ---
 
-<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
+<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang} lezione={{ argomento: NOME_GRADINO[d.gradino], tempo: d.tempo, aggiornato: d.aggiornato }}>
   <div class="wrap lez">
     <aside class="toc" data-pagefind-ignore>
       <span class="eyebrow">{t.gradino} {posGradino + 1}</span>

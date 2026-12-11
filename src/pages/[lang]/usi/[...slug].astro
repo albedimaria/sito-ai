@@ -29,7 +29,7 @@ const fatti = [
 ].filter(Boolean) as { dt: string; dd: string }[];
 ---
 
-<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
+<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang} lezione={{ argomento: 'Usi', tempo: d.tempo }}>
   <div class="wrap lez">
     <aside class="toc" data-pagefind-ignore>
       <span class="eyebrow">{t.menu.usi}</span>

@@ -4,14 +4,17 @@ import { SITO } from '../config/sito.mjs';
 import { LINGUE, TESTI, url, type Lingua } from '../i18n';
 import Logo from '../components/Logo.astro';
 import { pacchettoDi } from '../lib/contenuti';
+import { briciole, lezione as nodoLezione, sitoWeb } from '../lib/schema';
 
 interface Props {
   titolo: string;
   descrizione?: string;
   lang: Lingua;
+  /** Solo sulle pagine di lezione: aggiunge il nodo LearningResource ai dati strutturati. */
+  lezione?: { argomento: string; tempo?: string; aggiornato?: Date };
 }
 
-const { titolo, descrizione, lang } = Astro.props;
+const { titolo, descrizione, lang, lezione } = Astro.props;
 const t = TESTI[lang];
 
 /**
@@ -48,6 +51,31 @@ const menu = [
 ];
 const inTestata = menu.filter((m) => ['percorso', 'casi', 'capire', 'lavoriamo-insieme'].includes(m.sez));
 const anno = new Date().getFullYear();
+
+/* Anteprima social: un'immagine sola per tutto il sito (public/og.png, 1200×630, generata
+   da tools/og.mjs con il logo e la palette). URL assoluti da SITO.url, via Astro.site. */
+const immagineSocial = new URL('/og.png', Astro.site).href;
+
+/* Dati strutturati JSON-LD (src/lib/schema.ts): il sito con la ricerca in home, le briciole
+   su tutte le altre pagine, la lezione dove la pagina lo dichiara. */
+const nomeSezione: Record<string, string> = {
+  ...Object.fromEntries(menu.map((m) => [m.sez, m.testo])),
+  cerca: t.cerca.titolo,
+};
+const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const pezzi = resto?.split('/').filter(Boolean) ?? [];
+const nodi: Record<string, unknown>[] = [];
+if (resto === '') nodi.push(sitoWeb(lang, Astro.site!, descrizione));
+if (pezzi.length >= 1 && nomeSezione[pezzi[0]]) {
+  const voci = [{ nome: SITO.nome, percorso: url.home(lang) }, { nome: maiuscola(nomeSezione[pezzi[0]]), percorso: `/${lang}/${pezzi[0]}/` }];
+  if (pezzi.length >= 2) voci.push({ nome: titolo, percorso: Astro.url.pathname });
+  nodi.push(briciole(voci, Astro.site!));
+}
+if (lezione && descrizione) {
+  nodi.push(nodoLezione({ nome: titolo, descrizione, percorso: Astro.url.pathname, sito: Astro.site!, lang, ...lezione }));
+}
+/* `</script>` dentro una stringa chiuderebbe il tag: si scappa il `<`. */
+const grafoJson = nodi.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': nodi }).replace(/</g, '\\u003c') : null;
 // Nel piede va il titolo del pacchetto, come nel mock; senza pacchetto, la voce di menu.
 const pacchetto = await pacchettoDi(lang);
 const etichettaOfferta = t.offerta?.eyebrow ?? t.menu.insieme;
@@ -64,11 +92,23 @@ const titoloOfferta = pacchetto?.data.titolo ?? t.menu.insieme;
     {!indicizzabile && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonico} />
     {tradotta && LINGUE.map((l) => <link rel="alternate" hreflang={l} href={new URL(versione(l), Astro.site).href} />)}
-    <meta property="og:type" content="website" />
+    {tradotta && <link rel="alternate" hreflang="x-default" href={new URL(versione('it'), Astro.site).href} />}
+    <meta property="og:type" content={lezione ? 'article' : 'website'} />
     <meta property="og:site_name" content={SITO.nome} />
     <meta property="og:locale" content={t.locale} />
     <meta property="og:title" content={titoloPagina} />
     {descrizione && <meta property="og:description" content={descrizione} />}
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={immagineSocial} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITO.nome} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titoloPagina} />
+    {descrizione && <meta name="twitter:description" content={descrizione} />}
+    <meta name="twitter:image" content={immagineSocial} />
+    {grafoJson && <script type="application/ld+json" set:html={grafoJson} />}
+    <link rel="alternate" type="application/rss+xml" title={SITO.nome} href="/rss.xml" />
     <meta name="theme-color" content="#130b2a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* iPhone, «Aggiungi a Home»: la stessa S a puntini, PNG 180×180 a fondo pieno. */}
