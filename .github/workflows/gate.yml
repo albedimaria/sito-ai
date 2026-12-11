@@ -1,0 +1,25 @@
+# I gate del pass bar a ogni push su main e a ogni PR. Il deploy resta manuale (`npm run deploy`).
+name: gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:content
+      - run: npm run check:noindex
+      - run: npm test

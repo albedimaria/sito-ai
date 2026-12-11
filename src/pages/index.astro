@@ -1,7 +1,8 @@
 ---
 /* La radice rimanda alla home italiana. Pagina scritta a mano (non `redirects` di
    Astro) per avere la certezza che porti anche lei il noindex. */
-const indicizzabile = import.meta.env.SITO_PUBBLICO === 'true';
+import { SITO } from '../config/sito.mjs';
+const indicizzabile = SITO.pubblico || import.meta.env.SITO_PUBBLICO === 'true';
 ---
 
 <!doctype html>

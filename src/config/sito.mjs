@@ -8,6 +8,12 @@ export const SITO = {
   nome: 'Shannon',
   // Segnaposto: si cambia insieme al nome, quando il dominio .com è comprato.
   url: 'https://example.com',
+  /**
+   * Indicizzazione: `false` finché non si lancia, e ogni pagina ha il `noindex`.
+   * Al lancio si mette `true` qui, con un commit: così vale per ogni deploy, da qualunque
+   * macchina, e `npm run check:noindex` passa a controllare che il `noindex` non ci sia più.
+   */
+  pubblico: false,
   autore: 'Alberto Di Maria',
   // Collegamento in uscita per i casi studio (scheda cliente là, racconto del metodo qui).
   portfolio: 'https://albertodimaria.com',

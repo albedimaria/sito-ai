@@ -20,12 +20,12 @@ const t = TESTI[lang];
 /**
  * Indicizzazione: SPENTA finché non si lancia (SPEC, pass bar).
  *
- * Stesso schema di filoconduttore: il default è `noindex`, che è il valore che non fa
- * danni se qualcuno dimentica la variabile. Si accende solo con `SITO_PUBBLICO=true`
- * nelle variabili di build di Cloudflare Pages, e solo quando `npm run check:content`
- * passa. `npm run check:noindex` controlla che il tag sia in tutto il dist/.
+ * Il default è `noindex`. Si accende con `SITO.pubblico = true` in src/config/sito.mjs,
+ * committato: la build gira in locale, e una variabile d'ambiente dimenticata al deploy
+ * rimetterebbe il `noindex` sul sito lanciato. `SITO_PUBBLICO=true` resta per una prova
+ * locale. `npm run check:noindex` controlla il dist/ nei due versi.
  */
-const indicizzabile = import.meta.env.SITO_PUBBLICO === 'true';
+const indicizzabile = SITO.pubblico || import.meta.env.SITO_PUBBLICO === 'true';
 
 const canonico = new URL(Astro.url.pathname, Astro.site).href;
 const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nome}`;

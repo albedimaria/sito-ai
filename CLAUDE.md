@@ -5,7 +5,7 @@ Sito che insegna a chi non programma a costruire con Claude (gradini per azione:
 ## Comandi del pass bar
 - `npm run build`: build Astro e indice Pagefind, deve uscire 0.
 - `npm run check:content`: gate dei contenuti della SPEC. Oggi fallisce, ed è giusto: passa solo con ≥6 lezioni IT (≥2 per gradino), ≥2 casi con link a lezioni esistenti e un prezzo numerico. "Capire" è fuori dal gate. I file con `segnaposto: true` non contano.
-- `npm run check:noindex` (dopo la build): ogni pagina del `dist/` ha il `noindex`. Si toglie solo al lancio, con `SITO_PUBBLICO=true` nel build di Cloudflare.
+- `npm run check:noindex` (dopo la build): ogni pagina del `dist/` ha il `noindex`. Si toglie solo al lancio, con `pubblico: true` in `src/config/sito.mjs` (committato); da lì il check controlla che il `noindex` non ci sia.
 - `npm test`: i test del gate dei contenuti.
 
 ## Dove sta cosa
