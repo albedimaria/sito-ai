@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang as Lingua;
 const { corso } = Astro.props;
 const t = TESTI[lang];
-const tc = t.corsi!;
+/* ES ed EN non hanno ancora i testi dei corsi: si usano quelli IT finché non arrivano. */
+const tc = t.corsi ?? TESTI.it.corsi!;
 const d = corso.data;
 const slug = slugDi(corso.id);
 

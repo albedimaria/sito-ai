@@ -49,7 +49,7 @@ export function mailRiserva({ corso, lingua }) {
  * mail si scrive nel log senza destinatario e conta come mandata; altrimenti è un errore, così
  * in produzione un'iscrizione non sembra riuscita quando le mail non partono.
  */
-export async function manda(env, { a, oggetto, html, testo, disiscrizione, rispondiA }) {
+export async function manda(env, { a, oggetto, html, testo, disiscrizione, rispondiA, chiave }) {
   if (!env.RESEND_API_KEY) {
     if (env.MAIL_DEV === '1') {
       console.log(`[mail dev] ${oggetto}\n${testo}`);
@@ -60,8 +60,10 @@ export async function manda(env, { a, oggetto, html, testo, disiscrizione, rispo
   const headers = disiscrizione ? { 'List-Unsubscribe': `<${disiscrizione}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } : undefined;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    // `chiave`: Resend non manda due volte la stessa mail con la stessa Idempotency-Key (24 ore).
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', ...(chiave ? { 'Idempotency-Key': chiave } : {}) },
     body: JSON.stringify({ from: env.MAIL_FROM, to: [a], subject: oggetto, html, text: testo, headers, reply_to: rispondiA }),
   });
-  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  // Solo lo stato: il corpo della risposta può contenere l'indirizzo, che nei log non va.
+  if (!r.ok) throw new Error(`Resend ${r.status}`);
 }

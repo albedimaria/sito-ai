@@ -86,6 +86,9 @@ type Testi = {
     privacyLink: string;
     scala: string;
     esito: Record<'inviata' | 'confermata' | 'disiscritto' | 'riserva' | 'errore', string>;
+    /** Le pagine con il bottone a cui portano i link delle mail (conferma e disiscrizione). */
+    conferma: { testo: string; bottone: string };
+    disiscrizione: { testo: string; bottone: string };
     torna: string;
   };
   /** L'intestazione della sezione Design. */
@@ -194,6 +197,8 @@ export const TESTI: Record<Lingua, Testi> = {
         riserva: 'Ho ricevuto la tua richiesta e ti rispondo per mail.',
         errore: "L'invio non è riuscito, riprova tra qualche minuto.",
       },
+      conferma: { testo: 'Per ricevere le lezioni del corso conferma la tua iscrizione.', bottone: "Confermo l'iscrizione" },
+      disiscrizione: { testo: 'Premi il bottone per non ricevere altre mail del corso.', bottone: 'Disiscriviti' },
       torna: 'Torna ai corsi',
     },
     design: {

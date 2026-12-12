@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, type Lingua } from '../../../i18n';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const tc = t.corsi ?? TESTI.it.corsi!;
+---
+
+{/* Il link della mail porta qui con ?t=<token>: l'azione parte solo con il bottone, perché i filtri
+    della posta aprono i link da soli (worker/index.mjs). Lo script copia il token nel modulo. */}
+<Base titolo={t.corsi?.titolo ?? t.menu.corsi} lang={lang}>
+  <div class="wrap page-h esito">
+    <p class="esito-msg">{tc.conferma.testo}</p>
+    <form method="post" action="/api/conferma" class="mt-6">
+      <input type="hidden" name="t" id="token" />
+      <button class="btn btn-pieno" type="submit">{tc.conferma.bottone}</button>
+    </form>
+  </div>
+  <script is:inline>
+    document.getElementById('token').value = new URLSearchParams(location.search).get('t') || '';
+  </script>
+</Base>
