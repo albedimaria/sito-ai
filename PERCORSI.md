@@ -104,7 +104,9 @@ Titolo e descrizione del percorso, titoli dei 5 lavori, testo della pagina e del
 8. Screenshot della pagina del percorso su telefono e computer mandati ad Alberto prima della pubblicazione, e suo ok.
 9. `/code-review` sul diff senza problemi aperti.
 
+### Route (Alberto, 12/12/2026)
+Il percorso delle lezioni passa da `/it/percorso/` a `/it/lezioni/`, il prodotto va su `/it/corsi/` e `/it/corsi/<slug>/` (al posto di `/it/percorsi/` nei punti 3 e nel pass bar). La rinomina si fa prima del lancio, finché il sito è `noindex`: menu, link interni nei contenuti (oltre 20 file con `/percorso`), sitemap, ricerca. Pass bar aggiunto: nessun link a `/percorso/` nel `dist/` e nessun link rotto.
+
 ### Da decidere all'approvazione
-- Il nome della route: `/it/percorsi/` sta accanto a `/it/percorso/`, che è già il percorso delle lezioni 0-31, e può confondere. Alternativa: `/it/in-5-settimane/` o un nome che sceglie Alberto.
 - La riga della SPEC «niente corso a pagamento» va aggiornata: `SPEC.md` non lo tocco senza il tuo ok.
 - La data della prima cohort.
