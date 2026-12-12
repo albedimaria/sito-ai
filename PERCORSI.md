@@ -74,7 +74,7 @@ Fuori dai percorsi: sessioni-in-parallelo, gara-a-tempo, skill-da-fonti, skill-e
 5. **Pagina e iscrizione** (Alberto, 12/12/2026). Una pagina per percorso da una collezione `percorsi` che punta agli id delle lezioni, con le due strade (gratis per mail, con revisione) e i posti come limite dichiarato. Niente pagamento online: modulo di riserva e fattura come per il 1:1. Mail con i servizi già in uso (Resend o simili), scelta tecnica delegata a Claude e da chiudere in build; MailerLite Free resta la riserva (250 iscritti, 3 automazioni). La galleria dei lavori, con il permesso di chi li ha fatti, viene dopo la prima cohort.
 6. **Grafiche Instagram e profilo Instagram di Shannon: rimandati** (Alberto, 12/12/2026). Prima il percorso sul sito, poi promozione e account. Nota in `TODO.md`, «Idee aperte».
 
-## 4. SPEC del percorso A (da approvare)
+## 4. SPEC del percorso A (approvata da Alberto il 12/12/2026)
 
 ### Obiettivo
 Il percorso A, «Claude sul tuo lavoro» (etichetta di lavoro), online su Shannon in italiano: una pagina con 5 lavori finiti in 5 settimane più la settimana 0, due strade (gratis per mail, con revisione a 350 €), l'iscrizione alla sequenza di mail e la riserva del posto. È il prodotto di punta del sito e porta al Progetto 1:1, da cui si scala il prezzo del percorso.
