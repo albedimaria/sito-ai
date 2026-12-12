@@ -13,7 +13,7 @@ Le decisioni che costano, come un progetto da mesi, un acquisto importante o un 
 
 ## Domande per decidere
 
-Nella lezione [Chiedere bene](/it/percorso/chiedere-bene/) Claude ti fa le domande per capire cosa ti serve. Qui le domande servono a mettere alla prova una scelta, quindi cambiano tre cose: Claude prima fa la mappa delle scelte, in ordine, perché alcune dipendono dalle altre, poi su ogni scelta propone una risposta con il suo rischio, e quando rispondi in modo vago o contraddici una cosa decisa prima te lo fa notare. Alla fine scrive il riepilogo delle decisioni, con il perché di ognuna e le cose rimaste aperte.
+Nella lezione [Chiedere bene](/it/lezioni/chiedere-bene/) Claude ti fa le domande per capire cosa ti serve. Qui le domande servono a mettere alla prova una scelta, quindi cambiano tre cose: Claude prima fa la mappa delle scelte, in ordine, perché alcune dipendono dalle altre, poi su ogni scelta propone una risposta con il suo rischio, e quando rispondi in modo vago o contraddici una cosa decisa prima te lo fa notare. Alla fine scrive il riepilogo delle decisioni, con il perché di ognuna e le cose rimaste aperte.
 
 ## La skill domande
 
@@ -32,7 +32,7 @@ Ho già deciso [cosa non voglio rimettere in discussione].
 Se sbaglio mi costa [tempo, soldi, altro].
 ```
 
-Rispondi alle domande una per una: se la proposta di Claude va bene basta «sì», e quando non sei d'accordo spiega il perché, perché finisce nel riepilogo. Quando la mappa è lunga, l'intervista può prendere molti messaggi, quindi sul piano gratuito conviene farla in un momento in cui il limite è appena ripartito, come nella lezione [Quando finiscono i messaggi](/it/percorso/quando-finiscono-i-messaggi/).
+Rispondi alle domande una per una: se la proposta di Claude va bene basta «sì», e quando non sei d'accordo spiega il perché, perché finisce nel riepilogo. Quando la mappa è lunga, l'intervista può prendere molti messaggi, quindi sul piano gratuito conviene farla in un momento in cui il limite è appena ripartito, come nella lezione [Quando finiscono i messaggi](/it/lezioni/quando-finiscono-i-messaggi/).
 
 > [!errore]
 > **Il sì a tutto.** Rispondere «sì» a ogni proposta senza leggerla dà un riepilogo che è la decisione di Claude, quindi sulle scelte che contano conviene fermarsi e chiedersi se la proposta va bene per te.

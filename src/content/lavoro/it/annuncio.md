@@ -17,7 +17,7 @@ La prima volta la skill ti chiede il CV e poi qualche domanda che il CV non dice
 
 > [!procedura]
 > 1. Scarica [annuncio.zip](/scarica/annuncio.zip) e caricalo come nella lezione Prima di iniziare.
-> 2. Crea un progetto «Candidature», come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/).
+> 2. Crea un progetto «Candidature», come nella lezione [Progetti e memoria](/it/lezioni/progetti-e-memoria/).
 > 3. In una chat del progetto carica il CV e scrivi «Usa la skill annuncio: prepariamo il mio profilo».
 > 4. Rispondi alle domande e aggiungi il file `profilo.md` che ti dà ai file del progetto.
 > 5. Da lì in poi, in una chat del progetto incolla il testo dell'annuncio.
@@ -37,7 +37,7 @@ Le cinque voci sono i requisiti coperti (35 punti), il settore (25), l'esperienz
 Ne leggo tre o quattro al giorno e voglio il verdetto in dieci secondi, quindi la mia skill risponde con cinque righe e basta, e il CV e la lettera li prepara solo se glieli chiedo. La cosa che mi ha insegnato di più è l'esperienza nascosta: ci sono annunci che non scrivono gli anni ma chiedono piena autonomia, rapporto diretto con il CTO e le scelte tecniche affidate a chi entra, e quelli cercano una persona più esperta di quanto dica il testo. Adesso la skill riconosce quei segnali e li conta come se gli anni fossero scritti.
 
 > [!approfondimento] Per chi ha un piano a pagamento
-> Gli annunci che arrivano per mail si possono smistare da soli: con il connettore della posta e un'attività programmata, come nelle lezioni [Collegare Claude alla posta](/it/percorso/connettori/) e [Le attività programmate](/it/percorso/attivita-programmate/), Claude legge la sera le mail con gli annunci, scarta quelli che toccano le tue esclusioni e ti lascia una lista in ordine di punteggio. Per non rivedere gli stessi annunci tieni un file con quelli già letti. La candidatura resta tua: la lista dice dove guardare, e il click lo fai tu.
+> Gli annunci che arrivano per mail si possono smistare da soli: con il connettore della posta e un'attività programmata, come nelle lezioni [Collegare Claude alla posta](/it/lezioni/connettori/) e [Le attività programmate](/it/lezioni/attivita-programmate/), Claude legge la sera le mail con gli annunci, scarta quelli che toccano le tue esclusioni e ti lascia una lista in ordine di punteggio. Per non rivedere gli stessi annunci tieni un file con quelli già letti. La candidatura resta tua: la lista dice dove guardare, e il click lo fai tu.
 
 > [!esercizio]
 > Prepara il profilo e prova la skill su tre annunci: uno che ti sembra perfetto, uno a metà e uno lontano.

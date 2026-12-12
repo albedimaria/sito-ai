@@ -6,12 +6,14 @@ Sito che insegna a chi non programma a costruire con Claude (gradini per azione:
 - `npm run build`: build Astro e indice Pagefind, deve uscire 0.
 - `npm run check:content`: gate dei contenuti della SPEC. Oggi fallisce, ed è giusto: passa solo con ≥6 lezioni IT (≥2 per gradino), ≥2 casi con link a lezioni esistenti e un prezzo numerico. "Capire" è fuori dal gate. I file con `segnaposto: true` non contano.
 - `npm run check:noindex` (dopo la build): ogni pagina del `dist/` ha il `noindex`. Si toglie solo al lancio, con `pubblico: true` in `src/config/sito.mjs` (committato); da lì il check controlla che il `noindex` non ci sia.
-- `npm test`: i test del gate dei contenuti.
+- `npm run check:links` (dopo la build): ogni link interno del `dist/` esiste e nessuno punta più a `/percorso/`.
+- `npm test`: i test del gate dei contenuti, della pagina dei corsi nel `dist/` e della logica del Worker.
 
 ## Dove sta cosa
 - Il nome del sito è solo in `src/config/sito.mjs` (`SITO.nome`, oggi `[nome]`).
 - Contenuti in `src/content/<collezione>/<lingua>/`: `lezioni` (campo `gradino`: `chiedere` | `affidare` | `costruire`), `casi` (campo `lezioni` con id `it/<slug>`), `schede` (sezione Capire, campi `tipo` e `livello`), `pacchetto/<lingua>.md` (campo `prezzo`).
 - Blocchi delle lezioni: `> [!procedura]`, `> [!verifica]` (con `- [ ]`), `> [!errore]` (vedi `src/lib/remark-blocchi.mjs`).
+- Corsi a risultato (`PERCORSI.md`): contenuti in `src/content/corsi/<lingua>/`, pagine in `/<lingua>/corsi/`; moduli e mail nel Worker `worker/` con D1 (`migrations/`) e Resend. In locale: `.dev.vars` con `MAIL_DEV=1`, poi `npx wrangler@4 dev`.
 - Testi dell'interfaccia in `src/i18n/index.ts`. Si popola solo IT; ES ed EN hanno le route.
 
 ## Regole

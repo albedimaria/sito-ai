@@ -28,7 +28,7 @@ export const NOME_GRADINO: Record<Gradino, string> = {
 
 type Testi = {
   locale: string;
-  menu: { percorso: string; casi: string; capire: string; design: string; lavoro: string; usi: string; skill: string; insieme: string; apri: string };
+  menu: { percorso: string; corsi: string; casi: string; capire: string; design: string; lavoro: string; usi: string; skill: string; insieme: string; apri: string };
   cerca: { segnaposto: string; titolo: string; nessuno: string };
   inPreparazione: string;
   piede: { sezioni: string; indipendente: string };
@@ -70,6 +70,24 @@ type Testi = {
     chiediPreventivo: string;
   };
   lezione?: { tempo: string; serve: string; prima: string; percorso: string; lezione: string };
+  /**
+   * I testi d'interfaccia dei corsi a risultato (PERCORSI.md). Il copy del corso sta nel suo file;
+   * qui ci sono le etichette e i messaggi dei moduli. `primi` e `riga` hanno {n}, {posti} e {data}.
+   */
+  corsi?: {
+    titolo: string;
+    settimana: string;
+    lezioni: string;
+    primi: string;
+    riga: string;
+    mail: string;
+    nome: string;
+    privacy: string;
+    privacyLink: string;
+    scala: string;
+    esito: Record<'inviata' | 'confermata' | 'disiscritto' | 'riserva' | 'errore', string>;
+    torna: string;
+  };
   /** L'intestazione della sezione Design. */
   design?: { titolo: string; testo: string };
   /** L'intestazione della sezione Ricerca lavoro. */
@@ -91,7 +109,7 @@ type Testi = {
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', usi: 'usi', skill: 'skill che uso', insieme: 'lavoriamo insieme', apri: 'menu' },
+    menu: { percorso: 'percorso', corsi: 'corsi', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', usi: 'usi', skill: 'skill che uso', insieme: 'lavoriamo insieme', apri: 'menu' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -155,6 +173,29 @@ export const TESTI: Record<Lingua, Testi> = {
       chiediPreventivo: 'Scrivimi per un preventivo',
     },
     lezione: { tempo: 'tempo', serve: 'serve', prima: 'prima', percorso: 'percorso', lezione: 'lezione' },
+    corsi: {
+      // BOZZA del 12/12/2026: etichette e messaggi dei moduli, da far rileggere ad Alberto.
+      // `primi` e `riga` ricompongono il copy approvato («190 € per i primi 5», «12 posti, inizio lunedì 1 febbraio.»).
+      titolo: 'Corsi',
+      settimana: 'settimana',
+      lezioni: 'le lezioni',
+      primi: 'per i primi {n}',
+      riga: '{posti} posti, inizio {data}.',
+      mail: 'La tua mail',
+      nome: 'Il tuo nome',
+      // {link} diventa il link all'informativa, con il testo di `privacyLink`.
+      privacy: "Ho letto l'{link}.",
+      privacyLink: 'informativa sulla privacy',
+      scala: 'Chi ha seguito un corso con revisione paga il Progetto meno il prezzo del corso.',
+      esito: {
+        inviata: "Ti ho mandato una mail per confermare l'iscrizione.",
+        confermata: "L'iscrizione è confermata e la prima lezione è già nella tua casella.",
+        disiscritto: 'Non riceverai altre mail del corso.',
+        riserva: 'Ho ricevuto la tua richiesta e ti rispondo per mail.',
+        errore: "L'invio non è riuscito, riprova tra qualche minuto.",
+      },
+      torna: 'Torna ai corsi',
+    },
     design: {
       // BOZZA da far rileggere ad Alberto.
       titolo: 'Un sito fatto con Claude che non sembri fatto da Claude',
@@ -191,7 +232,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', usi: 'usos', skill: 'skills que uso', insieme: 'trabajemos juntos', apri: 'menú' },
+    menu: { percorso: 'recorrido', corsi: 'cursos', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', usi: 'usos', skill: 'skills que uso', insieme: 'trabajemos juntos', apri: 'menú' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -204,7 +245,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', usi: 'everyday', skill: 'skills I use', insieme: 'work with me', apri: 'menu' },
+    menu: { percorso: 'path', corsi: 'courses', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', usi: 'everyday', skill: 'skills I use', insieme: 'work with me', apri: 'menu' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
@@ -220,8 +261,8 @@ export const TESTI: Record<Lingua, Testi> = {
 /** Percorsi delle sezioni, uguali in tutte le lingue: cambia solo il prefisso. */
 export const url = {
   home: (l: Lingua) => `/${l}/`,
-  percorso: (l: Lingua) => `/${l}/percorso/`,
-  lezione: (l: Lingua, slug: string) => `/${l}/percorso/${slug}/`,
+  percorso: (l: Lingua) => `/${l}/lezioni/`,
+  lezione: (l: Lingua, slug: string) => `/${l}/lezioni/${slug}/`,
   casi: (l: Lingua) => `/${l}/casi/`,
   caso: (l: Lingua, slug: string) => `/${l}/casi/${slug}/`,
   capire: (l: Lingua) => `/${l}/capire/`,
@@ -234,6 +275,10 @@ export const url = {
   lezioneUsi: (l: Lingua, slug: string) => `/${l}/usi/${slug}/`,
   skill: (l: Lingua) => `/${l}/skill/`,
   paginaSkill: (l: Lingua, slug: string) => `/${l}/skill/${slug}/`,
+  corsi: (l: Lingua) => `/${l}/corsi/`,
+  corso: (l: Lingua, slug: string) => `/${l}/corsi/${slug}/`,
+  esitoCorsi: (l: Lingua) => `/${l}/corsi/esito/`,
+  privacy: (l: Lingua) => `/${l}/privacy/`,
   insieme: (l: Lingua) => `/${l}/lavoriamo-insieme/`,
   cerca: (l: Lingua) => `/${l}/cerca/`,
 };

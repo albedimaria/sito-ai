@@ -82,3 +82,17 @@ export function fasciaLeggibile(min: number | string, max: number | string, valu
   if (typeof min !== 'number' || typeof max !== 'number' || min === max) return prezzoLeggibile(min, valuta);
   return `${prezzoLeggibile(min, valuta)}–${migliaia(max)}`;
 }
+
+/** I corsi a risultato pubblicati (PERCORSI.md), in ordine. */
+export async function corsiDi(lang: Lingua) {
+  const tutti = await getCollection('corsi', (c) => c.data.lingua === lang && c.data.stato === 'pubblicato');
+  return tutti.sort((a, b) => a.data.ordine - b.data.ordine);
+}
+
+/** «lunedì 1 febbraio»: la data d'inizio di una cohort come si legge sul sito. */
+export const dataCohort = (data: Date, locale = 'it-IT') =>
+  data.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Rome' });
+
+/** Sostituisce {chiave} in un testo d'interfaccia. */
+export const riempi = (testo: string, valori: Record<string, string | number>) =>
+  testo.replace(/\{(\w+)\}/g, (_, k) => String(valori[k] ?? `{${k}}`));

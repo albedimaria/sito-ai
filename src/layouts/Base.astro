@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { CF_ANALYTICS_TOKEN, SITO } from '../config/sito.mjs';
 import { LINGUE, TESTI, url, type Lingua } from '../i18n';
 import Logo from '../components/Logo.astro';
-import { pacchettoDi, skillDi } from '../lib/contenuti';
+import { corsiDi, pacchettoDi, skillDi } from '../lib/contenuti';
 import { briciole, lezione as nodoLezione, sitoWeb } from '../lib/schema';
 
 interface Props {
@@ -36,12 +36,14 @@ const titoloPagina = titolo === SITO.nome ? SITO.nome : `${titolo} · ${SITO.nom
 const conPrefisso = Astro.url.pathname.match(/^\/(?:it|es|en)\/(.*)$/);
 const resto = conPrefisso ? conPrefisso[1] : null;
 const sezione = resto?.split('/')[0] ?? '';
-const sezioniComuni = ['', 'percorso', 'casi', 'capire', 'design', 'lavoro', 'usi', 'skill', 'lavoriamo-insieme', 'cerca'];
+const sezioniComuni = ['', 'corsi', 'lezioni', 'casi', 'capire', 'design', 'lavoro', 'usi', 'skill', 'lavoriamo-insieme', 'cerca'];
 const tradotta = resto !== null && resto.split('/').filter(Boolean).length <= 1 && sezioniComuni.includes(sezione);
 const versione = (l: Lingua) => (tradotta ? `/${l}/${resto}` : url.home(l));
 
 const menu = [
-  { href: url.percorso(lang), testo: t.menu.percorso, sez: 'percorso' },
+  /* Il corso a risultato è il prodotto di punta (PERCORSI.md): compare se in questa lingua ce n'è uno. */
+  ...((await corsiDi(lang)).length > 0 ? [{ href: url.corsi(lang), testo: t.menu.corsi, sez: 'corsi' }] : []),
+  { href: url.percorso(lang), testo: t.menu.percorso, sez: 'lezioni' },
   { href: url.casi(lang), testo: t.menu.casi, sez: 'casi' },
   { href: url.capire(lang), testo: t.menu.capire, sez: 'capire' },
   { href: url.design(lang), testo: t.menu.design, sez: 'design' },
@@ -51,7 +53,7 @@ const menu = [
   ...((await skillDi(lang)).length > 0 ? [{ href: url.skill(lang), testo: t.menu.skill, sez: 'skill' }] : []),
   { href: url.insieme(lang), testo: t.menu.insieme, sez: 'lavoriamo-insieme' },
 ];
-const inTestata = menu.filter((m) => ['percorso', 'casi', 'capire', 'lavoriamo-insieme'].includes(m.sez));
+const inTestata = menu.filter((m) => ['corsi', 'lezioni', 'casi', 'capire', 'lavoriamo-insieme'].includes(m.sez));
 const anno = new Date().getFullYear();
 
 /* Anteprima social: un'immagine sola per tutto il sito (public/og.png, 1200×630, generata

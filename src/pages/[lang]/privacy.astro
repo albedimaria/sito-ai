@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TESTI, pathsLingue, type Lingua } from '../../i18n';
+import { SITO, MAIL_CONTATTO } from '../../config/sito.mjs';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+/* BOZZA del 12/12/2026, scritta da Claude per i moduli dei corsi: va riletta da Alberto.
+   Solo IT; le altre lingue mostrano «in preparazione». */
+---
+
+<Base titolo="Informativa sulla privacy" lang={lang}>
+  <div class="wrap page-h">
+    <h1>{lang === 'it' ? 'Informativa sulla privacy' : t.inPreparazione}</h1>
+  </div>
+  {lang === 'it' && (
+    <section class="wrap">
+      <div class="art testo">
+        <p>Il titolare del trattamento è {SITO.autore}, che puoi contattare all'indirizzo <a href={`mailto:${MAIL_CONTATTO}`}>{MAIL_CONTATTO}</a>.</p>
+        <h2>Quali dati raccolgo</h2>
+        <p>Con l'iscrizione gratuita a un corso raccolgo il tuo indirizzo mail, la data dell'iscrizione e della conferma. Con la riserva di un posto raccolgo anche il tuo nome.</p>
+        <h2>Perché li uso</h2>
+        <p>Uso la mail dell'iscrizione per mandarti le lezioni del corso, una a settimana, sulla base del consenso che dai confermando l'iscrizione. Uso nome e mail della riserva per risponderti e preparare la fattura, sulla base della tua richiesta.</p>
+        <h2>Per quanto li conservo</h2>
+        <p>Cancello la mail dell'iscrizione quando ti disiscrivi con il link in fondo a ogni mail, e un'iscrizione non confermata dopo sette giorni. Conservo i dati della riserva per il tempo richiesto dagli obblighi fiscali.</p>
+        <h2>Chi li tratta per mio conto</h2>
+        <p>Il sito e il database degli iscritti stanno su Cloudflare, e le mail partono con Resend. Nessun dato viene venduto o ceduto ad altri.</p>
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiedermi in qualsiasi momento di vedere, correggere o cancellare i tuoi dati scrivendo all'indirizzo qui sopra, e puoi presentare reclamo al Garante per la protezione dei dati personali.</p>
+      </div>
+    </section>
+  )}
+</Base>

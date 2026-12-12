@@ -18,7 +18,7 @@ ship-check legge la cartella del progetto e la confronta con sedici voci, dal fr
 
 Alla fine scrive tutto in un file, `PROD_AUDIT.md`, e chiude con i due buchi che conviene chiudere subito, quelli che valgono di più rispetto al lavoro che chiedono. Il codice non lo tocca: le correzioni le propone, e decido io quali fare e in che ordine.
 
-Le domande che ship-check si fa sono le stesse della lezione [Prima di dire che è pronto, le domande di produzione](/it/percorso/domande-di-produzione/), che le spiega una per una. ship-check le passa tutte in un giro e lascia una pagella da confrontare con quella del controllo successivo.
+Le domande che ship-check si fa sono le stesse della lezione [Prima di dire che è pronto, le domande di produzione](/it/lezioni/domande-di-produzione/), che le spiega una per una. ship-check le passa tutte in un giro e lascia una pagella da confrontare con quella del controllo successivo.
 
 ## Quando la lancio
 

@@ -44,7 +44,7 @@ Nella stessa pagina ci sono i due interruttori: **Genera memoria dalle chat** de
 
 ## La memoria nei progetti
 
-Ogni progetto ha una memoria sua: dentro un progetto Claude usa quella del progetto insieme alla memoria delle chat fuori dai progetti, mai quella di altri progetti. Per un lavoro che deve restare isolato si spegne il collegamento alla memoria dell'account, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/), e per una chat sola si spegne **Memoria** dal menu **+** prima del primo messaggio.
+Ogni progetto ha una memoria sua: dentro un progetto Claude usa quella del progetto insieme alla memoria delle chat fuori dai progetti, mai quella di altri progetti. Per un lavoro che deve restare isolato si spegne il collegamento alla memoria dell'account, come nella lezione [Progetti e memoria](/it/lezioni/progetti-e-memoria/), e per una chat sola si spegne **Memoria** dal menu **+** prima del primo messaggio.
 
 ## La skill ricorda
 
@@ -66,7 +66,7 @@ La skill **ricorda** fa il passaggio esplicito a fine chat: rilegge la conversaz
 
 ## Il mio caso
 
-Io uso la memoria in modo attivo. In Claude Code ho un file di istruzioni globali di un centinaio di righe con le regole che valgono in tutti i progetti, e una memoria di 131 note divise in otto temi, dove ogni nota contiene un fatto solo, il motivo e il modo di applicarlo. Quando una correzione mi sembra destinata a ripetersi chiedo a Claude di salvarla in memoria, e quando una nota diventa una regola fissa la sposto nelle istruzioni. Le decisioni sui progetti invece stanno nel mio second brain, come nella lezione [Il tuo second brain](/it/percorso/second-brain/), perché lì le posso leggere anch'io.
+Io uso la memoria in modo attivo. In Claude Code ho un file di istruzioni globali di un centinaio di righe con le regole che valgono in tutti i progetti, e una memoria di 131 note divise in otto temi, dove ogni nota contiene un fatto solo, il motivo e il modo di applicarlo. Quando una correzione mi sembra destinata a ripetersi chiedo a Claude di salvarla in memoria, e quando una nota diventa una regola fissa la sposto nelle istruzioni. Le decisioni sui progetti invece stanno nel mio second brain, come nella lezione [Il tuo second brain](/it/lezioni/second-brain/), perché lì le posso leggere anch'io.
 
 > [!esercizio]
 > Apri **Memoria di Claude** e leggi le voci. Per ognuna decidi se è giusta, se è vecchia o se è una regola che dovrebbe stare nelle istruzioni, poi correggi, cancella o sposta. Alla fine della prossima chat usa la skill **ricorda** e confronta quello che propone con quello che Claude aveva già salvato da solo.

@@ -462,3 +462,24 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
   .card, .btn, .card .ar { transition: none; }
   a.card:hover, a.card:focus-visible { transform: none; }
 }
+
+/* Corsi a risultato (PERCORSI.md): le settimane in griglia e i due moduli nelle formule dell'offerta. */
+@layer components {
+  .settimane { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; }
+  .settimane > .card { min-height: 0; }
+  .settimane .pagine { margin-top: 14px; display: grid; gap: 6px; font-size: 15px; }
+  .settimane .pagine a { color: var(--color-grigio); }
+  .settimane .pagine a:hover { color: var(--color-accento); }
+  .strade .formula { min-height: 0; }
+  .campo { display: grid; gap: 6px; font-size: 15px; color: var(--color-grigio); }
+  .campo input { background: var(--color-carta); border: 1px solid var(--color-linea); border-radius: var(--radius-card); color: var(--color-inchiostro); padding: 10px 12px; font: inherit; font-size: 16px; }
+  .campo input:focus-visible { outline: 2px solid var(--color-accento); outline-offset: 1px; }
+  .spunta { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--color-grigio); }
+  .spunta input { margin-top: 4px; accent-color: var(--color-accento); }
+  .esca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .esito .esito-msg { font-size: 20px; }
+}
+@media (max-width: 900px) {
+  .settimane { grid-template-columns: 1fr; }
+  .strade { grid-template-columns: 1fr; }
+}

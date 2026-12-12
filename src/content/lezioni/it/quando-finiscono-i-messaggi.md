@@ -32,7 +32,7 @@ L'utilizzo è uno solo per tutto quello che fai con lo stesso account, sul sito,
 > [!procedura]
 > 1. Quando cambi argomento apri una chat nuova, e quando una chat è diventata lunga chiedi a Claude un riassunto dei punti decisi e incollalo in una chat nuova.
 > 2. Allega solo la parte del file che serve, come le pagine giuste di un PDF o il foglio giusto di un Excel.
-> 3. Per i documenti che usi sempre fai un progetto, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/): nei progetti Claude legge solo le parti che servono alla domanda, invece di rileggere tutto.
+> 3. Per i documenti che usi sempre fai un progetto, come nella lezione [Progetti e memoria](/it/lezioni/progetti-e-memoria/): nei progetti Claude legge solo le parti che servono alla domanda, invece di rileggere tutto.
 > 4. Se la chat non ha bisogno di informazioni aggiornate, spegni la ricerca web e i connettori dal menu **+**.
 > 5. Quando arrivi al limite, il messaggio di Claude ti dice a che ora si azzera: nel frattempo prepara la richiesta successiva, così quando riparti la mandi subito.
 
@@ -47,7 +47,7 @@ L'utilizzo è uno solo per tutto quello che fai con lo stesso account, sul sito,
 
 ## Il mio caso
 
-Una volta ho chiesto a una chat che faceva da PM su un progetto, come nella lezione [Più sessioni insieme](/it/percorso/sessioni-in-parallelo/), di salvare il lavoro nel mio vault di appunti, e lei ha girato il comando alle dieci sottochat che coordinava, che sono partite tutte insieme: in tre minuti ho finito il limite di una sessione da cinque ore, perché il limite è uno solo per tutte le sessioni e dieci sessioni che lavorano insieme lo consumano dieci volte più in fretta.
+Una volta ho chiesto a una chat che faceva da PM su un progetto, come nella lezione [Più sessioni insieme](/it/lezioni/sessioni-in-parallelo/), di salvare il lavoro nel mio vault di appunti, e lei ha girato il comando alle dieci sottochat che coordinava, che sono partite tutte insieme: in tre minuti ho finito il limite di una sessione da cinque ore, perché il limite è uno solo per tutte le sessioni e dieci sessioni che lavorano insieme lo consumano dieci volte più in fretta.
 
 > [!esercizio]
 > Prendi la chat più lunga che hai aperto in questi giorni e spostala in una chat nuova.

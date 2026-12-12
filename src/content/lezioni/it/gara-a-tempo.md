@@ -27,13 +27,13 @@ Nei primi venti minuti non si scrive codice.
 
 1. Si legge tutto il brief, e si fa scrivere a Claude in un file il compito, il punteggio e i vincoli.
 2. Si fa una tabella con ogni parte della gara, i punti che vale e quanto è incerta: le parti che valgono tanto e sono incerte ricevono per prime il lavoro e i controlli.
-3. Si scrive la SPEC con la pass bar, come nella lezione [Il primo progetto nella scheda Code](/it/percorso/primo-progetto/), e solo dopo si apre il codice.
-4. Se il lavoro si divide, si aprono le sessioni per parte, come nella lezione [Più sessioni insieme, con una che fa da PM](/it/percorso/sessioni-in-parallelo/), dividendo per punti in palio e non per come è fatto il programma. Se c'è una giuria, la presentazione e l'aspetto dell'app sono parti che valgono punti, e vanno avanti fin da subito.
+3. Si scrive la SPEC con la pass bar, come nella lezione [Il primo progetto nella scheda Code](/it/lezioni/primo-progetto/), e solo dopo si apre il codice.
+4. Se il lavoro si divide, si aprono le sessioni per parte, come nella lezione [Più sessioni insieme, con una che fa da PM](/it/lezioni/sessioni-in-parallelo/), dividendo per punti in palio e non per come è fatto il programma. Se c'è una giuria, la presentazione e l'aspetto dell'app sono parti che valgono punti, e vanno avanti fin da subito.
 
 ## Il lavoro
 
 - Ogni compito ha il suo controllo scritto prima di partire, e si salva solo quello che lo passa.
-- I test coprono tutto quello che verrà valutato, con almeno un caso per ogni tipo di richiesta che il brief annuncia, perché un risultato pieno sui casi che hai scritto tu misura solo quelli, come nella lezione [Dire a Claude quando ha finito](/it/percorso/criterio-di-fine/).
+- I test coprono tutto quello che verrà valutato, con almeno un caso per ogni tipo di richiesta che il brief annuncia, perché un risultato pieno sui casi che hai scritto tu misura solo quelli, come nella lezione [Dire a Claude quando ha finito](/it/lezioni/criterio-di-fine/).
 - Un cambiamento per giro di test: se correggi e aggiungi insieme e il punteggio scende, non sai cosa l'ha fatto scendere.
 - Quello che il brief chiede resta dentro, anche se lo togli e i tuoi test salgono.
 - Prima di correggere si misura, e il deploy si fa presto e spesso.
@@ -54,7 +54,7 @@ La skill **gara** (nell'app le trovi nella pagina **Plugin**) segue i quattro mo
 
 > [!procedura]
 > 1. Copia l'indirizzo di [questo link](/scarica/gara/SKILL.md).
-> 2. In Claude Code scrivi: «Installa come skill personale questo file: [indirizzo]», come nella lezione [Il primo progetto nella scheda Code](/it/percorso/primo-progetto/), e apri una sessione nuova.
+> 2. In Claude Code scrivi: «Installa come skill personale questo file: [indirizzo]», come nella lezione [Il primo progetto nella scheda Code](/it/lezioni/primo-progetto/), e apri una sessione nuova.
 > 3. Il giorno prima scrivi: «Usa la skill gara: domani ho [la gara], prepariamo il giorno prima».
 > 4. Al via incolla il brief e scrivi: «Usa la skill gara: è il minuto zero».
 

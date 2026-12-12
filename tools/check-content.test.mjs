@@ -160,3 +160,62 @@ test('un caso con un link a una lezione Design pubblicata passa', () => {
   const r = gira(root);
   assert.equal(r.status, 0, r.stderr);
 });
+
+// Corsi a risultato (PERCORSI.md): le settimane puntano solo a pagine pubblicate, e un corso segnaposto non si pubblica.
+const CORSO = (righe = {}) =>
+  [
+    'titolo: Corso', 'descrizione: d', 'lingua: it', 'stato: pubblicato',
+    ...(righe.segnaposto ? ['segnaposto: true'] : []),
+    'settimane:',
+    '  - numero: 1', '    titolo: T', '    riga: r', `    lezioni: [${righe.lezione ?? 'it/l0'}]`, `    usi: [${righe.uso ?? 'it/u1'}]`,
+    'gratis: { titolo: g, testo: t, bottone: b }',
+    'revisione: { titolo: r, testo: t, bottone: b }',
+    `prezzo: { listino: 350, lancio: ${righe.lancio ?? 190}, primi: 5 }`,
+    'cohort: { inizio: 2027-02-01, posti: 12 }',
+  ].join('\n');
+const conUso = (root) =>
+  scrivi(root, 'usi/it/u1.md', 'titolo: U\ndescrizione: d\nlingua: it\nordine: 1\nstato: pubblicato');
+
+test('un corso valido passa', () => {
+  const root = sitoCompleto();
+  conUso(root);
+  scrivi(root, 'corsi/it/c.md', CORSO());
+  const r = gira(root);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('un corso che punta a una lezione inesistente fallisce', () => {
+  const root = sitoCompleto();
+  conUso(root);
+  scrivi(root, 'corsi/it/c.md', CORSO({ lezione: 'it/non-esiste' }));
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /settimana 1 punta a pagine che non esistono o non sono pubblicate: it\/non-esiste/);
+});
+
+test('un corso che punta a un uso in bozza fallisce', () => {
+  const root = sitoCompleto();
+  scrivi(root, 'usi/it/u1.md', 'titolo: U\ndescrizione: d\nlingua: it\nordine: 1\nstato: bozza');
+  scrivi(root, 'corsi/it/c.md', CORSO());
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /it\/u1/);
+});
+
+test('un corso segnaposto pubblicato fallisce', () => {
+  const root = sitoCompleto();
+  conUso(root);
+  scrivi(root, 'corsi/it/c.md', CORSO({ segnaposto: true }));
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /ancora marcato `segnaposto: true`/);
+});
+
+test('un corso con il lancio non minore del listino fallisce', () => {
+  const root = sitoCompleto();
+  conUso(root);
+  scrivi(root, 'corsi/it/c.md', CORSO({ lancio: 400 }));
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /lancio minore del listino/);
+});

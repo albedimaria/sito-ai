@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Offerta from '../../components/Offerta.astro';
 import Segnale from '../../components/Segnale.astro';
 import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../i18n';
-import { casiDi, lezioniDi, slugDi, usiDi } from '../../lib/contenuti';
+import { casiDi, lezioniDi, slugDi, usiDi, corsiDi } from '../../lib/contenuti';
 import { SITO } from '../../config/sito.mjs';
 
 export const getStaticPaths = pathsLingue;
@@ -17,6 +17,8 @@ const zero = lezioni.find((l) => l.data.ordine === 0);
 const dopoZero = lezioni.filter((l) => l.data.ordine > 0);
 const perGradino = Object.fromEntries(GRADINI.map((g) => [g, dopoZero.filter((l) => l.data.gradino === g)])) as Record<(typeof GRADINI)[number], typeof lezioni>;
 const casi = await casiDi(lang);
+/* Il corso a risultato in testa alle sezioni: è il prodotto di punta (PERCORSI.md). */
+const [corso] = await corsiDi(lang);
 
 /* L'accesso diretto alle pagine più usate, sotto la striscia (Alberto, 10/12/2026). Titolo e
    indirizzo vengono dai contenuti: una pagina che non esiste in questa lingua non compare. */
@@ -91,6 +93,19 @@ function puntini(stato: number): string {
             ))}
           </ul>
         </nav>
+      )}
+
+      {corso && (
+        <section class="wrap sec">
+          <a class="card zero" href={url.corso(lang, slugDi(corso.id))}>
+            <div>
+              <span class="step">{t.menu.corsi}</span>
+              <h3>{corso.data.titolo}</h3>
+              <p>{corso.data.descrizione}</p>
+            </div>
+            <span class="ar">→</span>
+          </a>
+        </section>
       )}
 
       <section class="wrap sec">

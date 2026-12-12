@@ -16,7 +16,7 @@ Claude sa molte cose, ma le ha imparate fino a una certa data, quindi su prezzi,
 
 La **Ricerca web** (Web search) c'è anche sul piano gratuito. Al 06/12/2026 si accende dal pulsante **+** in basso a sinistra nella casella della chat, scegliendo **Ricerca web**, e accanto compare un segno di spunta. Se usi la versione nuova dell'app l'interruttore non c'è, e Claude cerca da solo quando gli serve ([Help Center, ricerca web](https://support.claude.com/it/articles/10684626-abilita-e-utilizza-la-ricerca-web)).
 
-Con la ricerca accesa, ogni risposta porta le citazioni, cioè i link alle pagine da cui Claude ha preso le informazioni, e se gli incolli un link lui legge la pagina intera. Le pagine lunghe però consumano molto limite, come nella lezione [Quando finiscono i messaggi](/it/percorso/quando-finiscono-i-messaggi/), quindi quando ti basta il succo diglielo, e spegni la ricerca nelle chat che non hanno bisogno di informazioni aggiornate.
+Con la ricerca accesa, ogni risposta porta le citazioni, cioè i link alle pagine da cui Claude ha preso le informazioni, e se gli incolli un link lui legge la pagina intera. Le pagine lunghe però consumano molto limite, come nella lezione [Quando finiscono i messaggi](/it/lezioni/quando-finiscono-i-messaggi/), quindi quando ti basta il succo diglielo, e spegni la ricerca nelle chat che non hanno bisogno di informazioni aggiornate.
 
 ## Chiedere le fonti e farle ricontrollare
 

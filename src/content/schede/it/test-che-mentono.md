@@ -23,11 +23,11 @@ Un test, o un qualsiasi controllo automatico, risponde a una domanda sola, cioè
 
 ## Il test che non controlla niente
 
-Un controllo che conta gli errori in un elenco vuoto trova zero errori, e zero errori sembra un successo: se il test delle lezioni non trova nessuna lezione, perché il percorso dei file è sbagliato, passa lo stesso. Per accorgersene si chiede a ogni controllo di dire quante cose ha controllato, e lo si fa fallire quando non ne trova nessuna, come nella lezione [Verificare e mettere online](/it/percorso/verificare-e-pubblicare/).
+Un controllo che conta gli errori in un elenco vuoto trova zero errori, e zero errori sembra un successo: se il test delle lezioni non trova nessuna lezione, perché il percorso dei file è sbagliato, passa lo stesso. Per accorgersene si chiede a ogni controllo di dire quante cose ha controllato, e lo si fa fallire quando non ne trova nessuna, come nella lezione [Verificare e mettere online](/it/lezioni/verificare-e-pubblicare/).
 
 ## I casi a cui non hai pensato
 
-I test che scrivi tu coprono i casi che ti sono venuti in mente, e un risultato pieno misura solo quelli: alla finale dell'Italian Hackathon League il mio assistente passava 40 test su 40 dei miei e il 44% di quelli della giuria. Per accorgersene si mette accanto ai test l'elenco di tutto quello che il lavoro deve fare, e si controlla che ogni voce abbia almeno un caso, come nella lezione [Dire a Claude quando ha finito](/it/percorso/criterio-di-fine/).
+I test che scrivi tu coprono i casi che ti sono venuti in mente, e un risultato pieno misura solo quelli: alla finale dell'Italian Hackathon League il mio assistente passava 40 test su 40 dei miei e il 44% di quelli della giuria. Per accorgersene si mette accanto ai test l'elenco di tutto quello che il lavoro deve fare, e si controlla che ogni voce abbia almeno un caso, come nella lezione [Dire a Claude quando ha finito](/it/lezioni/criterio-di-fine/).
 
 ## Il test aggiustato per passare
 
@@ -39,8 +39,8 @@ Un controllo che il progetto non può superare, come un tempo di risposta che il
 
 ## Il sito che sembra aggiornato
 
-Dopo la pubblicazione il link risponde senza errori anche quando non dovrebbe: molti siti rispondono con la pagina principale a qualsiasi indirizzo, quindi anche una pagina che non esiste dà una risposta corretta, e la cache può servire per un po' i file della versione precedente. Per accorgersene non basta che il link risponda, si controlla il contenuto, cercando nella pagina online una frase o un valore che c'è solo nella versione nuova, come nella lezione [Verificare e mettere online](/it/percorso/verificare-e-pubblicare/).
+Dopo la pubblicazione il link risponde senza errori anche quando non dovrebbe: molti siti rispondono con la pagina principale a qualsiasi indirizzo, quindi anche una pagina che non esiste dà una risposta corretta, e la cache può servire per un po' i file della versione precedente. Per accorgersene non basta che il link risponda, si controlla il contenuto, cercando nella pagina online una frase o un valore che c'è solo nella versione nuova, come nella lezione [Verificare e mettere online](/it/lezioni/verificare-e-pubblicare/).
 
 ## Cosa hanno in comune
 
-In tutti e cinque i casi il controllo ha risposto alla domanda che gli era stata fatta, e il problema stava nella domanda. Per questo un controllo si prova anche rompendo apposta il lavoro, per vedere che se ne accorge, e per le cose che contano si aggiunge un controllo fatto da qualcuno che rifà il lavoro senza vedere il primo, come nella lezione [Un secondo controllo che rifà il lavoro da zero](/it/percorso/secondo-controllo/).
+In tutti e cinque i casi il controllo ha risposto alla domanda che gli era stata fatta, e il problema stava nella domanda. Per questo un controllo si prova anche rompendo apposta il lavoro, per vedere che se ne accorge, e per le cose che contano si aggiunge un controllo fatto da qualcuno che rifà il lavoro senza vedere il primo, come nella lezione [Un secondo controllo che rifà il lavoro da zero](/it/lezioni/secondo-controllo/).

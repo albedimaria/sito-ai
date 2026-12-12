@@ -33,7 +33,7 @@ So già [cosa sai] e arrivo da [cosa usavi prima].
 Ecco il registro della sessione scorsa: [incollalo, o scrivi «è la prima»].
 ```
 
-Le sessioni conviene tenerle corte, un argomento per chat, perché una chat di esercizi diventa lunga in fretta e consuma il limite, come nella lezione [Quando finiscono i messaggi](/it/percorso/quando-finiscono-i-messaggi/), e il registro serve proprio a passare da una chat all'altra senza perdere niente.
+Le sessioni conviene tenerle corte, un argomento per chat, perché una chat di esercizi diventa lunga in fretta e consuma il limite, come nella lezione [Quando finiscono i messaggi](/it/lezioni/quando-finiscono-i-messaggi/), e il registro serve proprio a passare da una chat all'altra senza perdere niente.
 
 > [!approfondimento] Per chi usa Claude Code
 > In Claude Code, sui piani a pagamento, c'è anche lo stile di risposta **Learning**, che si sceglie da `/config` e fa lavorare Claude come un tutor mentre scrive codice con te, lasciandoti scrivere alcune parti ([Help Center, al 06/12/2026](https://support.claude.com/en/articles/14554000-claude-code-power-user-tips)). Su claude.ai uno stile così non c'è, e la skill fa lo stesso lavoro.

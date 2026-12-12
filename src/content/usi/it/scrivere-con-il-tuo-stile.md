@@ -43,7 +43,7 @@ Le mie regole:
 [tono, maiuscole, emoji, parole e costruzioni che non uso]
 ```
 
-Quando il testo va bene, le regole e gli esempi conviene salvarli in un progetto, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/), così nelle chat successive non li incolli di nuovo, e ogni correzione che fai su un testo diventa una regola in più.
+Quando il testo va bene, le regole e gli esempi conviene salvarli in un progetto, come nella lezione [Progetti e memoria](/it/lezioni/progetti-e-memoria/), così nelle chat successive non li incolli di nuovo, e ogni correzione che fai su un testo diventa una regola in più.
 
 > [!errore]
 > **Lo stile descritto a parole.** Scrivere «tono informale ma professionale» a Claude non dice quasi niente, perché ognuno lo intende in un modo, mentre due messaggi che hai mandato gli fanno vedere come scrivi.

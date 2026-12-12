@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const esiti = t.corsi?.esito;
+---
+
+{/* Il Worker rimanda qui dopo un modulo o un link nelle mail, con ?e=<esito>. Senza JS resta il messaggio d'errore generico nascosto: si vede il link ai corsi. */}
+<Base titolo={t.corsi?.titolo ?? t.menu.corsi} lang={lang}>
+  <div class="wrap page-h esito">
+    {esiti && Object.entries(esiti).map(([k, v]) => <p class="esito-msg" data-esito={k} hidden>{v}</p>)}
+    <p><a href={url.corsi(lang)}>{t.corsi?.torna ?? t.menu.corsi}</a></p>
+  </div>
+  <script is:inline>
+    const e = new URLSearchParams(location.search).get('e');
+    const p = document.querySelector(`.esito-msg[data-esito="${CSS.escape(e || 'errore')}"]`) || document.querySelector('.esito-msg[data-esito="errore"]');
+    if (p) p.hidden = false;
+  </script>
+</Base>

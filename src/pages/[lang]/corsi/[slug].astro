@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { LINGUE, TESTI, url, type Lingua } from '../../../i18n';
+import { corsiDi, dataCohort, prezzoLeggibile, riempi, slugDi } from '../../../lib/contenuti';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LINGUE) for (const corso of await corsiDi(lang)) paths.push({ params: { lang, slug: slugDi(corso.id) }, props: { corso } });
+  return paths;
+}
+
+const lang = Astro.params.lang as Lingua;
+const { corso } = Astro.props;
+const t = TESTI[lang];
+const tc = t.corsi!;
+const d = corso.data;
+const slug = slugDi(corso.id);
+
+/* Le pagine di ogni settimana: lezioni del percorso e usi, con titolo e indirizzo veri.
+   Il gate (check:content) garantisce che esistano e siano pubblicate. */
+const lezioni = await getCollection('lezioni', (l) => l.data.stato === 'pubblicato');
+const usi = await getCollection('usi', (u) => u.data.stato === 'pubblicato');
+const pagine = (s: (typeof d.settimane)[number]) => [
+  ...s.lezioni.flatMap((id) => lezioni.filter((l) => l.id === id).map((l) => ({ titolo: l.data.titolo, href: url.lezione(lang, slugDi(id)) }))),
+  ...s.usi.flatMap((id) => usi.filter((u) => u.id === id).map((u) => ({ titolo: u.data.titolo, href: url.lezioneUsi(lang, slugDi(id)) }))),
+];
+
+const euro = (x: number | string) => prezzoLeggibile(x, d.valuta);
+const [privacyPrima, privacyDopo = ''] = tc.privacy.split('{link}');
+const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.inizio, t.locale.replace('_', '-')) });
+---
+
+<Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
+  <div class="wrap page-h">
+    <span class="eyebrow">{t.menu.corsi}</span>
+    <h1>{d.titolo}</h1>
+    <p>{d.descrizione}</p>
+    {d.segnaposto && <p class="avviso">{t.segnaposto}</p>}
+  </div>
+
+  <section class="wrap sec" data-pagefind-body>
+    <ol class="settimane">
+      {d.settimane.map((s) => (
+        <li class="card">
+          <div class="step">{tc.settimana} {s.numero}</div>
+          <h3>{s.titolo}</h3>
+          <p>{s.riga}</p>
+          <ul class="pagine" aria-label={tc.lezioni}>
+            {pagine(s).map((p) => <li><a href={p.href}>{p.titolo}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap sec" id="iscriviti">
+    <div class="formule strade">
+      <form class="formula" method="post" action="/api/iscrizione">
+        <span class="step">{d.gratis.titolo}</span>
+        <span class="formato">{d.gratis.testo}</span>
+        <input type="hidden" name="corso" value={slug} />
+        <input type="hidden" name="lingua" value={lang} />
+        <label class="campo"><span>{tc.mail}</span><input type="email" name="mail" required autocomplete="email" /></label>
+        <label class="spunta"><input type="checkbox" name="privacy" required /><span>{privacyPrima}<a href={url.privacy(lang)}>{tc.privacyLink}</a>{privacyDopo}</span></label>
+        <label class="esca" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn btn-vuoto self-start mt-auto" type="submit">{d.gratis.bottone}</button>
+      </form>
+
+      <form class="formula dest" method="post" action="/api/riserva">
+        <span class="step">{d.revisione.titolo}</span>
+        <span class="formato">{d.revisione.testo}</span>
+        <div class="prezzi">
+          <span class="price">{euro(d.prezzo.lancio)}</span>
+          <s class="barrato"><span class="sr-only">{t.offerta?.listino} </span>{euro(d.prezzo.listino)}</s>
+        </div>
+        <span class="u">{riempi(tc.primi, { n: d.prezzo.primi })}</span>
+        <span class="u">{riga}</span>
+        <input type="hidden" name="corso" value={slug} />
+        <input type="hidden" name="lingua" value={lang} />
+        <label class="campo"><span>{tc.nome}</span><input type="text" name="nome" required autocomplete="name" maxlength="120" /></label>
+        <label class="campo"><span>{tc.mail}</span><input type="email" name="mail" required autocomplete="email" /></label>
+        <label class="spunta"><input type="checkbox" name="privacy" required /><span>{privacyPrima}<a href={url.privacy(lang)}>{tc.privacyLink}</a>{privacyDopo}</span></label>
+        <label class="esca" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn btn-pieno self-start mt-auto" type="submit">{d.revisione.bottone}</button>
+      </form>
+    </div>
+  </section>
+</Base>

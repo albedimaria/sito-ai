@@ -1,6 +1,6 @@
 ---
 import { TESTI, url, type Lingua } from '../i18n';
-import { fasciaLeggibile, pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
+import { corsiDi, fasciaLeggibile, pacchettoDi, prezzoLeggibile } from '../lib/contenuti';
 import { CAL_URL, MAIL_CONTATTO } from '../config/sito.mjs';
 
 interface Props {
@@ -11,6 +11,8 @@ interface Props {
 const { lang, inPagina = false } = Astro.props;
 const t = TESTI[lang];
 const p = await pacchettoDi(lang);
+/* Chi ha seguito un corso con revisione se lo vede scalare dal Progetto (PERCORSI.md): la riga c'è solo se un corso c'è. */
+const conCorsi = (await corsiDi(lang)).length > 0;
 
 /* Due formule a prezzo fisso (SPEC, «Business», 07/12/2026): si vende un risultato, quindi niente
    ore né prezzi orari, niente tetti né disponibilità. L'Avvio mostra il lancio accanto al listino
@@ -55,6 +57,7 @@ const conEtichetta = !inPagina && !!d && !!t.offerta && d.titolo.toLowerCase() !
           <div class="prezzi">
             <span class="price fascia">{fasciaLeggibile(d.progetto.listinoMin, d.progetto.listinoMax, d.valuta)}</span>
           </div>
+          {conCorsi && t.corsi && <span class="u">{t.corsi.scala}</span>}
           <a class="btn btn-vuoto self-start mt-auto" href={CAL_URL}>{t.offerta.prenota}</a>
         </div>
       </div>

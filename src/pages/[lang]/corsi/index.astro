@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TESTI, pathsLingue, url, type Lingua } from '../../../i18n';
+import { corsiDi, slugDi } from '../../../lib/contenuti';
+
+export const getStaticPaths = pathsLingue;
+
+const lang = Astro.params.lang as Lingua;
+const t = TESTI[lang];
+const corsi = await corsiDi(lang);
+---
+
+<Base titolo={t.corsi?.titolo ?? t.menu.corsi} lang={lang}>
+  <div class="wrap page-h">
+    <h1>{t.corsi?.titolo ?? t.menu.corsi}</h1>
+  </div>
+
+  <section class="wrap sec">
+    {corsi.length === 0 ? (
+      <p class="text-grigio">{t.inPreparazione}</p>
+    ) : (
+      <div class="scala lista">
+        {corsi.map((c) => (
+          <a class="card" href={url.corso(lang, slugDi(c.id))}>
+            <div class="step">{c.data.settimane.filter((s) => s.numero > 0).length} {t.corsi?.settimana}</div>
+            <h3>{c.data.titolo}</h3>
+            <p>{c.data.descrizione}</p>
+            <div class="foot">
+              {c.data.segnaposto ? <span class="tag tag-segnaposto">{t.segnaposto}</span> : <span />}
+              <span class="ar">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

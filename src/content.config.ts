@@ -192,4 +192,39 @@ const skill = defineCollection({
   }),
 });
 
-export const collections = { lezioni, casi, schede, pacchetto, design, lavoro, usi, skill };
+
+/**
+ * Un corso a risultato (PERCORSI.md, SPEC approvata il 12/12/2026): un lavoro finito a
+ * settimana, gratis per mail oppure con la revisione dei lavori e una diretta settimanale.
+ *  - `settimane[].lezioni` e `settimane[].usi`: id "<lingua>/<slug>" delle pagine che spiegano
+ *    il lavoro della settimana; il gate controlla che esistano e siano pubblicate;
+ *  - `prezzo`: listino, prezzo di lancio e per quanti iscritti vale (`primi`);
+ *  - `cohort`: la data d'inizio della cohort con revisione e i posti, un limite vero.
+ * Il gratuito non ha date: ognuno lo inizia quando si iscrive.
+ */
+const settimana = z.object({
+  numero: z.number().int().nonnegative(),
+  titolo: z.string().min(1),
+  riga: z.string().min(1),
+  lezioni: z.array(z.string()).default([]),
+  usi: z.array(z.string()).default([]),
+});
+const corsi = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/corsi' }),
+  schema: z.object({
+    titolo: z.string().min(1),
+    descrizione: z.string().min(1),
+    lingua,
+    ordine: z.number().int().default(0),
+    settimane: z.array(settimana).min(1),
+    gratis: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }),
+    revisione: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }),
+    prezzo: z.object({ listino: prezzo, lancio: prezzo, primi: z.number().int().positive() }),
+    valuta: z.enum(['EUR', 'USD']).default('EUR'),
+    cohort: z.object({ inizio: z.coerce.date(), posti: z.number().int().positive() }),
+    stato,
+    segnaposto,
+  }),
+});
+
+export const collections = { lezioni, casi, schede, pacchetto, design, lavoro, usi, skill, corsi };

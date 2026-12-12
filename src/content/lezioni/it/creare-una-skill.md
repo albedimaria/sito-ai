@@ -14,7 +14,7 @@ Le skill servono soprattutto per i lavori meccanici, quelli in cui ti serve semp
 
 ## Prima guarda se c'è già
 
-Nella pagina **Plugin** (Plugins), con il filtro **Skills**, ci sono già le skill di Anthropic, per esempio quelle per i documenti Word, le presentazioni e i fogli di calcolo, che si accendono con un interruttore, e prima di crearne una nuova conviene chiedere a Claude se per il tuo lavoro ne esiste già una, o se basta il percorso: se il lavoro nasce da un libro, da un corso o dai video di qualcuno, la lezione giusta è [Una skill da quello che studi](/it/percorso/skill-da-fonti/).
+Nella pagina **Plugin** (Plugins), con il filtro **Skills**, ci sono già le skill di Anthropic, per esempio quelle per i documenti Word, le presentazioni e i fogli di calcolo, che si accendono con un interruttore, e prima di crearne una nuova conviene chiedere a Claude se per il tuo lavoro ne esiste già una, o se basta il percorso: se il lavoro nasce da un libro, da un corso o dai video di qualcuno, la lezione giusta è [Una skill da quello che studi](/it/lezioni/skill-da-fonti/).
 
 ## Come si crea
 

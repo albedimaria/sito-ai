@@ -22,4 +22,5 @@ jobs:
       - run: npm run build
       - run: npm run check:content
       - run: npm run check:noindex
+      - run: npm run check:links
       - run: npm test

@@ -14,7 +14,7 @@ Un contratto di cinquanta pagine, una bolletta fotografata dal telefono o un err
 
 ## Come si allega
 
-Dal computer il file si allega dal pulsante **+** in basso a sinistra nella casella della chat, scegliendo **Carica o aggiungi file** (Add files or photos), oppure trascinandolo nella chat, e uno screenshot si può anche incollare con Ctrl+V. Dall'app sul telefono tocchi **+** e scegli **Fotocamera** per scattare la foto al momento, o **Foto** per prenderla dalla galleria, come nella lezione [Web, app desktop o telefono](/it/percorso/dove-usare-claude/).
+Dal computer il file si allega dal pulsante **+** in basso a sinistra nella casella della chat, scegliendo **Carica o aggiungi file** (Add files or photos), oppure trascinandolo nella chat, e uno screenshot si può anche incollare con Ctrl+V. Dall'app sul telefono tocchi **+** e scegli **Fotocamera** per scattare la foto al momento, o **Foto** per prenderla dalla galleria, come nella lezione [Web, app desktop o telefono](/it/lezioni/dove-usare-claude/).
 
 Al 06/12/2026 ([Help Center, caricare file](https://support.claude.com/it/articles/8241126-carica-file-su-claude)):
 
@@ -22,7 +22,7 @@ Al 06/12/2026 ([Help Center, caricare file](https://support.claude.com/it/articl
 - i PDF arrivano fino a 1000 pagine: **fino a 100 pagine** Claude legge il testo e anche immagini, grafici e tabelle disegnate, **da 101 a 1000** legge solo il testo, **oltre 1000** il file va diviso;
 - le immagini possono essere JPEG, PNG, GIF e WebP fino a 8000 per 8000 pixel, e l'Help Center consiglia almeno 1000 per 1000 pixel, perché in una foto piccola o sfocata i numeri si leggono male.
 
-Un PDF lungo consuma molto limite, come nella lezione [Quando finiscono i messaggi](/it/percorso/quando-finiscono-i-messaggi/), quindi se ti serve solo un capitolo conviene caricare solo quello.
+Un PDF lungo consuma molto limite, come nella lezione [Quando finiscono i messaggi](/it/lezioni/quando-finiscono-i-messaggi/), quindi se ti serve solo un capitolo conviene caricare solo quello.
 
 ## Un documento lungo: prima l'inventario
 
@@ -74,7 +74,7 @@ Con uno screenshot di un programma puoi chiedere dove cliccare, e con quello di 
 
 Per filoconduttore, il mio sito di appunti, mi arrivano PDF di appunti scritti a mano, slide e prove d'esame, e Claude prima fa l'inventario di cosa c'è dentro, pagina per pagina, poi lo confronta con quello che c'è già sul sito e mi dice cosa manca. La regola è che il materiale si legge tutto e mai a campione, e quando è troppo lungo per una chat sola lo dividiamo in due, una per la teoria e una per gli esercizi.
 
-Per [Il giro dell'app](/it/percorso/giro-dell-app/) di questo sito, invece, Claude ha fatto gli screenshot dell'app e li ha segnati con riquadri e numeri, uno per ogni voce da trovare, sfocando il mio nome e le mie chat prima di metterli nella lezione. Chi legge può fare lo stesso al contrario, mandando a Claude lo screenshot di dove si è perso.
+Per [Il giro dell'app](/it/lezioni/giro-dell-app/) di questo sito, invece, Claude ha fatto gli screenshot dell'app e li ha segnati con riquadri e numeri, uno per ogni voce da trovare, sfocando il mio nome e le mie chat prima di metterli nella lezione. Chi legge può fare lo stesso al contrario, mandando a Claude lo screenshot di dove si è perso.
 
 > [!esercizio]
 > Prendi un PDF che ti riguarda, come un contratto, un bando o un manuale, e una foto di un documento con dei numeri, come uno scontrino o una bolletta, dopo aver coperto i dati personali.

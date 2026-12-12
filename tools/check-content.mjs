@@ -9,6 +9,9 @@
  *    la fascia in ordine (`listinoMin` ≤ `listinoMax`) e più cara dell'Avvio a listino, e
  *    nessun segnaposto (`TBD`, `XX`, `€?`) nel file;
  *  - `CAL_URL` in src/config/sito.mjs è un link https vero, senza `[…]` segnaposto.
+ *  - ogni corso IT pubblicato (PERCORSI.md) punta solo a lezioni e usi IT pubblicati, ha
+ *    prezzi numerici con il lancio minore del listino, posti e `primi` > 0, una data d'inizio
+ *    valida, e non è marcato `segnaposto: true`: un corso segnaposto non si pubblica.
  *
  * Le schede della sezione "Capire" restano fuori dal gate di lancio (SPEC, 24/11/2026):
  * qui non si leggono, e quante siano non cambia l'esito.
@@ -131,6 +134,31 @@ if (!pacchetto) {
     const m = testoSenzaCommenti.match(re);
     if (m) errori.push(`${pacchetto.file}: contiene il segnaposto «${m[0]}»`);
   }
+}
+
+// Corsi a risultato (PERCORSI.md): fuori dalle soglie, ma un corso pubblicato deve reggere.
+const idUsi = new Set(leggi('usi').filter((u) => it(u) && pubblicato(u)).map((u) => u.id));
+for (const c of leggi('corsi').filter((c) => it(c) && pubblicato(c))) {
+  if (!vero(c)) errori.push(`${c.file}: è pubblicato ma ancora marcato \`segnaposto: true\``);
+  const settimane = Array.isArray(c.data.settimane) ? c.data.settimane : [];
+  if (settimane.length === 0) errori.push(`${c.file}: nessuna settimana`);
+  for (const s of settimane) {
+    const rotti = [
+      ...(s.lezioni ?? []).filter((id) => !idLezioni.has(id)),
+      ...(s.usi ?? []).filter((id) => !idUsi.has(id)),
+    ];
+    if (rotti.length)
+      errori.push(`${c.file}: la settimana ${s.numero} punta a pagine che non esistono o non sono pubblicate: ${rotti.join(', ')}`);
+    if (!(s.lezioni ?? []).length && !(s.usi ?? []).length)
+      errori.push(`${c.file}: la settimana ${s.numero} non punta a nessuna lezione`);
+  }
+  const p = c.data.prezzo ?? {};
+  if (typeof p.listino !== 'number' || typeof p.lancio !== 'number' || !(p.lancio > 0) || !(p.lancio < p.listino))
+    errori.push(`${c.file}: \`prezzo\` vuole listino e lancio numerici, con il lancio minore del listino`);
+  if (!Number.isInteger(p.primi) || p.primi <= 0) errori.push(`${c.file}: \`prezzo.primi\` deve essere un intero > 0`);
+  const co = c.data.cohort ?? {};
+  if (!Number.isInteger(co.posti) || co.posti <= 0) errori.push(`${c.file}: \`cohort.posti\` deve essere un intero > 0`);
+  if (Number.isNaN(new Date(co.inizio).getTime())) errori.push(`${c.file}: \`cohort.inizio\` non è una data`);
 }
 
 // Prenotazione: l'unico link dei bottoni «Prenota», in src/config/sito.mjs.

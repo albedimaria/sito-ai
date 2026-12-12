@@ -41,7 +41,7 @@ Se la risposta non va, la cosa da fare è dire cosa non va, nella stessa chat, c
 > **La riga sola.** «Scrivimi una mail per il cliente» dà una mail che va bene per chiunque, quindi per nessuno: basta aggiungere chi è il cliente, cosa è successo e cosa vuoi ottenere, o farti fare le domande.
 
 > [!errore]
-> **La chat infinita.** Tenere aperta la stessa chat per giorni su argomenti diversi mescola il contesto e consuma i messaggi più in fretta, quindi un argomento nuovo va in una chat nuova, e quello che deve restare va in un progetto, come nella lezione [Progetti e memoria](/it/percorso/progetti-e-memoria/).
+> **La chat infinita.** Tenere aperta la stessa chat per giorni su argomenti diversi mescola il contesto e consuma i messaggi più in fretta, quindi un argomento nuovo va in una chat nuova, e quello che deve restare va in un progetto, come nella lezione [Progetti e memoria](/it/lezioni/progetti-e-memoria/).
 
 ## Il mio caso
 
