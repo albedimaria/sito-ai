@@ -108,5 +108,5 @@ Titolo e descrizione del percorso, titoli dei 5 lavori, testo della pagina e del
 Il percorso delle lezioni passa da `/it/percorso/` a `/it/lezioni/`, il prodotto va su `/it/corsi/` e `/it/corsi/<slug>/` (al posto di `/it/percorsi/` nei punti 3 e nel pass bar). La rinomina si fa prima del lancio, finché il sito è `noindex`: menu, link interni nei contenuti (oltre 20 file con `/percorso`), sitemap, ricerca. Pass bar aggiunto: nessun link a `/percorso/` nel `dist/` e nessun link rotto.
 
 ### Da decidere all'approvazione
-- La riga della SPEC «niente corso a pagamento» va aggiornata: `SPEC.md` non lo tocco senza il tuo ok.
-- La data della prima cohort.
+- ~~La riga della SPEC «niente corso a pagamento».~~ Aggiornata il 12/12/2026 con l'ok di Alberto.
+- ~~La data della prima cohort.~~ Decisa (Alberto, 12/12/2026): il gratuito parte con il sito online e ognuno lo inizia quando si iscrive (settimana 1 subito dopo la conferma, poi ogni 7 giorni); la cohort a pagamento parte lunedì 1 febbraio 2027, e chi arriva dopo va nella cohort successiva.
