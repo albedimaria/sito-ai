@@ -14,7 +14,7 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "sito-ai-corsi", "database_id": "DA-CREARE", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "sito-ai-corsi", "database_id": "884ebf76-20ce-4fc7-ba85-8005437a96b4", "migrations_dir": "migrations" }
   ],
   // Ogni giorno alle 7 UTC (le 8 in Italia d'inverno): la mail della settimana dovuta.
   "triggers": { "crons": ["0 7 * * *"] },
