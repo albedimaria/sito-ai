@@ -79,7 +79,11 @@ Fuori dai percorsi: sessioni-in-parallelo, gara-a-tempo, skill-da-fonti, skill-e
    - **Ingresso gratuito** sul modello di «3 sere con Claude».
    - **«Claude sul tuo lavoro in cinque settimane»**, già costruito sul ramo `corsi`, diventa il corso gratuito per mail. Pagina, iscrizione, sequenza e riserva servono a tutti i corsi: cambia il contenuto.
    - Le lezioni che mancano (sere 2 e 3) vanno in `LEZIONI-PROSSIME.md`, alla chat Lezioni.
-8. **Catalogo di almeno tre corsi a pagamento, a livelli** (Alberto, 13/12/2026): il sito monetizza anche con i corsi, oltre al 1:1. Più una linea per le aziende, più tecnica, per esempio un CRM o l'automazione di un processo, oppure «in cinque giorni verifica il tuo sito» (sicuro, funzionante, ottimizzato) o «aggiorna il tuo sito». Livelli e corsi aziendali da decidere.
+8. **Catalogo di almeno tre corsi a pagamento, a livelli** (Alberto, 13/12/2026): il sito monetizza anche con i corsi, oltre al 1:1. Più una linea per le aziende, più tecnica, per esempio un CRM o l'automazione di un processo, oppure «in cinque giorni verifica il tuo sito» (sicuro, funzionante, ottimizzato) o «aggiorna il tuo sito». Catalogo approvato da Alberto il 13/12/2026:
+   - privati: Livello 1 · Prima app in una settimana; Livello 2 · Assistente che lavora da solo; Livello 3 · App per i tuoi clienti;
+   - aziende: Sito verificato in 5 giorni (sulla skill ship-check); Processo automatizzato (CRM, fatture, prenotazioni); Sito aggiornato;
+   - gratis: 3 sere con Claude (porta al livello 1); Claude sul tuo lavoro, per mail.
+   I titoli delle sere del livello 1 vanno riscritti per chi non ha mai costruito niente: niente «spec» né «dati e accesso», e la prima versione funzionante arriva alla terza sera.
 
 ## 4. SPEC del percorso A (approvata da Alberto il 12/12/2026)
 
