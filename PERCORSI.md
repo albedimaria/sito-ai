@@ -74,6 +74,13 @@ Fuori dai percorsi: sessioni-in-parallelo, gara-a-tempo, skill-da-fonti, skill-e
 5. **Pagina e iscrizione** (Alberto, 12/12/2026). Una pagina per percorso da una collezione `percorsi` che punta agli id delle lezioni, con le due strade (gratis per mail, con revisione) e i posti come limite dichiarato. Niente pagamento online: modulo di riserva e fattura come per il 1:1. Mail con i servizi già in uso (Resend o simili), scelta tecnica delegata a Claude e da chiudere in build; MailerLite Free resta la riserva (250 iscritti, 3 automazioni). La galleria dei lavori, con il permesso di chi li ha fatti, viene dopo la prima cohort.
 6. **Grafiche Instagram e profilo Instagram di Shannon: rimandati** (Alberto, 12/12/2026). Prima il percorso sul sito, poi promozione e account. Nota in `TODO.md`, «Idee aperte».
 
+7. **Correzione di rotta** (Alberto, 13/12/2026). Il percorso A messo a corso è il sito diviso in cinque settimane leggere, e non è l'idea di partenza: il prodotto deve promettere un risultato grosso che chi non sa programmare vuole comprare, come un'app in una settimana senza scrivere codice. Quindi:
+   - **Corso di punta, a pagamento: «La tua prima app in una settimana»**, cinque sere dal lunedì al venerdì, una diretta a sera e la revisione dell'app. Sere (etichette brevi, senza articoli, per chi non sa programmare): Idea e spec · Prima versione funzionante · [sera 3, nome da scegliere: l'app che salva i dati e riconosce chi entra] · Online con link · Pronta per l'uso.
+   - **Ingresso gratuito** sul modello di «3 sere con Claude».
+   - **«Claude sul tuo lavoro in cinque settimane»**, già costruito sul ramo `corsi`, diventa il corso gratuito per mail. Pagina, iscrizione, sequenza e riserva servono a tutti i corsi: cambia il contenuto.
+   - Le lezioni che mancano (sere 2 e 3) vanno in `LEZIONI-PROSSIME.md`, alla chat Lezioni.
+8. **Catalogo di almeno tre corsi a pagamento, a livelli** (Alberto, 13/12/2026): il sito monetizza anche con i corsi, oltre al 1:1. Più una linea per le aziende, più tecnica, per esempio un CRM o l'automazione di un processo, oppure «in cinque giorni verifica il tuo sito» (sicuro, funzionante, ottimizzato) o «aggiorna il tuo sito». Livelli e corsi aziendali da decidere.
+
 ## 4. SPEC del percorso A (approvata da Alberto il 12/12/2026)
 
 ### Obiettivo
