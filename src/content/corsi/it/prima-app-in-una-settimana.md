@@ -1,8 +1,8 @@
 ---
 # Livello 1 del catalogo (PERCORSI.md, punti 7 e 8). Titolo, sere, prezzo, date e ora approvati da
-# Alberto il 13/12/2026. BOZZA da approvare: `descrizione` e il testo e il titolo della strada.
+# Alberto il 13/12/2026, con la descrizione e il titolo della strada (scritti da lui). La strada non ha testo.
 titolo: Prima app in una settimana
-descrizione: In cinque sere in diretta costruisci con Claude un'app tua e la metti online senza scrivere codice.
+descrizione: Costruisci con Claude la tua app in 5 sere, senza codice.
 lingua: it
 ordine: 1
 livello: 1
@@ -26,7 +26,6 @@ settimane:
     lezioni: [it/verificare-e-pubblicare, it/domande-di-produzione]
 revisione:
   titolo: In diretta
-  testo: Ci incontriamo in diretta ogni sera e rivedo per scritto la tua app.
   bottone: Riserva il posto
 prezzo:
   listino: 350

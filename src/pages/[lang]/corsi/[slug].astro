@@ -89,7 +89,7 @@ const riga = rigaCohort();
       {d.revisione && d.prezzo && (
       <form class="formula dest" method="post" action="/api/riserva">
         <span class="step">{d.revisione.titolo}</span>
-        <span class="formato">{d.revisione.testo}</span>
+        {d.revisione.testo && <span class="formato">{d.revisione.testo}</span>}
         <div class="prezzi">
           <span class="price">{euro(d.prezzo.lancio)}</span>
           <s class="barrato"><span class="sr-only">{t.offerta?.listino} </span>{euro(d.prezzo.listino)}</s>

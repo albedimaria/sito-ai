@@ -224,7 +224,7 @@ const corsi = defineCollection({
     unita: z.enum(['settimana', 'sera']).default('settimana'),
     settimane: z.array(settimana).min(1),
     gratis: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }).optional(),
-    revisione: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }).optional(),
+    revisione: z.object({ titolo: z.string().min(1), testo: z.string().min(1).optional(), bottone: z.string().min(1) }).optional(),
     prezzo: z.object({ listino: prezzo, lancio: prezzo, primi: z.number().int().positive() }).optional(),
     valuta: z.enum(['EUR', 'USD']).default('EUR'),
     cohort: z
