@@ -20,7 +20,7 @@
   "triggers": { "crons": ["0 7 * * *"] },
   "vars": {
     "SITE_URL": "https://sito-ai.ing-albertodimaria.workers.dev",
-    "MAIL_FROM": "Shannon <corsi@albertodimaria.com>",
+    "MAIL_FROM": "Shannon <corsi@mail.albertodimaria.com>",
     "ADMIN_EMAIL": "ing.albertodimaria@gmail.com"
   },
   "observability": { "enabled": true }
