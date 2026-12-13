@@ -20,7 +20,7 @@ for (const f of corsi) {
   if (d.stato !== 'pubblicato') continue;
   const pagina = join(DIST, 'it', 'corsi', slug, 'index.html');
 
-  test(`${slug}: prezzi dal frontmatter, listino barrato`, { skip: salta }, () => {
+  test(`${slug}: prezzi dal frontmatter, listino barrato`, { skip: salta || (!d.prezzo && 'corso senza revisione') }, () => {
     const html = readFileSync(pagina, 'utf8');
     assert.match(html, new RegExp(`<span class="price"[^>]*>${euro(d.prezzo.lancio)}</span>`));
     assert.match(html, new RegExp(`<s class="barrato"[^>]*>.*?${euro(d.prezzo.listino)}</s>`));
@@ -28,12 +28,16 @@ for (const f of corsi) {
     assert.ok(html.includes(`${d.cohort.posti} posti`));
   });
 
-  test(`${slug}: ogni settimana in pagina e nei dati per le mail`, { skip: salta }, () => {
+  test(`${slug}: ogni tappa in pagina, e nei dati per le mail se il corso è per mail`, { skip: salta }, () => {
     const html = readFileSync(pagina, 'utf8');
-    const dati = JSON.parse(readFileSync(join(DIST, 'it', 'corsi', slug, 'dati.json'), 'utf8'));
+    for (const s of d.settimane) assert.ok(html.includes(s.titolo.replace(/'/g, '&#39;')) || html.includes(s.titolo), s.titolo);
+    // I dati per le mail esistono solo per i corsi con la strada gratuita.
+    const file = join(DIST, 'it', 'corsi', slug, 'dati.json');
+    assert.equal(existsSync(file), !!d.gratis);
+    if (!d.gratis) return;
+    const dati = JSON.parse(readFileSync(file, 'utf8'));
     assert.equal(dati.settimane.length, d.settimane.length);
     for (const s of d.settimane) {
-      assert.ok(html.includes(s.titolo), s.titolo);
       const nei = dati.settimane.find((x) => x.numero === s.numero);
       assert.equal(nei.pagine.length, (s.lezioni ?? []).length + (s.usi ?? []).length);
     }

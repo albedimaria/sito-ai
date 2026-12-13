@@ -483,3 +483,5 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
   .settimane { grid-template-columns: 1fr; }
   .strade { grid-template-columns: 1fr; }
 }
+/* Un corso con una strada sola: il modulo non occupa mezza riga vuota. */
+@layer components { .strade.sola { grid-template-columns: minmax(0, 560px); } }

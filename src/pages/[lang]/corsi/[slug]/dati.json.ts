@@ -10,7 +10,7 @@ import { corsiDi, slugDi } from '../../../../lib/contenuti';
 
 export async function getStaticPaths() {
   const paths = [];
-  for (const lang of LINGUE) for (const corso of await corsiDi(lang)) paths.push({ params: { lang, slug: slugDi(corso.id) }, props: { corso } });
+  for (const lang of LINGUE) for (const corso of (await corsiDi(lang)).filter((c) => c.data.gratis)) paths.push({ params: { lang, slug: slugDi(corso.id) }, props: { corso } });
   return paths;
 }
 

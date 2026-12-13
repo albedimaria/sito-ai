@@ -29,12 +29,28 @@ const pagine = (s: (typeof d.settimane)[number]) => [
 
 const euro = (x: number | string) => prezzoLeggibile(x, d.valuta);
 const [privacyPrima, privacyDopo = ''] = tc.privacy.split('{link}');
-const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.inizio, t.locale.replace('_', '-')) });
+const locale = t.locale.replace('_', '-');
+const tappa = d.unita === 'sera' ? tc.sera : tc.settimana;
+/* La riga sotto il prezzo: posti e inizio; per un corso a sere anche la fine e l'ora.
+   Se inizio e fine cadono nello stesso mese, il mese si scrive una volta sola («da lunedì 1 a venerdì 5 febbraio»). */
+function rigaCohort() {
+  const c = d.cohort;
+  if (!c) return null;
+  if (d.unita === 'sera' && c.fine && c.ora) {
+    const stessoMese = c.inizio.getUTCMonth() === c.fine.getUTCMonth();
+    const inizio = stessoMese
+      ? c.inizio.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', timeZone: 'Europe/Rome' })
+      : dataCohort(c.inizio, locale);
+    return riempi(tc.rigaSere, { posti: c.posti, inizio, fine: dataCohort(c.fine, locale), ora: c.ora });
+  }
+  return riempi(tc.riga, { posti: c.posti, data: dataCohort(c.inizio, locale) });
+}
+const riga = rigaCohort();
 ---
 
 <Base titolo={d.titolo} descrizione={d.descrizione} lang={lang}>
   <div class="wrap page-h">
-    <span class="eyebrow">{t.menu.corsi}</span>
+    <span class="eyebrow">{d.livello ? `${tc.livello} ${d.livello}` : t.menu.corsi}</span>
     <h1>{d.titolo}</h1>
     <p>{d.descrizione}</p>
     {d.segnaposto && <p class="avviso">{t.segnaposto}</p>}
@@ -44,9 +60,9 @@ const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.
     <ol class="settimane">
       {d.settimane.map((s) => (
         <li class="card">
-          <div class="step">{tc.settimana} {s.numero}</div>
+          <div class="step">{tappa} {s.numero}</div>
           <h3>{s.titolo}</h3>
-          <p>{s.riga}</p>
+          {s.riga && <p>{s.riga}</p>}
           <ul class="pagine" aria-label={tc.lezioni}>
             {pagine(s).map((p) => <li><a href={p.href}>{p.titolo}</a></li>)}
           </ul>
@@ -56,7 +72,8 @@ const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.
   </section>
 
   <section class="wrap sec" id="iscriviti">
-    <div class="formule strade">
+    <div class:list={['formule strade', { sola: !(d.gratis && d.revisione) }]}>
+      {d.gratis && (
       <form class="formula" method="post" action="/api/iscrizione">
         <span class="step">{d.gratis.titolo}</span>
         <span class="formato">{d.gratis.testo}</span>
@@ -67,7 +84,9 @@ const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.
         <label class="esca" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off" /></label>
         <button class="btn btn-vuoto self-start mt-auto" type="submit">{d.gratis.bottone}</button>
       </form>
+      )}
 
+      {d.revisione && d.prezzo && (
       <form class="formula dest" method="post" action="/api/riserva">
         <span class="step">{d.revisione.titolo}</span>
         <span class="formato">{d.revisione.testo}</span>
@@ -76,7 +95,7 @@ const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.
           <s class="barrato"><span class="sr-only">{t.offerta?.listino} </span>{euro(d.prezzo.listino)}</s>
         </div>
         <span class="u">{riempi(tc.primi, { n: d.prezzo.primi })}</span>
-        <span class="u">{riga}</span>
+        {riga && <span class="u">{riga}</span>}
         <input type="hidden" name="corso" value={slug} />
         <input type="hidden" name="lingua" value={lang} />
         <label class="campo"><span>{tc.nome}</span><input type="text" name="nome" required autocomplete="name" maxlength="120" /></label>
@@ -85,6 +104,7 @@ const riga = riempi(tc.riga, { posti: d.cohort.posti, data: dataCohort(d.cohort.
         <label class="esca" aria-hidden="true">Sito<input type="text" name="sito" tabindex="-1" autocomplete="off" /></label>
         <button class="btn btn-pieno self-start mt-auto" type="submit">{d.revisione.bottone}</button>
       </form>
+      )}
     </div>
   </section>
 </Base>

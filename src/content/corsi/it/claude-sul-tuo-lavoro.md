@@ -1,10 +1,10 @@
 ---
 # Copy approvato da Alberto il 12/12/2026 (titolo A, descrizione, settimane e le due strade).
-# Il percorso A di PERCORSI.md. Le date e i posti della riga sotto il prezzo si leggono da `cohort`.
+# Dal 13/12/2026 è il corso gratuito per mail (PERCORSI.md, punto 7): niente revisione né prezzo.
 titolo: Claude sul tuo lavoro in cinque settimane
 descrizione: Una lezione a settimana per mail e un lavoro da consegnare, dal profilo che fa conoscere il tuo lavoro a Claude fino a un compito che svolge da solo.
 lingua: it
-ordine: 1
+ordine: 2
 settimane:
   - numero: 0
     titolo: Prima di iniziare
@@ -37,17 +37,5 @@ gratis:
   titolo: Per mail
   testo: Ricevi una lezione a settimana e svolgi i lavori in autonomia.
   bottone: Iscriviti gratis
-revisione:
-  titolo: Con revisione
-  testo: Rivedo per scritto i tuoi lavori e ci incontriamo un'ora a settimana in diretta.
-  bottone: Riserva il posto
-prezzo:
-  listino: 350
-  lancio: 190
-  primi: 5
-valuta: EUR
-cohort:
-  inizio: 2027-02-01
-  posti: 12
 stato: pubblicato
 ---

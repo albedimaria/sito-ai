@@ -22,7 +22,7 @@ const corsi = await corsiDi(lang);
       <div class="scala lista">
         {corsi.map((c) => (
           <a class="card" href={url.corso(lang, slugDi(c.id))}>
-            <div class="step">{c.data.settimane.filter((s) => s.numero > 0).length} {t.corsi?.settimana}</div>
+            <div class="step">{c.data.livello ? `${t.corsi?.livello} ${c.data.livello}` : `${c.data.settimane.filter((s) => s.numero > 0).length} ${c.data.unita === 'sera' ? t.corsi?.sere : t.corsi?.settimane}`}</div>
             <h3>{c.data.titolo}</h3>
             <p>{c.data.descrizione}</p>
             <div class="foot">

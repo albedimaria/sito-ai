@@ -199,13 +199,17 @@ const skill = defineCollection({
  *  - `settimane[].lezioni` e `settimane[].usi`: id "<lingua>/<slug>" delle pagine che spiegano
  *    il lavoro della settimana; il gate controlla che esistano e siano pubblicate;
  *  - `prezzo`: listino, prezzo di lancio e per quanti iscritti vale (`primi`);
- *  - `cohort`: la data d'inizio della cohort con revisione e i posti, un limite vero.
- * Il gratuito non ha date: ognuno lo inizia quando si iscrive.
+ *  - `cohort`: la data d'inizio della cohort con revisione e i posti, un limite vero; per un corso
+ *    a sere (`unita: sera`) anche la fine e l'ora delle dirette;
+ *  - `gratis` e `revisione` sono le due strade: un corso ne ha almeno una (il gate lo controlla).
+ *    Il gratuito non ha date: ognuno lo inizia quando si iscrive.
+ *  - `unita`: come si chiamano le tappe in pagina, settimane (una mail a settimana) o sere (dirette);
+ *  - `livello`: il gradino del catalogo (1, 2, 3), solo per i corsi a pagamento.
  */
 const settimana = z.object({
   numero: z.number().int().nonnegative(),
   titolo: z.string().min(1),
-  riga: z.string().min(1),
+  riga: z.string().min(1).optional(),
   lezioni: z.array(z.string()).default([]),
   usi: z.array(z.string()).default([]),
 });
@@ -216,12 +220,16 @@ const corsi = defineCollection({
     descrizione: z.string().min(1),
     lingua,
     ordine: z.number().int().default(0),
+    livello: z.number().int().min(1).max(3).optional(),
+    unita: z.enum(['settimana', 'sera']).default('settimana'),
     settimane: z.array(settimana).min(1),
-    gratis: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }),
-    revisione: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }),
-    prezzo: z.object({ listino: prezzo, lancio: prezzo, primi: z.number().int().positive() }),
+    gratis: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }).optional(),
+    revisione: z.object({ titolo: z.string().min(1), testo: z.string().min(1), bottone: z.string().min(1) }).optional(),
+    prezzo: z.object({ listino: prezzo, lancio: prezzo, primi: z.number().int().positive() }).optional(),
     valuta: z.enum(['EUR', 'USD']).default('EUR'),
-    cohort: z.object({ inizio: z.coerce.date(), posti: z.number().int().positive() }),
+    cohort: z
+      .object({ inizio: z.coerce.date(), fine: z.coerce.date().optional(), ora: z.string().optional(), posti: z.number().int().positive() })
+      .optional(),
     stato,
     segnaposto,
   }),

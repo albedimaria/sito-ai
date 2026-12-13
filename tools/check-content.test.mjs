@@ -219,3 +219,15 @@ test('un corso con il lancio non minore del listino fallisce', () => {
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /lancio minore del listino/);
 });
+
+test('un corso senza nessuna strada fallisce, uno solo gratuito passa', () => {
+  const root = sitoCompleto();
+  conUso(root);
+  const soloGratis = CORSO().split('\n').filter((r) => !/^(revisione|prezzo|cohort):/.test(r)).join('\n');
+  scrivi(root, 'corsi/it/c.md', soloGratis);
+  assert.equal(gira(root).status, 0);
+  scrivi(root, 'corsi/it/c.md', soloGratis.split('\n').filter((r) => !r.startsWith('gratis:')).join('\n'));
+  const r = gira(root);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /nessuna strada/);
+});

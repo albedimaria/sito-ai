@@ -77,6 +77,12 @@ type Testi = {
   corsi?: {
     titolo: string;
     settimana: string;
+    sera: string;
+    /** Plurali, per «5 settimane» e «5 sere». */
+    settimane: string;
+    sere: string;
+    livello: string;
+    rigaSere: string;
     lezioni: string;
     primi: string;
     riga: string;
@@ -181,6 +187,11 @@ export const TESTI: Record<Lingua, Testi> = {
       // `primi` e `riga` ricompongono il copy approvato («190 € per i primi 5», «12 posti, inizio lunedì 1 febbraio.»).
       titolo: 'Corsi',
       settimana: 'settimana',
+      sera: 'sera',
+      settimane: 'settimane',
+      sere: 'sere',
+      livello: 'livello',
+      rigaSere: '{posti} posti, da {inizio} a {fine}, alle {ora}.',
       lezioni: 'le lezioni',
       primi: 'per i primi {n}',
       riga: '{posti} posti, inizio {data}.',

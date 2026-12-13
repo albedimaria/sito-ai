@@ -9,9 +9,10 @@
  *    la fascia in ordine (`listinoMin` ≤ `listinoMax`) e più cara dell'Avvio a listino, e
  *    nessun segnaposto (`TBD`, `XX`, `€?`) nel file;
  *  - `CAL_URL` in src/config/sito.mjs è un link https vero, senza `[…]` segnaposto.
- *  - ogni corso IT pubblicato (PERCORSI.md) punta solo a lezioni e usi IT pubblicati, ha
- *    prezzi numerici con il lancio minore del listino, posti e `primi` > 0, una data d'inizio
- *    valida, e non è marcato `segnaposto: true`: un corso segnaposto non si pubblica.
+ *  - ogni corso IT pubblicato (PERCORSI.md) punta solo a lezioni e usi IT pubblicati, ha almeno
+ *    una strada (gratis o con revisione) e, se ha la revisione, prezzi numerici con il lancio
+ *    minore del listino, posti e `primi` > 0 e una data d'inizio valida; non è marcato
+ *    `segnaposto: true`: un corso segnaposto non si pubblica.
  *
  * Le schede della sezione "Capire" restano fuori dal gate di lancio (SPEC, 24/11/2026):
  * qui non si leggono, e quante siano non cambia l'esito.
@@ -152,6 +153,8 @@ for (const c of leggi('corsi').filter((c) => it(c) && pubblicato(c))) {
     if (!(s.lezioni ?? []).length && !(s.usi ?? []).length)
       errori.push(`${c.file}: la settimana ${s.numero} non punta a nessuna lezione`);
   }
+  if (!c.data.gratis && !c.data.revisione) errori.push(`${c.file}: nessuna strada, serve \`gratis\` o \`revisione\``);
+  if (!c.data.revisione) continue;
   const p = c.data.prezzo ?? {};
   if (typeof p.listino !== 'number' || typeof p.lancio !== 'number' || !(p.lancio > 0) || !(p.lancio < p.listino))
     errori.push(`${c.file}: \`prezzo\` vuole listino e lancio numerici, con il lancio minore del listino`);
