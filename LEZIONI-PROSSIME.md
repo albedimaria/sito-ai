@@ -18,6 +18,13 @@ Udemy, Datazen e Codefinity sono a pagamento o vendono un corso. La scaletta è 
 
 ## Coda
 
+### Per il corso «La tua prima app in una settimana» (Alberto, 13/12/2026, PERCORSI.md)
+
+Sere approvate: Brainstorming · Parte grafica · Prima versione funzionante · Prove e correzioni · Pronta per l'uso. La parte grafica e il piano si appoggiano a primo-progetto, prove e correzioni e messa online a verificare-e-pubblicare e domande-di-produzione. Manca una lezione, nel gradino `costruire`, scritta per chi non ha mai programmato:
+- **Prima versione funzionante** (sera 3): dal piano approvato a un'app che si apre e si usa sul proprio computer con la scheda Code, a giri brevi, senza scrivere codice.
+
+La lezione su dati e accesso proposta il 13/12 è stata tolta: non è una sera del corso.
+
 
 ### Dal vault di Alberto (06/12/2026)
 
