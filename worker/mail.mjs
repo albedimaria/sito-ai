@@ -64,6 +64,12 @@ export async function manda(env, { a, oggetto, html, testo, disiscrizione, rispo
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', ...(chiave ? { 'Idempotency-Key': chiave } : {}) },
     body: JSON.stringify({ from: env.MAIL_FROM, to: [a], subject: oggetto, html, text: testo, headers, reply_to: rispondiA }),
   });
-  // Solo lo stato: il corpo della risposta può contenere l'indirizzo, che nei log non va.
-  if (!r.ok) throw new Error(`Resend ${r.status}`);
+  // Stato, nome e messaggio dell'errore di Resend, con gli indirizzi mascherati: nei log non vanno.
+  if (!r.ok) {
+    const corpo = await r.text().catch(() => '');
+    let e = {};
+    try { e = JSON.parse(corpo); } catch { e = { message: corpo }; }
+    const msg = String(e.message ?? '').replace(/[^\s"'<>]+@[^\s"'<>]+/g, '<mail>').slice(0, 200);
+    throw new Error(`Resend ${r.status} ${e.name ?? ''} ${msg}`.trim());
+  }
 }
