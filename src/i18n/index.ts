@@ -118,7 +118,7 @@ type Testi = {
 export const TESTI: Record<Lingua, Testi> = {
   it: {
     locale: 'it_IT',
-    menu: { percorso: 'percorso', corsi: 'corsi', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', usi: 'usi', skill: 'skill che uso', insieme: 'lavoriamo insieme', apri: 'menu' },
+    menu: { percorso: 'lezioni', corsi: 'corsi', casi: 'casi studio', capire: 'capire', design: 'design', lavoro: 'lavoro', usi: 'usi', skill: 'skill che uso', insieme: 'lavoriamo insieme', apri: 'menu' },
     cerca: { segnaposto: 'cerca una lezione…', titolo: 'Cerca nel sito', nessuno: 'Nessun risultato per «[SEARCH_TERM]»' },
     inPreparazione: 'Questa sezione è in preparazione.',
     piede: { sezioni: 'sezioni', indipendente: 'sito indipendente, non affiliato ad Anthropic' },
@@ -248,7 +248,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   es: {
     locale: 'es_ES',
-    menu: { percorso: 'recorrido', corsi: 'cursos', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', usi: 'usos', skill: 'skills que uso', insieme: 'trabajemos juntos', apri: 'menú' },
+    menu: { percorso: 'lecciones', corsi: 'cursos', casi: 'casos', capire: 'entender', design: 'diseño', lavoro: 'empleo', usi: 'usos', skill: 'skills que uso', insieme: 'trabajemos juntos', apri: 'menú' },
     cerca: { segnaposto: 'buscar…', titolo: 'Buscar', nessuno: 'Sin resultados para «[SEARCH_TERM]»' },
     inPreparazione: 'Esta versión del sitio está en preparación.',
     piede: { sezioni: 'secciones', indipendente: 'sitio independiente, no afiliado a Anthropic' },
@@ -261,7 +261,7 @@ export const TESTI: Record<Lingua, Testi> = {
   },
   en: {
     locale: 'en_US',
-    menu: { percorso: 'path', corsi: 'courses', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', usi: 'everyday', skill: 'skills I use', insieme: 'work with me', apri: 'menu' },
+    menu: { percorso: 'lessons', corsi: 'courses', casi: 'case studies', capire: 'understand', design: 'design', lavoro: 'jobs', usi: 'everyday', skill: 'skills I use', insieme: 'work with me', apri: 'menu' },
     cerca: { segnaposto: 'search…', titolo: 'Search', nessuno: 'No results for “[SEARCH_TERM]”' },
     inPreparazione: 'This version of the site is in preparation.',
     piede: { sezioni: 'sections', indipendente: 'independent site, not affiliated with Anthropic' },
