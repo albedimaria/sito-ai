@@ -132,7 +132,7 @@ export const TESTI: Record<Lingua, Testi> = {
       titolo: 'Ottieni il massimo dal tuo Claude',
       titoloAccento: '',
       intro:
-        'È un percorso per chi non ha basi e per cui Claude è ancora un mistero, che parte da come scrivergli nel modo giusto e arriva ad automatizzare le attività che oggi fai a mano per farti risparmiare tempo.',
+        'Una serie di lezioni per chi non ha basi di programmazione e per cui Claude è ancora un mistero. Inizia imparando come scrivergli nel modo giusto, fino ad automatizzare le tue attività quotidiane.',
       inizia: 'Inizia il percorso',
       porta: 'Porta il tuo progetto',
       marquee: ['chiedere', 'affidare un compito', 'costruire', 'il metodo', 'casi studio', 'capire'],
@@ -150,13 +150,13 @@ export const TESTI: Record<Lingua, Testi> = {
       },
       descrizioniGradini: {
         chiedere: 'Scrivi a Claude in chat, nei progetti e negli artifact per ragionare, scrivere e fare i primi prototipi.',
-        affidare: 'Dai a Claude una cartella e i permessi che servono perché porti a termine un compito da solo o a un orario programmato.',
+        affidare: 'Dare a Claude una cartella e i permessi che servono affinché porti a termine un compito autonomamente, con possibilità di programmarlo.',
         costruire: 'Con Claude Code costruisci strumenti e siti che restano e che puoi pubblicare.',
       },
       metodo: {
         eyebrow: 'il metodo',
         titolo: 'Il metodo in quattro passi',
-        testo: 'Sono i passi che ripeto su ogni progetto, e il percorso li insegna in ordine.',
+        testo: 'La sequenza di azioni che ripeto per ogni mio progetto.',
         passi: [
           { titolo: 'Allinea', testo: 'Claude ti fa le domande prima di scrivere una riga.' },
           { titolo: 'Fissa il traguardo', testo: 'Scrivi come saprai che è finito, con prove che puoi controllare da solo.' },
@@ -167,7 +167,7 @@ export const TESTI: Record<Lingua, Testi> = {
       casi: {
         eyebrow: 'casi studio',
         titolo: 'I casi studio',
-        testo: 'Ogni caso racconta un progetto e rimanda alle lezioni che spiegano i suoi passaggi.',
+        testo: 'Ogni caso racconta un mio progetto e rimanda alle lezioni che spiegano i suoi passaggi.',
       },
     },
     offerta: {
