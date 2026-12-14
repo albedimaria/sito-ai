@@ -145,7 +145,7 @@ export const TESTI: Record<Lingua, Testi> = {
       },
       percorso: {
         eyebrow: 'il percorso',
-        titolo: 'I gradini del percorso',
+        titolo: 'Tre modi di lavorare con Claude',
         testo: 'Ogni gradino dice quando quello che fai ti basta e quando conviene passare a quello dopo.',
       },
       descrizioniGradini: {
