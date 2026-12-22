@@ -31,7 +31,7 @@ Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole 
 
 1. **Hosting, deploy e dominio**: la differenza fra hosting, sito pubblicato con un deploy (per esempio su Vercel) e dominio ufficiale.
 2. **Migrare a Claude**: come portare tutto in modo corretto. Vicina a `passare-a-claude`: verificare se conviene ampliarla.
-3. **Skill quotidiane** (sezione «Skill che uso»): le skill che Alberto usa ogni giorno. L'elenco lo dà lui.
+3. **Skill quotidiane** (sezione «Skill che uso»): nove pagine online dal 22/12/2026 (`f90ebde`), in bozza e scritte senza intervista. Alberto deve confermare l'elenco e rileggere i testi, poi la voce esce da qui.
 4. **Riassumere un PDF**: le accortezze nel prompt e la conversione in markdown. Vicina a `file-pdf-e-foto`: verificare se conviene ampliarla.
 5. **Risparmiare token e usare bene il contesto**: consigli pratici, con rimando alla lezione sulla scelta del modello. Vicina a `quando-finiscono-i-messaggi`: verificare se conviene ampliarla.
 
