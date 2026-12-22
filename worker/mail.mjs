@@ -2,7 +2,8 @@
 import { esc } from './sequenza.mjs';
 import { testi } from './testi.mjs';
 
-const C = { carta: '#130b2a', foglio: '#1c1340', inchiostro: '#e6e3da', grigio: '#a3a0b5', accento: '#b58cff', linea: '#34286a' };
+/* Palette B della direzione «biblioteca»: carta, foglio chiaro, inchiostro, rosso. Sul bottone il testo è color carta. */
+const C = { carta: '#f4efe3', foglio: '#fbf8f1', inchiostro: '#1c1814', grigio: '#4a4238', accento: '#a3241c', linea: '#d8bd92' };
 
 const guscio = (contenuto, piede = '') => `<!doctype html><html lang="it"><body style="margin:0;background:${C.carta};padding:32px 16px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:${C.inchiostro}">
 <div style="max-width:560px;margin:0 auto;background:${C.foglio};border:1px solid ${C.linea};padding:32px">${contenuto}</div>

@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const W = 1200, H = 630;
-const CARTA = '#130b2a', LINEA = '#34286a';
+const CARTA = '#f4efe3', LINEA = '#d8bd92';
 const logo = readFileSync('public/logo.svg', 'utf8');
 const [, , , lw, lh] = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(logo).map(Number);
 const largo = 860;

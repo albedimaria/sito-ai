@@ -35,7 +35,7 @@ const rapide = RAPIDE.flatMap((r) => {
   return [{ titolo: pagina.data.titolo, sezione: t.menu[r.dove], href }];
 });
 const copie = 4;
-/* La parola «Claude» nel titolo dell'hero è l'unico punto in arancio del sito (SPEC, 7/12/2026). */
+/* La parola «Claude» nel titolo dell'hero prende il rosso dell'accento (palette B, 10/12/2026). */
 const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
 
 /* I puntini sopra ogni gradino (refs/titoli-e-puntini/): sparsi nel primo, per metà in ordine nel
@@ -53,8 +53,8 @@ function puntini(stato: number): string {
     const gx = lato + c * passo, gy = lato + g * passo;
     const sx = lato + caso() * (L - lato * 2), sy = lato + caso() * (A - lato * 2);
     const x = sx + (gx - sx) * ordine, y = sy + (gy - sy) * ordine;
-    const viola = caso() < 0.18 + ordine * 0.82;
-    cerchi += `<circle class="${viola ? 'v' : 'g'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+    const rosso = caso() < 0.18 + ordine * 0.82;
+    cerchi += `<circle class="${rosso ? 'v' : 'g'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
   }
   return `<svg class="puntini" viewBox="0 0 ${L} ${A}" width="${L}" height="${A}" aria-hidden="true">${cerchi}</svg>`;
 }
@@ -64,11 +64,20 @@ function puntini(stato: number): string {
   {h ? (
     <>
       <div class="wrap hero">
-        <h1>{pezziTitolo.map((pz) => (pz === 'Claude' ? <span class="claude">{pz}</span> : pz))}{h.titoloAccento && <> {h.titoloAccento}</>}</h1>
-        <p>{h.intro}</p>
-        <div class="actions">
-          <a class="btn btn-pieno" href={zero ? url.lezione(lang, slugDi(zero.id)) : url.percorso(lang)}>{h.inizia}</a>
-          <a class="btn btn-vuoto" href={url.insieme(lang)}>{h.porta}</a>
+        <div>
+          <h1>{pezziTitolo.map((pz) => (pz === 'Claude' ? <span class="claude">{pz}</span> : pz))}{h.titoloAccento && <> {h.titoloAccento}</>}</h1>
+          <p>{h.intro}</p>
+          <div class="actions">
+            <a class="btn btn-pieno" href={zero ? url.lezione(lang, slugDi(zero.id)) : url.percorso(lang)}>{h.inizia}</a>
+            <a class="btn btn-vuoto" href={url.insieme(lang)}>{h.porta}</a>
+          </div>
+        </div>
+        {/* La scheda da catalogo della prova B: collocazione, titolo, i tre gradini, il timbro. */}
+        <div class="scheda" aria-hidden="true">
+          <div class="scheda-colloc"><span>006.3</span><span>CLA</span></div>
+          <div class="scheda-titolo">{h.titolo}</div>
+          <div class="scheda-voci">{GRADINI.join(' · ')}</div>
+          {h.timbro && <span class="timbro">{h.timbro}</span>}
         </div>
       </div>
 

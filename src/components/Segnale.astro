@@ -1,8 +1,10 @@
 ---
-/* L'animazione della home, versione C approvata da Simone (TODO.md, 7 e 8/12/2026; video e
-   fotogrammi in refs/animazione-home/). Una fascia a tutta larghezza fra l'hero e la striscia:
-   i puntini grigi sparsi sono le idee, e scorrendo si compongono nella finestra di un progetto.
-   Non è a tutto schermo e non resta bloccata: avanza con lo scroll e torna indietro.
+/* L'animazione della home: le figure di Chladni (Simone, 10/12/2026; TODO.md, «Prova animazione
+   Chladni» e issue #6). Una fascia a tutta larghezza fra l'hero e la striscia: i puntini grigi
+   sparsi sono le idee confuse, la piastra che compare e vibra è la richiesta fatta bene, e i
+   puntini rossi che si posano sulle linee dei nodi sono il lavoro ordinato.
+   Resta legata allo scorrere della pagina: avanza scendendo e si disfa risalendo, non parte da
+   sola e non blocca la pagina. Con «riduci movimento» si vede subito la figura finita.
    Le scritte e le idee di esempio sono testi di prova, il copy lo approva Alberto. */
 interface Props {
   testi: { prima: string; dopo: string; idee: string[] };
@@ -37,7 +39,8 @@ const { testi } = Astro.props;
   .sg-prima { color: var(--color-grigio); }
   .sg-dopo { color: var(--color-inchiostro); opacity: 0; }
 
-  .sg-fascia { position: relative; height: 340px; }
+  /* la fascia è alta quanto serve alla piastra (quadrata, al massimo 720px) e sta sempre in uno schermo */
+  .sg-fascia { position: relative; height: min(clamp(320px, 66svh, 760px), calc(92vw + 28px)); }
   .sg-fascia canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* le idee a zig-zag, una sotto l'altra, dentro una colonna centrata */
   .sg-idee { position: absolute; inset: 0; max-width: 1200px; margin: 0 auto; padding: 0; list-style: none; }
@@ -50,12 +53,11 @@ const { testi } = Astro.props;
   .sg-idee li:nth-child(2) { left: 58.5%; top: 33%; }
   .sg-idee li:nth-child(3) { left: 23%; top: 59%; }
   .sg-idee li:nth-child(4) { left: 62.5%; top: 78%; }
-  /* con «riduci movimento» si vede subito la finestra finita */
+  /* con «riduci movimento» si vede subito la figura finita */
   .sg.sg-statico .sg-idee { display: none; }
 
   @media (max-width: 700px) {
     .sg-frasi { font-size: 30px; padding-bottom: 12px; }
-    .sg-fascia { height: 240px; }
     .sg-idee li { font-size: 12px; padding: 6px 9px; }
     .sg-idee li:nth-child(1) { left: 5%; top: 12%; }
     .sg-idee li:nth-child(2) { left: 43%; top: 31%; }
@@ -75,8 +77,12 @@ const { testi } = Astro.props;
 
   type Punto = { sx: number; sy: number; tx: number; ty: number; ritardo: number };
 
-  /* Misure dal codice della prova (TODO.md, risposte 1-4). */
-  const RITARDO_MAX = 0.45;   // le partenze sono sfalsate su questa parte dello scorrimento
+  /* Tempi sullo scorrimento, da 0 a 1: prima compare la piastra, poi i puntini partono sfalsati. */
+  const PIASTRA_DA = 0.08, PIASTRA_A = 0.3;
+  const PARTENZA = 0.16;      // prima di qui i puntini restano sparsi
+  const RITARDO_MAX = 0.36;   // le partenze sono sfalsate su questa parte dello scorrimento
+  /* Misure della prova: 1500 puntini sul computer, 650 sul telefono, piastra larga al massimo 720px. */
+  const PUNTI_PC = 1500, PUNTI_TEL = 650, PIASTRA_MAX = 720;
   const CAMBIO_SCRITTA = 0.55;
   const IDEE_PIENE = 0.3, IDEE_SPARITE = 0.6;
 
@@ -86,8 +92,8 @@ const { testi } = Astro.props;
 
   /* I due colori dei puntini vengono dai token del CSS. Se il token non si legge (foglio di stile
      non ancora applicato, formato che il browser scrive in un altro modo) valgono questi, gli
-     stessi valori di `--color-grigio` e `--color-accento`: mai più puntini neri (bug dell'8/12/2026). */
-  const RISERVA = { grigio: [163, 160, 181], viola: [181, 140, 255] };
+     stessi valori di `--color-grigio`, `--color-accento` e `--color-inchiostro` (bug dell'8/12/2026). */
+  const RISERVA = { grigio: [74, 66, 56], rosso: [163, 36, 28], inchiostro: [28, 24, 20] };
   const sonda = document.createElement('canvas').getContext('2d');
   /** Un colore CSS in qualsiasi formato diventa [r, g, b]; se non si capisce, la riserva. */
   function terna(valore: string, riserva: number[]): number[] {
@@ -106,17 +112,44 @@ const { testi } = Astro.props;
     return t.every((x) => Number.isFinite(x) && x >= 0 && x <= 255) ? t : riserva;
   }
 
+  /* La figura di Chladni: i nodi sono i punti dove f(u,v) = cos(3πu)cos(5πv) − cos(5πu)cos(3πv)
+     vale zero. Ogni puntino parte a caso sulla piastra e scende lungo il gradiente fino a f = 0
+     (260 passi al massimo); si scartano quelli vicini al centro, dove il gradiente si annulla,
+     e quelli che escono dalla piastra. Restituisce coordinate fra 0 e 1. */
+  const PI = Math.PI;
+  function nodi(quanti: number, caso: () => number): [number, number][] {
+    const esito: [number, number][] = [];
+    let tentativi = 0;
+    while (esito.length < quanti && tentativi++ < quanti * 40) {
+      let u = caso(), v = caso(), buono = true, f = 1;
+      for (let i = 0; i < 260; i++) {
+        const c3u = Math.cos(3 * PI * u), c5u = Math.cos(5 * PI * u), c3v = Math.cos(3 * PI * v), c5v = Math.cos(5 * PI * v);
+        f = c3u * c5v - c5u * c3v;
+        if (Math.abs(f) < 1e-4) break;
+        const fu = -3 * PI * Math.sin(3 * PI * u) * c5v + 5 * PI * Math.sin(5 * PI * u) * c3v;
+        const fv = -5 * PI * c3u * Math.sin(5 * PI * v) + 3 * PI * c5u * Math.sin(3 * PI * v);
+        const g2 = fu * fu + fv * fv;
+        if (g2 < 1e-3) { buono = false; break; }
+        u -= (0.6 * f * fu) / g2; v -= (0.6 * f * fv) / g2;
+        if (u < 0 || u > 1 || v < 0 || v > 1) { buono = false; break; }
+      }
+      if (!buono || Math.abs(f) > 1e-3 || Math.hypot(u - 0.5, v - 0.5) < 0.05) continue;
+      esito.push([u, v]);
+    }
+    return esito;
+  }
+
   function avvia(sg: HTMLElement) {
     const fascia = sg.querySelector<HTMLElement>('.sg-fascia')!;
     const canvas = sg.querySelector('canvas')!;
     const ctx = canvas.getContext('2d')!;
     const prima = sg.querySelector<HTMLElement>('.sg-prima')!, dopo = sg.querySelector<HTMLElement>('.sg-dopo')!;
     const idee = [...sg.querySelectorAll<HTMLElement>('.sg-idee li')];
-    let grigio = RISERVA.grigio, viola = RISERVA.viola;
+    let grigio = RISERVA.grigio, rosso = RISERVA.rosso, inchiostro = RISERVA.inchiostro;
     const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let L = 0, A = 0, raggio = 1.8;
-    let punti: Punto[] = [], rumore: { x: number; y: number }[] = [];
+    let L = 0, A = 0, raggio = 1.5, lato = 0, px = 0, py = 0;
+    let punti: Punto[] = [];
     let centri: { dx: number; dy: number }[] = [];
     const stato = { q: fermo ? 1 : 0 };
 
@@ -125,37 +158,25 @@ const { testi } = Astro.props;
       /* i colori si rileggono a ogni composizione, così un foglio di stile arrivato dopo viene preso */
       const stile = getComputedStyle(sg);
       grigio = terna(stile.getPropertyValue('--color-grigio'), RISERVA.grigio);
-      viola = terna(stile.getPropertyValue('--color-accento'), RISERVA.viola);
+      rosso = terna(stile.getPropertyValue('--color-accento'), RISERVA.rosso);
+      inchiostro = terna(stile.getPropertyValue('--color-inchiostro'), RISERVA.inchiostro);
       const telefono = L < 700;
-      raggio = telefono ? 1.3 : 1.8;
-      const passo = telefono ? 4 : 6;
+      raggio = telefono ? 1.2 : 1.5;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(L * dpr); canvas.height = Math.round(A * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      /* la finestra: larga l'84% della fascia (massimo 620px), alta il 78%, tutta a puntini */
-      const col = Math.floor(Math.min(L * 0.84, 620) / passo), rig = Math.floor((A * 0.78) / passo);
-      const x0 = Math.round((L - col * passo) / 2), y0 = Math.round((A - rig * passo) / 2);
-      const mete: [number, number][] = [];
-      const metti = (c: number, r: number) => mete.push([x0 + c * passo, y0 + r * passo]);
-      const riga = (r: number, c0: number, quante: number) => { for (let c = 0; c < quante; c++) metti(c0 + c, r); };
-      const blocco = (r0: number, righe: number, c0: number, quante: number) => { for (let r = 0; r < righe; r++) riga(r0 + r, c0, quante); };
+      /* la piastra: quadrata, al centro della fascia */
+      lato = Math.floor(Math.min(PIASTRA_MAX, L * 0.9, A - 24));
+      px = Math.round((L - lato) / 2); py = Math.round((A - lato) / 2);
+      const bordo = 0.045;   // i puntini non toccano il filo della piastra
 
-      riga(0, 0, col + 1); riga(rig, 0, col + 1);                            // cornice
-      for (let r = 1; r < rig; r++) { metti(0, r); metti(col, r); }
-      const barra = Math.round(rig * 0.16);
-      riga(barra, 1, col - 1);                                               // barra in alto
-      const rq = Math.max(1, Math.round(barra / 2) - 1);
-      for (let k = 0; k < 3; k++) blocco(rq, 2, 2 + k * 3, 2);               // tre quadratini
-      const margine = Math.round(col * 0.08);
-      blocco(Math.round(rig * 0.28), 4, margine, Math.round(col * 0.5));     // il titolo
-      riga(Math.round(rig * 0.46), margine, Math.round((col - margine) * 0.72)); // due righe
-      riga(Math.round(rig * 0.55), margine, Math.round((col - margine) * 0.6));
-      blocco(Math.round(rig * 0.7), 7, margine, Math.round(col * 0.28));     // il bottone
-
-      const caso = casuale(20261207);
-      punti = mete.map(([tx, ty]) => ({ sx: caso() * L, sy: caso() * A, tx, ty, ritardo: caso() * RITARDO_MAX }));
-      rumore = Array.from({ length: telefono ? 90 : 220 }, () => ({ x: caso() * L, y: caso() * A }));
+      const caso = casuale(20261210);
+      punti = nodi(telefono ? PUNTI_TEL : PUNTI_PC, caso).map(([u, v]) => ({
+        sx: caso() * L, sy: caso() * A,
+        tx: px + (bordo + (1 - 2 * bordo) * u) * lato, ty: py + (bordo + (1 - 2 * bordo) * v) * lato,
+        ritardo: caso() * RITARDO_MAX,
+      }));
 
       /* ogni idea va a metà strada verso il centro della fascia */
       const f = fascia.getBoundingClientRect();
@@ -170,17 +191,24 @@ const { testi } = Astro.props;
     function disegna() {
       const q = stato.q;
       ctx.clearRect(0, 0, L, A);
-      /* il rumore di fondo: fermo, sbiadisce mentre la finestra si compone */
-      ctx.fillStyle = `rgba(${grigio[0]},${grigio[1]},${grigio[2]},${(0.45 * (1 - liscio(q / 0.8))).toFixed(3)})`;
-      ctx.beginPath();
-      for (const p of rumore) { ctx.moveTo(p.x + raggio * 0.8, p.y); ctx.arc(p.x, p.y, raggio * 0.8, 0, 6.2832); }
-      ctx.fill();
-      /* i puntini in viaggio: grigi alla partenza, viola all'arrivo */
+      /* la piastra compare, e mentre i puntini viaggiano vibra: due fili sfalsati, come una
+         lastra fotografata mentre suona; all'arrivo torna ferma */
+      const c = liscio((q - PIASTRA_DA) / (PIASTRA_A - PIASTRA_DA));
+      if (c > 0) {
+        const vibra = Math.sin(Math.min(1, Math.max(0, (q - PIASTRA_DA) / (0.92 - PIASTRA_DA))) * PI);
+        const scarto = 2.4 * vibra * Math.sin(q * 140);
+        ctx.lineWidth = 1;
+        for (const s of scarto ? [scarto, -scarto] : [0]) {
+          ctx.strokeStyle = `rgba(${inchiostro[0]},${inchiostro[1]},${inchiostro[2]},${(c * (scarto ? 0.3 : 0.55)).toFixed(3)})`;
+          ctx.strokeRect(px + 0.5 + s, py + 0.5 - s, lato - 1, lato - 1);
+        }
+      }
+      /* i puntini: grigi e sparsi alla partenza, rossi sulle linee dei nodi all'arrivo */
       for (const p of punti) {
-        const t = liscio((q - p.ritardo) / (1 - RITARDO_MAX));
+        const t = liscio((q - PARTENZA - p.ritardo) / (1 - PARTENZA - RITARDO_MAX));
         const x = p.sx + (p.tx - p.sx) * t, y = p.sy + (p.ty - p.sy) * t;
-        const c = grigio.map((g, i) => Math.round(g + (viola[i] - g) * t));
-        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(0.7 + 0.3 * t).toFixed(3)})`;
+        const col = grigio.map((g, i) => Math.round(g + (rosso[i] - g) * t));
+        ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.55 + 0.45 * t).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(x, y, raggio, 0, 6.2832); ctx.fill();
       }
       /* le scritte si danno il cambio intorno al 55%, legate allo scroll come il resto */
@@ -200,10 +228,11 @@ const { testi } = Astro.props;
     new ResizeObserver(() => { componi(); ScrollTrigger.refresh(); }).observe(fascia);
 
     if (fermo) { sg.classList.add('sg-statico'); return; }
-    /* avanza da quando la fascia è tutta visibile a quando il suo bordo alto arriva al 20% dello schermo */
+    /* la fascia è alta due terzi dello schermo: l'animazione avanza da quando il suo bordo alto
+       entra nella parte bassa dello schermo a quando arriva vicino alla cima */
     gsap.to(stato, {
       q: 1, ease: 'none', onUpdate: disegna,
-      scrollTrigger: { trigger: fascia, start: 'bottom bottom', end: 'top 20%', scrub: 0.4, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: fascia, start: 'top 82%', end: 'top 14%', scrub: 0.4, invalidateOnRefresh: true },
     });
   }
 

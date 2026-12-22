@@ -9,26 +9,29 @@
 @import "@fontsource/barlow-condensed/latin-700.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
 
-/* DIREZIONE «VIOLA SC, STILE SEGNALE» (SPEC, 7/12/2026; proposta di Simone, approvata da Alberto).
-   Sostituisce il verderame della direzione A. Un solo accento, il viola; l'arancio sta solo sulla
-   parola «Claude» nel titolo dell'hero. Titoli condensati, menu, etichette e bottoni in mono
-   maiuscolo spaziato, testo in Public Sans. Fondo pieno, niente aloni. Solo scuro. */
+/* DIREZIONE «BIBLIOTECA DI FISICA», PALETTE B (Simone, 10/12/2026; TODO.md e refs/biblioteca/).
+   Prova del sito intero sul ramo `biblioteca`: sostituisce la direzione scura dell'8/12.
+   Fondo carta, schede color cartone, rosso per gli accenti e per «Claude», inchiostro per il testo.
+   Solo chiaro. I quattro colori della prova sono carta, foglio, accento e inchiostro: gli altri
+   token sono derivati per le righe, i bordi e il testo secondario, con i contrasti misurati. */
 @theme {
-  --color-carta: #130b2a;
-  --color-foglio: #1c1340;
-  --color-foglio-su: #241a50;   /* la card al passaggio */
-  --color-codice: #2a1f5c;      /* sfondo del codice in linea */
-  --color-inchiostro: #e6e3da;    /* il crema del logo e della prova */
-  --color-grigio: #a3a0b5;
-  --color-linea: #34286a;
-  --color-linea-su: #4a4270;      /* bordo delle etichette sopra i puntini */
-  --color-accento: #b58cff;
-  --color-accento-chiaro: #cbb0ff; /* il bottone pieno al passaggio */
-  --color-accento-scuro: #8a63d9;  /* solo bordi: su carta fa 4.39, non va sul testo piccolo */
-  --color-su-accento: #130b2a;
-  --color-claude: #f08a5d;         /* solo la parola «Claude» nel titolo dell'hero */
-  --color-trappola: #a0555c;
-  --color-trappola-testo: #f09a94;
+  --color-carta: #f4efe3;
+  --color-foglio: #d8bd92;        /* il cartone delle schede */
+  --color-foglio-su: #dfc79f;     /* la scheda al passaggio */
+  --color-velina: #ebe2cf;        /* fondo dei blocchi dentro le lezioni: più chiaro del cartone, il rosso dei link ci arriva a 5.77 */
+  --color-codice: #e6dcc6;        /* sfondo del codice in linea */
+  --color-inchiostro: #1c1814;
+  --color-grigio: #4a4238;        /* testo secondario: 8.6 su carta, 5.46 su cartone */
+  --color-linea: #d8bd92;         /* righe sottili su carta */
+  --color-riga: #c8a978;          /* righe sottili e rigatura sopra il cartone */
+  --color-linea-su: #b89868;      /* bordo delle etichette sopra i puntini */
+  --color-bordo-forte: #76603f;   /* bordi che devono vedersi: campi dei moduli, blocchi in evidenza */
+  --color-accento: #a3241c;       /* 6.48 su carta; su cartone fa 4.11, quindi lì solo titoli grandi e frecce */
+  --color-accento-su: #861c15;    /* il bottone pieno al passaggio e il rosso piccolo sopra il cartone (5.3) */
+  --color-su-accento: #f4efe3;
+  --color-claude: #a3241c;        /* la parola «Claude» nel titolo dell'hero */
+  --color-trappola: #a3241c;
+  --color-trappola-testo: #861c15;
 
   --font-sans: "Public Sans Variable", system-ui, sans-serif;
   --font-titolo: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
@@ -37,10 +40,10 @@
   /* movimento: curva e durate misurate su Breccia; bordo forte in alpha come i suoi */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur: .35s;
-  --linea-forte: rgb(230 227 218 / .26);
+  --linea-forte: rgb(28 24 20 / .34);
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
@@ -110,7 +113,7 @@ body {
   .btn-pieno { background: var(--color-accento); color: var(--color-su-accento); }
   .btn { transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform .15s ease-out; }
   .btn:active { transform: scale(.97); }
-  .btn-pieno:hover { background: var(--color-accento-chiaro); }
+  .btn-pieno:hover { background: var(--color-accento-su); }
   .btn-vuoto { border: 1.5px solid var(--linea-forte); }
   .btn-vuoto:hover { border-color: var(--color-accento); color: var(--color-accento); }
 
@@ -156,11 +159,11 @@ body {
   .card .ar { margin-left: auto; color: var(--color-accento); font-size: 22px; }
   .card .step { margin-bottom: 14px; }
   /* lezione zero: fascia a tutta larghezza sopra i tre gradini */
-  .card.zero { flex-direction: row; align-items: center; gap: 40px; margin-bottom: 20px; border-color: var(--color-accento-scuro); }
+  .card.zero { flex-direction: row; align-items: center; gap: 40px; margin-bottom: 20px; border-color: var(--color-bordo-forte); }
   .card.zero > div:first-child { flex: 1; }
   .card.zero p { max-width: 62ch; }
   /* il percorso in breve, nella lezione zero */
-  .breve { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--color-linea); border-radius: var(--radius-card); background: var(--color-foglio); margin-bottom: 30px; }
+  .breve { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--color-riga); border-radius: var(--radius-card); background: var(--color-velina); margin-bottom: 30px; }
   .breve > div { padding: 16px 18px; border-right: 1px solid var(--color-linea); display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: var(--color-grigio); }
   .breve > div:last-child { border: 0; }
   .breve b { color: var(--color-inchiostro); font-size: 16.5px; }
@@ -175,7 +178,7 @@ body {
   .scala.lista .card { min-height: 0; }
   .scala.lista .card p { max-width: 58ch; }
   .step { font-size: 14.5px; font-weight: 650; color: var(--color-accento); margin-bottom: 10px; }
-  .card.dest { border-color: var(--color-accento-scuro); }
+  .card.dest { border-color: var(--color-bordo-forte); }
 
   /* il metodo: quattro passi senza linee, con una freccia in accento fra un passo e l'altro
      (Simone, 8/12/2026). La freccia è un disegno e non il carattere «→»: quel carattere non sta
@@ -199,7 +202,7 @@ body {
   .tag-segnaposto { border-style: dashed; color: var(--color-trappola-testo); border-color: var(--color-trappola); }
 
   /* blocco offerta */
-  .offer { border: 1px solid var(--color-accento-scuro); border-radius: var(--radius-card); background: var(--color-foglio); display: grid; grid-template-columns: 1fr 1.35fr; overflow: hidden; }
+  .offer { border: 1px solid var(--color-bordo-forte); border-radius: var(--radius-card); background: var(--color-foglio); display: grid; grid-template-columns: 1fr 1.35fr; overflow: hidden; }
   .offer .l { padding: 40px; }
   .offer .l h2 { font-size: 38px; line-height: 1.12; font-weight: 700; margin: 10px 0 14px; }
   .offer .l p { color: var(--color-grigio); max-width: 470px; }
@@ -274,21 +277,21 @@ body {
   .testo pre code { background: none; padding: 0; }
 
   /* blocchi con l'etichetta sul bordo (vedi src/lib/remark-blocchi.mjs) */
-  .blk { border: 1px solid var(--color-linea); border-radius: var(--radius-card); padding: 22px 24px 14px; margin: 26px 0; position: relative; background: var(--color-foglio); }
+  .blk { border: 1px solid var(--color-riga); border-radius: var(--radius-card); padding: 22px 24px 14px; margin: 26px 0; position: relative; background: var(--color-velina); }
   .blk > .eyebrow { position: absolute; top: -11px; left: 18px; background: var(--color-carta); padding: 0 8px; line-height: 1.3; }
   .blk ol, .blk ul { font-size: 17px; }
   .blk p { font-size: 17px; margin-bottom: 8px; }
-  .blk-verifica { border-color: var(--color-accento-scuro); }
+  .blk-verifica { border-color: var(--color-bordo-forte); }
   .blk-verifica ul { list-style: none; padding: 0; }
-  .blk-verifica li { display: flex; gap: 12px; padding: 8px 0; margin: 0; border-bottom: 1px dashed var(--color-linea); }
+  .blk-verifica li { display: flex; gap: 12px; padding: 8px 0; margin: 0; border-bottom: 1px dashed var(--color-riga); }
   .blk-verifica li:last-child { border: 0; }
   .blk-verifica input[type="checkbox"] {
     appearance: none; flex: 0 0 18px; height: 18px; border: 1.5px solid var(--color-accento); border-radius: 3px; margin-top: 5px;
   }
   .blk-errore { border-color: var(--color-trappola); }
   .blk-errore > .eyebrow { color: var(--color-trappola-testo); }
-  .blk-approfondimento { border-style: dashed; border-color: var(--color-accento-scuro); }
-  .blk-esercizio { border-color: var(--color-accento-scuro); }
+  .blk-approfondimento { border-style: dashed; border-color: var(--color-bordo-forte); }
+  .blk-esercizio { border-color: var(--color-bordo-forte); }
 
   /* capire: gli esercizi in fondo alla scheda sono un blocco con l'etichetta sul bordo */
   .blk-esercizi ol { list-style: decimal; padding-left: 22px; }
@@ -485,3 +488,66 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
 }
 /* Un corso con una strada sola: il modulo non occupa mezza riga vuota. */
 @layer components { .strade.sola { grid-template-columns: minmax(0, 560px); } }
+
+/* LE SCHEDE DA CATALOGO (refs/biblioteca/biblioteca-B.png). Fuori dai layer: vince sui componenti.
+   Sopra il cartone le righe sottili diventano più scure (cartone su cartone non si vede) e le
+   etichette piccole vanno in inchiostro: il rosso lì fa 4.11 e non arriva ad AA. */
+.card, .offer { --color-linea: var(--color-riga); }
+.card .step, .card .eyebrow, .offer .eyebrow, .offer .step { color: var(--color-inchiostro); }
+.card {
+  position: relative; border: 0; border-top: 2px solid var(--color-accento); border-radius: 1px; padding-bottom: 48px;
+  /* la rigatura della scheda */
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, color-mix(in srgb, var(--color-riga) 60%, transparent) 33px 34px);
+  box-shadow: 0 1px 0 var(--color-riga), 0 16px 22px -18px rgb(28 24 20 / .5);
+}
+/* il foro in fondo alla scheda */
+.card::after {
+  content: ""; position: absolute; left: 50%; bottom: 15px; width: 13px; height: 13px; margin-left: -6.5px;
+  border-radius: 50%; background: var(--color-carta); box-shadow: inset 0 1px 1.5px rgb(28 24 20 / .32);
+}
+.card.zero, .card.dest, a.card:hover, a.card:focus-visible { border-color: var(--color-accento); }
+.offer { border: 0; border-top: 2px solid var(--color-accento); border-radius: 1px; box-shadow: 0 1px 0 var(--color-riga), 0 16px 22px -18px rgb(28 24 20 / .5); }
+.formula { border-color: var(--color-bordo-forte); }
+.campo input { border-color: var(--color-bordo-forte); }
+/* sopra il cartone il bottone vuoto non cambia colore del testo: il rosso piccolo lì non si legge abbastanza */
+.card .btn-vuoto:hover, .offer .btn-vuoto:hover { color: var(--color-inchiostro); }
+.settimane .pagine a:hover { color: var(--color-inchiostro); text-decoration-thickness: 2px; }
+.blk > .eyebrow { background: var(--color-carta); }
+
+/* La scheda dell'hero: il sito catalogato come un libro, con il timbro «DA LEGGERE». È un disegno
+   che ripete il titolo, quindi i lettori di schermo la saltano. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 0; align-items: start; }
+/* come nella prova, il titolo sta su due righe e arriva fin sotto il bordo della scheda */
+.hero h1 { position: relative; z-index: 1; margin-right: -70px; }
+.scheda {
+  position: relative; margin-top: 4px; min-height: 262px; padding: 22px 30px 44px; rotate: 2.6deg; justify-self: end; width: 100%;
+  background-color: var(--color-foglio); border-top: 2px solid var(--color-accento); border-radius: 1px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 33px, color-mix(in srgb, var(--color-riga) 60%, transparent) 33px 34px);
+  box-shadow: 0 1px 0 var(--color-riga), 0 26px 30px -22px rgb(28 24 20 / .55);
+  font-family: var(--font-mono); font-feature-settings: "zero", "calt" 0; color: var(--color-inchiostro);
+}
+.scheda::after {
+  content: ""; position: absolute; left: 50%; bottom: 15px; width: 13px; height: 13px; margin-left: -6.5px;
+  border-radius: 50%; background: var(--color-carta); box-shadow: inset 0 1px 1.5px rgb(28 24 20 / .32);
+}
+.scheda-colloc { display: flex; gap: 30px; font-size: 14px; letter-spacing: .08em; color: var(--color-grigio); }
+.scheda-titolo { margin: 20px 0 0 30px; max-width: 13em; font-size: 18px; line-height: 1.45; }
+.scheda-voci { margin: 8px 0 0 30px; font-size: 13px; color: var(--color-grigio); }
+.timbro {
+  position: absolute; right: 30px; bottom: 40px; rotate: -6deg; padding: 5px 12px 4px;
+  border: 2px solid var(--color-accento); border-radius: 2px; color: var(--color-accento);
+  font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .88;
+}
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero h1 { margin-right: 0; }
+  .scheda { justify-self: start; max-width: 440px; margin-top: 44px; rotate: -1.6deg; }
+}
+@media print { .scheda { display: none; } }
+/* telefoni stretti: logo, lente, lingue e menu stanno in 375px senza sbordare */
+@media (max-width: 400px) {
+  .top-in { column-gap: 10px; }
+  .top-fine { gap: 11px; }
+  .lang { gap: 8px; }
+  .menu-m summary { padding: 9px 8px; gap: 7px; }
+}
