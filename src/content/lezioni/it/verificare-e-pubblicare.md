@@ -4,9 +4,9 @@ titolo: Verificare e mettere online
 descrizione: Costruire a giri brevi controllando la pass bar finché regge, rileggere le modifiche e pubblicare gratis, con le trappole che fanno sembrare finito un lavoro che non lo è.
 lingua: it
 gradino: costruire
-ordine: 27
+ordine: 28
 tempo: 60 min
-serve: la lezione Il primo progetto nella scheda Code, con una SPEC approvata
+serve: la lezione La prima versione funzionante
 stato: pubblicato
 ---
 

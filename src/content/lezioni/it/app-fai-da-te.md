@@ -4,7 +4,7 @@ titolo: App veloci fai-da-te
 descrizione: Quando ti serve un piccolo strumento puoi chiederlo a Claude come lo vuoi tu invece di cercare un'app da scaricare o pagarne la versione premium.
 lingua: it
 gradino: costruire
-ordine: 31
+ordine: 32
 tempo: 30 min
 serve: l'app desktop di Claude con un piano a pagamento e la lezione Il primo progetto nella scheda Code
 stato: pubblicato

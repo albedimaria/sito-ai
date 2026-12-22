@@ -21,7 +21,7 @@ Se il tuo lavoro sta in una chat o in una cartella di documenti, i gradini prima
 > [!procedura]
 > 1. Apri l'app desktop di Claude e passa alla scheda **Code**.
 > 2. Scegli una cartella vuota per il progetto, per esempio `Documenti/progetti/il-mio-sito`.
-> 3. Scrivi a Claude cosa vuoi fare: ogni modifica ai file te la mostra prima di applicarla.
+> 3. Scrivi a Claude cosa vuoi fare. Con la modalità **Manual**, nella riga sotto la casella del messaggio, ti mostra ogni modifica ai file prima di applicarla.
 
 La guida ufficiale è [Iniziare con l'app desktop](https://code.claude.com/docs/it/desktop-quickstart).
 
