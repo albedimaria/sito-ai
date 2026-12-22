@@ -29,7 +29,7 @@ La lezione su dati e accesso proposta il 13/12 è stata tolta: non è una sera d
 
 Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole di tono ricavate dalle riscritture di Alberto. Parte solo quando lo dice lui. Per ogni voce qui sotto la scaletta passa da Alberto prima del testo.
 
-1. **Hosting, deploy e dominio**: la differenza fra hosting, sito pubblicato con un deploy (per esempio su Vercel) e dominio ufficiale.
+1. **Hosting, deploy e dominio**: online in bozza dal 22/12/2026 (`475c208`), scaletta approvata. Manca la rilettura di Alberto, poi la voce esce da qui.
 2. **Migrare a Claude**: come portare tutto in modo corretto. Vicina a `passare-a-claude`: verificare se conviene ampliarla.
 3. **Skill quotidiane** (sezione «Skill che uso»): nove pagine online dal 22/12/2026 (`f90ebde`), in bozza e scritte senza intervista. Alberto deve confermare l'elenco e rileggere i testi, poi la voce esce da qui.
 4. **Riassumere un PDF**: le accortezze nel prompt e la conversione in markdown. Vicina a `file-pdf-e-foto`: verificare se conviene ampliarla.
