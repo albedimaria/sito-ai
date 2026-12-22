@@ -17,7 +17,7 @@ settimane:
     lezioni: [it/primo-progetto, it/artifacts]
   - numero: 3
     titolo: Prima versione funzionante
-    lezioni: [it/app-fai-da-te, it/primo-progetto]
+    lezioni: [it/prima-versione-funzionante]
   - numero: 4
     titolo: Prove e correzioni
     lezioni: [it/criterio-di-fine, it/verificare-e-pubblicare]
