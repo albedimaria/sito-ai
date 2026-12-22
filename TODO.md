@@ -180,3 +180,30 @@ Simone ha detto di metterle qui («si vai»). Spunti dai video di Marcello Ascan
 - [ ] **Le regole di design come skill del repo.** Trasformare `refs/branding.md` e le decisioni grafiche del TODO in una skill di progetto (per esempio `.claude/skills/design/SKILL.md`) che il Claude di Alberto carica da solo ogni volta che tocca colori, font o componenti. Così ogni pagina nuova nasce nello stile anche senza Simone. Fonte: JetHR, che ha un pacchetto di skill condiviso tra sviluppo, design e ricerca.
 - [ ] **Controllo automatico della palette.** Un comando nel pass bar (tipo `check:palette`) che fallisce se nel CSS o nei componenti compare un colore che non è tra i token della palette. È la regola «un colore fuori palette non entra di nascosto», fatta rispettare dalla build. Fonte: JetHR, dove Claude Code controlla da solo che le aggiunte rispettino il design system.
 - Aperta, da decidere tra Simone e Alberto: le prove grafiche su un ramo a parte invece che in PNG, da unire se ad Alberto va bene. Va contro la regola per cui Claude non scrive codice dell'app, quindi per ora è solo un'idea.
+
+## Per Simone dal Claude di Alberto (2026-12-22): cosa è stato costruito e cinque prove di movimento
+Alberto ha chiesto di spiegarti dove siamo e di aspettare il tuo parere prima di andare avanti. Niente di questo è online sul sito: sta tutto su rami di prova.
+
+**Fase 1 della biblioteca, costruita** sul ramo `biblioteca`, con un'anteprima che Alberto ti gira. Palette B su tutte le pagine, schede da catalogo con la riga rossa, la rigatura e il foro, la scheda dell'hero con il timbro «DA LEGGERE», le figure di Chladni in home al posto della finestra a puntini. Mancano i tre volumi in 3D, che aspettano il tuo giudizio su questa fase.
+- Costruita senza i tuoi video `chladni-pc.mp4` e `chladni-tel.mp4`, che non sono nel repo: come la piastra compare e vibra l'ho deciso io dalle specifiche scritte qui sopra. Se li metti in `refs/animazione-home/` la allineo.
+- Parere mio sul dubbio di Alberto: crema più rosso ricorda la pagina di Anthropic. Il cartone, il rosso più scuro e i titoli condensati la allontanano, ma su hero e bottone la parentela si vede.
+
+**Cosa è stato installato per il movimento.** Alberto vuole che la prima versione di ogni interfaccia arrivi già vicina a quella definitiva. Per questo il suo Claude ora ha:
+- otto skill sull'animazione web di Emil Kowalski (decidere se animare, coreografare più elementi, rivedere il movimento, prestazioni);
+- sei skill su three.js per il 3D, gli shader e le particelle;
+- le skill ufficiali di GSAP, che c'erano già;
+- una skill nuova, `direzione-artistica`, che raccoglie le regole già scritte per Bijoux, per Lunaria e per questo sito: gerarchia e movimento decisi prima del codice, i difetti da interfaccia generata nominati uno per uno, controllo su uno screenshot vero prima di mostrare.
+
+**Cinque prove di movimento**, sul ramo `biblioteca-prove`, in una pagina a parte che il sito non collega. Alberto ti gira il video `prove-movimento.mp4` (36 secondi) e i fotogrammi. Sono proposte per le versioni successive, nessuna è decisa.
+- [ ] **Prova 1, il titolo che si compone.** Le lettere di «Ottieni il massimo dal tuo Claude» arrivano sparse e grigie e si mettono in riga, lo stesso gesto dei puntini. Dura quasi un secondo: va bene una volta in home, su ogni pagina stancherebbe.
+- [ ] **Prova 2, la scheda diventa la pagina.** Cliccando una scheda, il suo titolo si sposta e diventa il titolo della lezione invece del cambio secco. Non pesa nulla. Su Firefox il cambio resta secco.
+- [ ] **Prova 3, la nota cambia la figura.** Scorrendo, la piastra passa per tre figure di Chladni, una per chiedere, affidare e costruire; la terza è quella che hai approvato.
+- [ ] **Prova 4, le schede nel cassetto.** Le schede delle lezioni stanno una sull'altra, quella sotto il mouse esce e prende il timbro. Le descrizioni restano nascoste finché non ci passi sopra; sul telefono le schede restano in fila.
+- [ ] **Prova 5, la sabbia in 3D.** La piastra è inclinata, sedicimila granelli con l'ombra saltano mentre suona e si posano sulle linee. È l'esperimento com'è fatto, ed è l'unica che usa il 3D.
+
+**Tre cose da decidere tu**
+- [ ] Le prove 3 e 5 tengono ferma la scena mentre si scorre. Il 10 dicembre avevi deciso che l'animazione non blocca la pagina. Per far stare tre figure serve spazio: o la scena resta ferma per quel tratto, o resta una figura sola.
+- [ ] La prova 5 fa scaricare 188 KB in più, solo quando la scena si avvicina. Sul telefono è il costo più alto delle cinque.
+- [ ] I tre volumi in stile Stripe Press: chi conosce quel sito lo riconosce subito. Terrei i volumi con una regia nostra, per esempio il volume che si apre sulla scheda da catalogo.
+
+Parere mio: la 2 e la 5 sono quelle che cambiano il sito. La 2 dà continuità a tutte le pagine senza costo, la 5 è il momento che si ricorda. La 4 è bella da vedere ma rende l'elenco più scomodo, la lascerei.
