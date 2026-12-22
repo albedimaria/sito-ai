@@ -25,6 +25,16 @@ Sere approvate: Brainstorming · Parte grafica · Prima versione funzionante · 
 La lezione su dati e accesso proposta il 13/12 è stata tolta: non è una sera del corso.
 
 
+### Appunti di Alberto (14/12/2026)
+
+Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole di tono ricavate dalle riscritture di Alberto. Parte solo quando lo dice lui. Per ogni voce qui sotto la scaletta passa da Alberto prima del testo.
+
+1. **Hosting, deploy e dominio**: la differenza fra hosting, sito pubblicato con un deploy (per esempio su Vercel) e dominio ufficiale.
+2. **Migrare a Claude**: come portare tutto in modo corretto. Vicina a `passare-a-claude`: verificare se conviene ampliarla.
+3. **Skill quotidiane** (sezione «Skill che uso»): le skill che Alberto usa ogni giorno. L'elenco lo dà lui.
+4. **Riassumere un PDF**: le accortezze nel prompt e la conversione in markdown. Vicina a `file-pdf-e-foto`: verificare se conviene ampliarla.
+5. **Risparmiare token e usare bene il contesto**: consigli pratici, con rimando alla lezione sulla scelta del modello. Vicina a `quando-finiscono-i-messaggi`: verificare se conviene ampliarla.
+
 ### Dal vault di Alberto (06/12/2026)
 
 La SPEC prima del codice c'è già in «Il primo progetto nella scheda Code» (sezione «Prima del codice: la SPEC», con la pass bar e la verifica «Claude non ha scritto codice prima che approvassi la SPEC»), quindi non diventa una lezione nuova. Va ripresa nella lezione hackathon (voce 18).
