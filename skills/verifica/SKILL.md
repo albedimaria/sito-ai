@@ -32,7 +32,7 @@ Quando la pass bar è tutta verde, rileggi tutte le modifiche dall'inizio come s
 
 Se la SPEC dice che il progetto va online:
 
-1. Proponi un hosting gratuito adatto (per un sito statico, per esempio Cloudflare Pages o Netlify) e spiega cosa deve fare la persona: creare l'account, collegare il repository. Gli account e i login li fa la persona.
+1. Proponi un hosting gratuito adatto (per un sito statico, per esempio Cloudflare Workers o Netlify, controllando nella loro documentazione limiti e uso commerciale) e spiega cosa deve fare la persona: creare l'account, collegare il repository. Gli account e i login li fa la persona.
 2. Dopo la pubblicazione, controlla la pass bar **sul sito online**, non solo sul computer: la versione online può differire.
 3. Pubblica solo dopo il «vai» della persona.
 

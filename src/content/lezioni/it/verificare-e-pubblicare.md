@@ -33,7 +33,7 @@ Quando la pass bar è verde, Claude rilegge tutte le modifiche dall'inizio cerca
 
 ## Online, gratis
 
-Per un sito statico bastano [Cloudflare Pages](https://pages.cloudflare.com) o [Netlify](https://www.netlify.com), che hanno un piano gratuito: crei tu l'account e colleghi il repository, e la skill ti dice cosa fare passo per passo.
+Per un sito statico bastano [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) o [Netlify](https://www.netlify.com), che hanno un piano gratuito: crei tu l'account e colleghi il repository, e la skill ti dice cosa fare passo per passo. I limiti dei piani gratuiti e il collegamento di un dominio tuo sono nella lezione [Hosting, deploy e dominio](/it/lezioni/hosting-deploy-e-dominio/).
 
 > [!procedura]
 > 1. Chiedi: «Usa la skill verifica: voglio mettere online il progetto».
