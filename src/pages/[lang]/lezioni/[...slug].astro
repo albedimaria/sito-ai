@@ -74,7 +74,8 @@ const totale = breve.reduce((s, r) => s + r.min, 0);
       <div class="crumb" data-pagefind-ignore>
         <a href={url.percorso(lang)}>{t.lezione?.percorso}</a> / {NOME_GRADINO[d.gradino]} / {t.lezione?.lezione} {d.ordine}
       </div>
-      <h1>{d.titolo}</h1>
+      {/* prova 2: il titolo ha lo stesso nome di transizione della scheda da cui si arriva */}
+      <h1 style={`view-transition-name: tit-${slugDi(lezione.id)}`}>{d.titolo}</h1>
       <p class="sub">{d.descrizione}</p>
       {fatti.length > 0 && (
         <dl class="facts" data-pagefind-ignore>

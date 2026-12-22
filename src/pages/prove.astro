@@ -1,0 +1,126 @@
+---
+/* PROVE PER SIMONE (22/12/2026): cinque idee di movimento per le versioni successive della
+   direzione «biblioteca». Pagina fuori dal sito: nessun collegamento la raggiunge e non va unita
+   a main. I titoli «Prova n» sono etichette di lavoro, non testi del sito. */
+import Base from '../layouts/Base.astro';
+import ChladniTre from '../components/prove/ChladniTre.astro';
+import Sabbia from '../components/prove/Sabbia.astro';
+import { GRADINI, TESTI, url } from '../i18n';
+import { lezioniDi, slugDi } from '../lib/contenuti';
+
+const lang = 'it' as const;
+const t = TESTI[lang];
+const h = t.home!;
+const lezioni = (await lezioniDi(lang)).filter((l) => l.data.ordine > 0).slice(0, 6);
+const pezzi = h.titolo.split(/(Claude)/);
+---
+
+<Base titolo="Prove di movimento" lang={lang}>
+  <div class="wrap pv-testa">
+    <span class="eyebrow">prove per Simone, 22/12/2026</span>
+    <h1>Prove di movimento</h1>
+  </div>
+
+  <section class="wrap pv" id="p1">
+    <div class="pv-n"><span class="eyebrow">prova 1</span><button class="btn btn-vuoto" data-rivedi>Rivedi</button></div>
+    <h2 class="pv-titolone" data-componi>{pezzi.map((pz) => (pz === 'Claude' ? <span class="claude">{pz}</span> : pz))}</h2>
+  </section>
+
+  <section class="wrap pv" id="p2">
+    <div class="pv-n"><span class="eyebrow">prova 2</span></div>
+    <div class="scala lista">
+      {lezioni.slice(0, 4).map((l) => (
+        <a class="card" href={url.lezione(lang, slugDi(l.id))}>
+          <div class="step">{t.lezione?.lezione} {l.data.ordine}</div>
+          <h3 style={`view-transition-name: tit-${slugDi(l.id)}`}>{l.data.titolo}</h3>
+          <p>{l.data.descrizione}</p>
+          <div class="foot"><span class="u">{l.data.tempo}</span><span class="ar">→</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="pv" id="p3">
+    <div class="wrap pv-n"><span class="eyebrow">prova 3</span></div>
+    <ChladniTre voci={[...GRADINI]} />
+  </section>
+
+  <section class="wrap pv" id="p4">
+    <div class="pv-n"><span class="eyebrow">prova 4</span></div>
+    <div class="cassetto">
+      {lezioni.map((l) => (
+        <a class="card" href={url.lezione(lang, slugDi(l.id))}>
+          <div class="step">{t.lezione?.lezione} {l.data.ordine}</div>
+          <h3>{l.data.titolo}</h3>
+          <p>{l.data.descrizione}</p>
+          <div class="foot"><span class="u">{l.data.tempo}</span><span class="ar">→</span></div>
+          {h.timbro && <span class="timbro" aria-hidden="true">{h.timbro}</span>}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="pv" id="p5">
+    <div class="wrap pv-n"><span class="eyebrow">prova 5</span></div>
+    <Sabbia />
+  </section>
+</Base>
+
+<style is:global>
+  .pv-testa { padding-block: 52px 8px; }
+  .pv-testa h1 { font-size: 68px; line-height: .96; margin-top: 10px; }
+  .pv { padding-block: 72px 24px; }
+  .pv-n { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; padding-bottom: 12px; border-bottom: 1px solid var(--color-linea); }
+  .pv-n .btn { padding: 8px 14px; }
+
+  /* prova 1: il titolo dell'hero, le lettere arrivano sparse e si mettono in riga */
+  .pv-titolone { font-size: clamp(54px, 7.2vw, 92px); line-height: .93; max-width: 760px; min-height: 2em; }
+  .pv-titolone .claude { color: var(--color-claude); }
+  .pv-titolone .lettera { display: inline-block; will-change: transform, opacity; }
+
+  /* prova 2: il titolo della scheda diventa il titolo della pagina */
+  ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.77, 0, .175, 1); }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation: none; } }
+
+  /* prova 4: le schede nel cassetto. Solo dove c'è un puntatore vero: sul telefono restano in fila. */
+  .cassetto { display: grid; gap: 20px; max-width: 760px; }
+  .cassetto .card { min-height: 236px; }
+  .cassetto .timbro { right: 28px; top: 22px; bottom: auto; opacity: 0; scale: 1.22; transition: opacity .16s cubic-bezier(.23, 1, .32, 1), scale .16s cubic-bezier(.23, 1, .32, 1); }
+  @media (hover: hover) and (pointer: fine) {
+    .cassetto { gap: 0; padding-top: 8px; }
+    .cassetto .card { animation: none; transition: transform .24s cubic-bezier(.23, 1, .32, 1); }
+    .cassetto .card + .card { margin-top: -132px; }
+    .cassetto a.card:hover, .cassetto a.card:focus-visible { transform: translateY(-112px); }
+    .cassetto .card:first-child:hover, .cassetto .card:first-child:focus-visible { transform: translateY(-8px); }
+    .cassetto a.card:hover .timbro, .cassetto a.card:focus-visible .timbro { opacity: .88; scale: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cassetto .card, .cassetto .timbro { transition: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { SplitText } from 'gsap/SplitText';
+  gsap.registerPlugin(SplitText);
+
+  /* prova 1. Una volta al caricamento, visto una volta per visita: qui sta il margine per un gesto
+     lungo. Le lettere partono sparse e grigie come i puntini e arrivano al loro posto. */
+  const titolo = document.querySelector<HTMLElement>('[data-componi]');
+  if (titolo) {
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const diviso = new SplitText(titolo, { type: 'words,chars', charsClass: 'lettera', aria: 'auto' });
+    let seme = 20261222;
+    const caso = () => ((seme = (seme * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const sparsi = diviso.chars.map(() => ({ x: (caso() - .5) * 420, y: (caso() - .5) * 240, r: (caso() - .5) * 70 }));
+    const componi = () => {
+      gsap.killTweensOf(diviso.chars);
+      if (fermo) { gsap.fromTo(diviso.chars, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none' }); return; }
+      gsap.fromTo(diviso.chars,
+        { x: (i) => sparsi[i].x, y: (i) => sparsi[i].y, rotation: (i) => sparsi[i].r, opacity: 0 },
+        { x: 0, y: 0, rotation: 0, opacity: 1, duration: .95, ease: 'expo.out', stagger: { each: .022, from: 'random', ease: 'power2.in' } });
+    };
+    componi();
+    document.querySelector('[data-rivedi]')?.addEventListener('click', componi);
+  }
+</script>

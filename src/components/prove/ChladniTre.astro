@@ -1,0 +1,84 @@
+---
+/* PROVA 3: la nota cambia la figura. Scorrendo la piastra passa per tre figure di Chladni, una per
+   ciascun modo di lavorare. La terza è quella approvata (3 e 5). Per avere lo spazio di tre
+   figure la scena resta ferma mentre si scorre: va contro «non blocca la pagina» del TODO, ed è
+   il punto da far decidere a Simone. */
+interface Props { voci: string[] }
+const { voci } = Astro.props;
+---
+<div class="c3" data-c3>
+  <div class="c3-scena">
+    <canvas aria-hidden="true"></canvas>
+    <ol class="c3-voci">{voci.map((v) => <li>{v}</li>)}</ol>
+  </div>
+</div>
+<style>
+  .c3 { height: 260vh; }
+  .c3-scena { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; padding: 28px 16px 34px; }
+  .c3-scena canvas { width: min(720px, 90vw, 68svh); aspect-ratio: 1; display: block; }
+  .c3-voci { display: flex; gap: 34px; list-style: none; padding: 0; margin-top: 18px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--color-grigio); }
+  .c3-voci li { transition: color .2s cubic-bezier(.23, 1, .32, 1); }
+  .c3-voci li.ora { color: var(--color-accento); }
+  .c3.fermo { height: auto; }
+  .c3.fermo .c3-scena { position: static; height: auto; }
+</style>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const PI = Math.PI;
+  const liscio = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+  const casuale = (seme: number) => () => ((seme = (seme * 1664525 + 1013904223) >>> 0) / 4294967296);
+  /* i nodi di cos(aπu)cos(bπv) − cos(bπu)cos(aπv), trovati scendendo lungo il gradiente */
+  function nodi(a: number, b: number, quanti: number, caso: () => number): [number, number][] {
+    const esito: [number, number][] = []; let giri = 0;
+    while (esito.length < quanti && giri++ < quanti * 60) {
+      let u = caso(), v = caso(), f = 1, buono = true;
+      for (let i = 0; i < 260; i++) {
+        const cau = Math.cos(a * PI * u), cbu = Math.cos(b * PI * u), cav = Math.cos(a * PI * v), cbv = Math.cos(b * PI * v);
+        f = cau * cbv - cbu * cav; if (Math.abs(f) < 1e-4) break;
+        const fu = -a * PI * Math.sin(a * PI * u) * cbv + b * PI * Math.sin(b * PI * u) * cav;
+        const fv = -b * PI * cau * Math.sin(b * PI * v) + a * PI * cbu * Math.sin(a * PI * v);
+        const g2 = fu * fu + fv * fv; if (g2 < 1e-3) { buono = false; break; }
+        u -= (0.6 * f * fu) / g2; v -= (0.6 * f * fv) / g2;
+        if (u < 0 || u > 1 || v < 0 || v > 1) { buono = false; break; }
+      }
+      if (buono && Math.abs(f) < 1e-3) esito.push([u, v]);
+    }
+    return esito;
+  }
+  document.querySelectorAll<HTMLElement>('[data-c3]').forEach((c3) => {
+    const canvas = c3.querySelector('canvas')!, ctx = canvas.getContext('2d')!;
+    const voci = [...c3.querySelectorAll('.c3-voci li')];
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const N = innerWidth < 700 ? 650 : 1500;
+    const caso = casuale(20261222);
+    /* ogni figura è ordinata per angolo intorno al centro: un puntino va verso un punto vicino */
+    const ordina = (p: [number, number][]) => p.sort((x, y) => Math.atan2(x[1] - .5, x[0] - .5) - Math.atan2(y[1] - .5, y[0] - .5));
+    const figure = [[1, 2], [2, 3], [3, 5]].map(([a, b]) => ordina(nodi(a, b, N, caso)));
+    const sparsi = Array.from({ length: N }, () => [caso(), caso()] as [number, number]);
+    const ritardi = Array.from({ length: N }, () => caso() * 0.35);
+    const stato = { q: fermo ? 1 : 0 };
+    let lato = 0;
+    function misura() { const d = Math.min(devicePixelRatio || 1, 2); lato = canvas.clientWidth; canvas.width = canvas.height = Math.round(lato * d); ctx.setTransform(d, 0, 0, d, 0, 0); disegna(); }
+    function disegna() {
+      const q = stato.q; ctx.clearRect(0, 0, lato, lato);
+      /* quattro tappe: sparsi → figura 1 → figura 2 → figura 3 */
+      const tappa = Math.min(2.9999, q * 3), i = Math.floor(tappa), k = tappa - i;
+      const da = i === 0 ? sparsi : figure[i - 1], a = figure[i];
+      ctx.strokeStyle = 'rgba(28,24,20,.5)'; ctx.lineWidth = 1; ctx.strokeRect(.5, .5, lato - 1, lato - 1);
+      const m = 0.045 * lato, s = lato - 2 * m, r = lato < 500 ? 1.2 : 1.5;
+      for (let n = 0; n < N; n++) {
+        const t = liscio((k - ritardi[n]) / 0.65), p = da[n % da.length], z = a[n % a.length];
+        const x = m + (p[0] + (z[0] - p[0]) * t) * s, y = m + (p[1] + (z[1] - p[1]) * t) * s;
+        const rosso = i === 0 ? t : 1;
+        ctx.fillStyle = `rgba(${Math.round(74 + 89 * rosso)},${Math.round(66 - 30 * rosso)},${Math.round(56 - 28 * rosso)},${(0.55 + 0.45 * rosso).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+      }
+      voci.forEach((li, n) => li.classList.toggle('ora', n === i && q > 0.04));
+    }
+    misura(); new ResizeObserver(misura).observe(canvas);
+    if (fermo) { c3.classList.add('fermo'); return; }
+    gsap.to(stato, { q: 1, ease: 'none', onUpdate: disegna, scrollTrigger: { trigger: c3, start: 'top top', end: 'bottom bottom', scrub: 0.4 } });
+  });
+</script>

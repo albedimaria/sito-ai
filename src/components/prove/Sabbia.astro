@@ -1,0 +1,114 @@
+---
+/* PROVA 5: la sabbia in 3D. La stessa figura di Chladni, ma i granelli stanno su una piastra
+   inclinata, saltano quando la piastra suona e si posano sulle linee. three.js si carica solo
+   quando la scena sta per entrare nello schermo. Con «riduci movimento» si vede la figura finita. */
+---
+<div class="sb" data-sb>
+  <div class="sb-scena"><canvas aria-hidden="true"></canvas></div>
+</div>
+<style>
+  .sb { height: 220vh; }
+  .sb-scena { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
+  .sb-scena canvas { width: min(1100px, 100vw); height: min(74svh, 680px); display: block; }
+  .sb.fermo { height: auto; }
+  .sb.fermo .sb-scena { position: static; height: auto; padding-block: 24px; }
+</style>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const PI = Math.PI;
+  const casuale = (seme: number) => () => ((seme = (seme * 1664525 + 1013904223) >>> 0) / 4294967296);
+  function nodi(quanti: number, caso: () => number): number[] {
+    const esito: number[] = []; let giri = 0;
+    while (esito.length < quanti * 2 && giri++ < quanti * 60) {
+      let u = caso(), v = caso(), f = 1, buono = true;
+      for (let i = 0; i < 200; i++) {
+        const c3u = Math.cos(3 * PI * u), c5u = Math.cos(5 * PI * u), c3v = Math.cos(3 * PI * v), c5v = Math.cos(5 * PI * v);
+        f = c3u * c5v - c5u * c3v; if (Math.abs(f) < 1e-4) break;
+        const fu = -3 * PI * Math.sin(3 * PI * u) * c5v + 5 * PI * Math.sin(5 * PI * u) * c3v;
+        const fv = -5 * PI * c3u * Math.sin(5 * PI * v) + 3 * PI * c5u * Math.sin(3 * PI * v);
+        const g2 = fu * fu + fv * fv; if (g2 < 1e-3) { buono = false; break; }
+        u -= (0.6 * f * fu) / g2; v -= (0.6 * f * fv) / g2;
+        if (u < 0 || u > 1 || v < 0 || v > 1) { buono = false; break; }
+      }
+      /* un po' di spessore: la sabbia vera non sta su una linea perfetta */
+      if (buono && Math.abs(f) < 1e-3) esito.push(u + (caso() - .5) * 0.012, v + (caso() - .5) * 0.012);
+    }
+    return esito;
+  }
+  document.querySelectorAll<HTMLElement>('[data-sb]').forEach((sb) => {
+    const canvas = sb.querySelector('canvas')!;
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (fermo) sb.classList.add('fermo');
+    let avviato = false;
+    new IntersectionObserver(async (voci, oss) => {
+      if (avviato || !voci.some((v) => v.isIntersecting)) return;
+      avviato = true; oss.disconnect();
+      const THREE = await import('three');
+      const N = innerWidth < 700 ? 6000 : 16000;
+      const caso = casuale(20261222);
+      const mete = nodi(N, caso), quanti = mete.length / 2;
+      const partenza = new Float32Array(quanti * 3), arrivo = new Float32Array(quanti * 3), ritardo = new Float32Array(quanti), seme = new Float32Array(quanti);
+      for (let i = 0; i < quanti; i++) {
+        partenza[i * 3] = (caso() - .5) * 1.9; partenza[i * 3 + 1] = (caso() - .5) * 1.9;
+        arrivo[i * 3] = (mete[i * 2] - .5) * 1.86; arrivo[i * 3 + 1] = (mete[i * 2 + 1] - .5) * 1.86;
+        ritardo[i] = caso() * 0.4; seme[i] = caso();
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(partenza, 3));
+      geo.setAttribute('aArrivo', new THREE.BufferAttribute(arrivo, 3));
+      geo.setAttribute('aRitardo', new THREE.BufferAttribute(ritardo, 1));
+      geo.setAttribute('aSeme', new THREE.BufferAttribute(seme, 1));
+      const uni = { uQ: { value: fermo ? 1 : 0 }, uGrana: { value: 1 }, uOmbra: { value: 0 } };
+      const vert = `
+        attribute vec3 aArrivo; attribute float aRitardo; attribute float aSeme;
+        uniform float uQ; uniform float uGrana; uniform float uOmbra; varying float vT;
+        void main() {
+          float t = smoothstep(0.0, 1.0, (uQ - 0.12 - aRitardo) / 0.48);
+          vec3 p = mix(position, aArrivo, t);
+          /* la piastra suona: i granelli saltano mentre viaggiano, poi si posano */
+          float suona = sin(clamp((uQ - 0.06) / 0.86, 0.0, 1.0) * 3.14159);
+          float salto = (sin(t * 3.14159) * (0.05 + 0.13 * aSeme) + suona * 0.012 * abs(sin(uQ * 90.0 + aSeme * 40.0))) * (1.0 - uOmbra);
+          p.z += salto;
+          vT = t;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = uGrana * (0.75 + 0.5 * aSeme) / -mv.z;
+        }`;
+      const frag = `
+        varying float vT; uniform float uOmbra;
+        void main() {
+          vec2 c = gl_PointCoord - 0.5; float d = dot(c, c); if (d > 0.25) discard;
+          vec3 grigio = vec3(0.290, 0.259, 0.220), rosso = vec3(0.639, 0.141, 0.110);
+          vec3 col = mix(grigio, rosso, vT) * (1.0 - 0.35 * smoothstep(0.02, 0.25, d));
+          gl_FragColor = uOmbra > 0.5 ? vec4(0.11, 0.094, 0.078, 0.16) : vec4(col, 1.0);
+        }`;
+      const mat = new THREE.ShaderMaterial({ uniforms: uni, vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false });
+      const matOmbra = new THREE.ShaderMaterial({ uniforms: { ...uni, uOmbra: { value: 1 } }, vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false });
+      const scena = new THREE.Scene();
+      const piastra = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ color: 0xd8bd92 }));
+      const filo = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2, 2)), new THREE.LineBasicMaterial({ color: 0x76603f }));
+      const spessore = new THREE.Mesh(new THREE.PlaneGeometry(2, 0.035), new THREE.MeshBasicMaterial({ color: 0xb89868 }));
+      spessore.position.set(0, -1, -0.0175); spessore.rotation.x = PI / 2;
+      const ombre = new THREE.Points(geo, matOmbra); ombre.position.set(0.012, -0.012, 0.001);
+      const grani = new THREE.Points(geo, mat); grani.position.z = 0.004;
+      [ombre, grani].forEach((o) => (o.frustumCulled = false));
+      scena.add(piastra, filo, spessore, ombre, grani);
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 20);
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      function misura() {
+        const l = canvas.clientWidth, a = canvas.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+        renderer.setPixelRatio(d); renderer.setSize(l, a, false);
+        camera.aspect = l / a; const lontano = l / a < 1 ? 5.4 : 3.5;
+        camera.position.set(0, -lontano * 0.74, lontano * 0.68); camera.lookAt(0, -0.06, 0); camera.updateProjectionMatrix();
+        uni.uGrana.value = matOmbra.uniforms.uGrana.value = a * d * 0.0095;
+        renderer.render(scena, camera);
+      }
+      misura(); new ResizeObserver(misura).observe(canvas);
+      if (fermo) return;
+      /* si ridisegna solo quando lo scroll cambia il valore: nessun ciclo sempre acceso */
+      gsap.to(uni.uQ, { value: 1, ease: 'none', onUpdate: () => { matOmbra.uniforms.uQ.value = uni.uQ.value; renderer.render(scena, camera); }, scrollTrigger: { trigger: sb, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+    }, { rootMargin: '600px' }).observe(sb);
+  });
+</script>
