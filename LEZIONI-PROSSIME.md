@@ -51,6 +51,19 @@ Lo stesso giorno Alberto ha chiesto di mostrare nel dettaglio che cosa può fare
 
 Nessun nome, azienda o dato di candidature reali nel repo, nei testi e nei commit.
 
+### Trovare clienti da freelance (Alberto, 24/12/2026)
+
+Secondo blocco, separato dalla ricerca di un impiego e da scrivere dopo. Sta nella stessa sezione `lavoro`. Proposta del PM, scaletta da approvare.
+
+1. **Definire che cosa offri**: Claude intervista la persona, legge gli annunci e aiuta a scegliere un'offerta sola, con quello che comprende e quello che esclude.
+2. **Decidere il prezzo**: ricerca dei prezzi pubblicati, fasce fisse, prezzo di lancio accanto al listino.
+3. **Scegliere le piattaforme e preparare il profilo**: commissioni, paesi ammessi, tempi di approvazione, testi e portfolio ricavati dal file unico dei fatti.
+4. **Trovare i progetti adatti**: filtri su budget, concorrenza, pagamento verificato e recensioni del cliente, con una lista breve e gli esclusi motivati.
+5. **Scrivere la proposta**: dal link del progetto alla bozza con domande, prezzo e tempi. L'invio resta alla persona.
+6. **Gestire il cliente**: risposte alle obiezioni, preventivo, modifiche fuori accordo, solleciti di pagamento, richiesta della recensione.
+
+Le lezioni mostrano come Claude prepara il lavoro e non promettono clienti. Nessun nome, cliente, compenso o incasso reale nel repo. I materiali di altri autori non si ripubblicano.
+
 ### Dal vault di Alberto (06/12/2026)
 
 La SPEC prima del codice c'è già in «Il primo progetto nella scheda Code» (sezione «Prima del codice: la SPEC», con la pass bar e la verifica «Claude non ha scritto codice prima che approvassi la SPEC»), quindi non diventa una lezione nuova. Va ripresa nella lezione hackathon (voce 18).
