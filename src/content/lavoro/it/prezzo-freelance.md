@@ -4,6 +4,7 @@ titolo: Decidere il prezzo di un servizio
 descrizione: Calcolare il prezzo minimo, confrontarlo con quelli pubblicati e preparare tre fasce fisse, con un eventuale prezzo di lancio accanto al listino.
 lingua: it
 ordine: 14
+gruppo: Trovare clienti da freelance
 tempo: 60 min
 serve: la scheda del servizio preparata nella lezione precedente
 stato: pubblicato

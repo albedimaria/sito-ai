@@ -4,6 +4,7 @@ titolo: Trovare gli annunci e ridurli a una lista breve
 descrizione: Raccogliere gli annunci da avvisi via email e siti pubblici, scartare quelli già visti o incompatibili e ordinare gli altri per punteggio.
 lingua: it
 ordine: 4
+gruppo: Ricerca lavoro
 tempo: 45 min
 serve: la lezione Preparare la cartella della ricerca
 stato: pubblicato

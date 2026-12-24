@@ -4,6 +4,7 @@ titolo: Scrivere la proposta a un cliente
 descrizione: Passare dal progetto scelto a una bozza con soluzione, domande, prezzo e tempi, da correggere e approvare prima dell'invio.
 lingua: it
 ordine: 17
+gruppo: Trovare clienti da freelance
 tempo: 45 min
 serve: un progetto scelto e i file profilo.md e servizi.md
 stato: pubblicato

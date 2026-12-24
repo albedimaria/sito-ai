@@ -4,6 +4,7 @@ titolo: Scegliere le piattaforme freelance e preparare il profilo
 descrizione: Confrontare commissioni, requisiti e regole delle piattaforme per freelance, e ricavare testi e portfolio dal file dei propri fatti.
 lingua: it
 ordine: 15
+gruppo: Trovare clienti da freelance
 tempo: 75 min
 serve: la scheda del servizio e il listino delle lezioni precedenti
 stato: pubblicato

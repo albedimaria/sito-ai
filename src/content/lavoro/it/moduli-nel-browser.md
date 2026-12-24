@@ -4,6 +4,7 @@ titolo: Dal link al modulo compilato
 descrizione: Mandare a Claude il link di un annuncio, ricevere punteggio, CV scelto e risposte, e fargli compilare il modulo sui siti che lo permettono.
 lingua: it
 ordine: 8
+gruppo: Ricerca lavoro
 tempo: 60 min
 serve: la lezione Preparare la cartella della ricerca, il CV pronto e, per la parte nel browser, un piano a pagamento
 stato: pubblicato

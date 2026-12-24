@@ -4,6 +4,7 @@ titolo: Che cosa può fare Claude nella ricerca di lavoro
 descrizione: Le nove cose da affidare a Claude durante una ricerca di lavoro, ognuna con la frase da scrivere, il risultato che consegna, il piano che serve e la parte che resta alla persona.
 lingua: it
 ordine: 1
+gruppo: Ricerca lavoro
 tempo: 30 min
 serve: un account Claude, anche gratuito, e il tuo CV
 stato: pubblicato

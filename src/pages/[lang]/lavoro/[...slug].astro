@@ -2,21 +2,23 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { LINGUE, TESTI, url, type Lingua } from '../../../i18n';
-import { lavoroDi, slugDi } from '../../../lib/contenuti';
+import { ancoraDi, lavoroPerGruppo, slugDi } from '../../../lib/contenuti';
 
 export async function getStaticPaths() {
   const paths = [];
   for (const lang of LINGUE) {
-    const lezioni = await lavoroDi(lang);
-    for (const [i, lezione] of lezioni.entries()) {
-      paths.push({ params: { lang, slug: slugDi(lezione.id) }, props: { lezione, indice: i, tutte: lezioni } });
+    /* Indice, numero, precedente e successiva valgono dentro il gruppo della lezione. */
+    for (const gruppo of await lavoroPerGruppo(lang)) {
+      for (const [i, lezione] of gruppo.lezioni.entries()) {
+        paths.push({ params: { lang, slug: slugDi(lezione.id) }, props: { lezione, indice: i, tutte: gruppo.lezioni, gruppo: gruppo.nome } });
+      }
     }
   }
   return paths;
 }
 
 const lang = Astro.params.lang as Lingua;
-const { lezione, indice, tutte } = Astro.props;
+const { lezione, indice, tutte, gruppo } = Astro.props;
 const t = TESTI[lang];
 const d = lezione.data;
 const { Content } = await render(lezione);
@@ -33,6 +35,7 @@ const fatti = [
   <div class="wrap lez">
     <aside class="toc" data-pagefind-ignore>
       <span class="eyebrow">{t.menu.lavoro}</span>
+      {gruppo && <b class="toc-nome">{gruppo}</b>}
       <ol>
         {tutte.map((l) => (
           <li class:list={{ now: l.id === lezione.id }}>
@@ -45,7 +48,7 @@ const fatti = [
     <article class="art" data-pagefind-body data-pagefind-filter="gradino:Lavoro">
       {d.segnaposto && <p class="avviso" data-pagefind-ignore>{t.segnaposto}</p>}
       <div class="crumb" data-pagefind-ignore>
-        <a href={url.lavoro(lang)}>{t.menu.lavoro}</a> / {t.lezione?.lezione} {d.ordine}
+        <a href={url.lavoro(lang)}>{t.menu.lavoro}</a> / {gruppo && <><a href={`${url.lavoro(lang)}#${ancoraDi(gruppo)}`}>{gruppo}</a> / </>}{t.lezione?.lezione} {indice + 1}
       </div>
       <h1>{d.titolo}</h1>
       <p class="sub">{d.descrizione}</p>

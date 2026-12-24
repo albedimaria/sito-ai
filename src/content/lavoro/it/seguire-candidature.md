@@ -4,6 +4,7 @@ titolo: Seguire le candidature dopo l'invio
 descrizione: Tenere in un registro lo stato di ogni candidatura, trovare le risposte nella posta e sapere quale scadenza viene prima.
 lingua: it
 ordine: 9
+gruppo: Ricerca lavoro
 tempo: 30 min
 serve: la lezione Preparare la cartella della ricerca e almeno una candidatura inviata
 stato: pubblicato

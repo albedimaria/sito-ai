@@ -4,6 +4,7 @@ titolo: Prepararsi al colloquio, anche alla parte difficile
 descrizione: Dall'annuncio e dal CV alle domande probabili, con una storia pronta per ogni requisito e una simulazione in chat, domanda per domanda, che comprende anche le domande che non ti aspetti.
 lingua: it
 ordine: 10
+gruppo: Ricerca lavoro
 tempo: 45 min
 serve: la lezione Leggere un annuncio contro il tuo profilo
 stato: pubblicato

@@ -4,6 +4,7 @@ titolo: Scegliere le piattaforme e iscriversi
 descrizione: Farsi consigliare i siti di annunci in base a ruolo, paese, lingue e contratto, e preparare con Claude i testi del profilo.
 lingua: it
 ordine: 3
+gruppo: Ricerca lavoro
 tempo: 60 min
 serve: la lezione Preparare la cartella della ricerca
 stato: pubblicato

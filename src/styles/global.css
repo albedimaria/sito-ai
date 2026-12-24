@@ -511,3 +511,10 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
   .lang { gap: 8px; }
   .menu-m summary { padding: 9px 8px; gap: 7px; }
 }
+
+/* I rimandi ai gruppi in cima a una sezione (Lavoro, 24/12/2026) e l'ancora che non finisce sotto il bordo. */
+.salti { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 26px; }
+.salti a { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 9px 13px; border: 1px solid var(--linea-forte); border-radius: var(--radius-card); transition: border-color .25s var(--ease), color .25s var(--ease); }
+.salti a:hover, .salti a:focus-visible { border-color: var(--color-accento); color: var(--color-accento); }
+.gruppo { scroll-margin-top: 16px; }
+.gruppo + .gruppo { padding-top: 24px; }

@@ -1,4 +1,5 @@
 import { defineCollection } from 'astro:content';
+import { GRUPPI_LAVORO } from './lib/gruppi';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -136,6 +137,8 @@ const design = defineCollection({
  * la lettera e il colloquio, ognuna con la sua skill. Stessa forma di Design: sezione a sé,
  * con il suo ordine, fuori dai gradini e fuori dal gate di lancio.
  */
+/* Le lezioni di Lavoro: `gruppo` dice in quale dei due blocchi sta la lezione (src/lib/gruppi.ts).
+   Una lezione senza gruppo finisce in fondo all'indice, senza titolo. */
 const lavoro = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/lavoro' }),
   schema: z.object({
@@ -145,6 +148,7 @@ const lavoro = defineCollection({
     ordine: z.number().int().positive(),
     tempo: z.string().optional(),
     serve: z.string().optional(),
+    gruppo: z.enum(GRUPPI_LAVORO).optional(),
     stato,
     segnaposto,
   }),

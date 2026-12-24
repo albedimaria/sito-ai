@@ -4,6 +4,7 @@ titolo: Gestire il cliente, dalla trattativa al saldo
 descrizione: Preparare con Claude le risposte alle obiezioni, il preventivo, la gestione delle richieste aggiuntive, i solleciti e la richiesta di una recensione.
 lingua: it
 ordine: 18
+gruppo: Trovare clienti da freelance
 tempo: 60 min
 serve: il file servizi.md e una conversazione con un cliente, anche di prova
 stato: pubblicato

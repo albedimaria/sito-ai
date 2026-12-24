@@ -4,6 +4,7 @@ titolo: La lettera di presentazione senza le frasi da AI
 descrizione: Il tuo motivo per quel posto in apertura, una prova per ogni requisito e nessuna delle frasi che chi seleziona riconosce subito come scritte da un'AI.
 lingua: it
 ordine: 7
+gruppo: Ricerca lavoro
 tempo: 30 min
 serve: la lezione Il CV adattato, partendo dal tuo
 stato: pubblicato

@@ -4,6 +4,7 @@ titolo: Preparare la cartella della ricerca
 descrizione: Raccogliere in una sola cartella i fatti da usare nelle candidature, i CV, il registro degli annunci e le regole che Claude deve seguire.
 lingua: it
 ordine: 2
+gruppo: Ricerca lavoro
 tempo: 45 min
 serve: un account Claude, anche gratuito, e il tuo CV
 stato: pubblicato

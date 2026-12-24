@@ -4,6 +4,7 @@ titolo: Automatizzare la raccolta degli annunci
 descrizione: Far preparare a Claude la lista degli annunci a orari fissi, lasciando alla persona la scelta, la candidatura e le risposte.
 lingua: it
 ordine: 12
+gruppo: Ricerca lavoro
 tempo: 45 min
 serve: un piano a pagamento, la lezione Trovare gli annunci e la lezione Le attività programmate
 stato: pubblicato

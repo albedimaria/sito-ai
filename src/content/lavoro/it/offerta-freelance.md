@@ -4,6 +4,7 @@ titolo: Definire la propria offerta da freelance
 descrizione: Scegliere un solo servizio da proporre, a partire da un'intervista con Claude e dalle richieste pubblicate, e scrivere che cosa comprende e che cosa esclude.
 lingua: it
 ordine: 13
+gruppo: Trovare clienti da freelance
 tempo: 60 min
 serve: un account Claude, anche gratuito, e la lezione Preparare la cartella della ricerca
 stato: pubblicato

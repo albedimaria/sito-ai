@@ -4,6 +4,7 @@ titolo: Trovare i progetti adatti
 descrizione: Scegliere pochi progetti a cui rispondere, con filtri su budget, concorrenza, pagamento verificato e recensioni del cliente, e con il motivo di ogni esclusione.
 lingua: it
 ordine: 16
+gruppo: Trovare clienti da freelance
 tempo: 45 min
 serve: un profilo approvato su una piattaforma e il file servizi.md
 stato: pubblicato

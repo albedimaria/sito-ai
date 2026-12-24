@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { GRADINI, type Gradino, type Lingua } from '../i18n';
+import { GRUPPI_LAVORO } from './gruppi';
 
 /** "it/primo-progetto" → "primo-progetto": lo slug nell'URL, senza la lingua. */
 export const slugDi = (id: string) => id.split('/').slice(1).join('/');
@@ -34,6 +35,20 @@ export async function lavoroDi(lang: Lingua) {
   const tutte = await getCollection('lavoro', (d) => d.data.lingua === lang && d.data.stato === 'pubblicato');
   return tutte.sort((a, b) => a.data.ordine - b.data.ordine);
 }
+
+/** Le lezioni di Lavoro divise nei loro gruppi, nell'ordine di `GRUPPI_LAVORO`; quelle senza
+ *  gruppo in fondo, con `nome` nullo. I gruppi vuoti non ci sono. Dentro ogni gruppo il numero
+ *  della lezione è la sua posizione, da 1: `ordine` serve solo a metterle in fila. */
+export async function lavoroPerGruppo(lang: Lingua) {
+  const tutte = await lavoroDi(lang);
+  return [
+    ...GRUPPI_LAVORO.map((g) => ({ nome: g as string | null, lezioni: tutte.filter((l) => l.data.gruppo === g) })),
+    { nome: null, lezioni: tutte.filter((l) => !l.data.gruppo) },
+  ].filter((g) => g.lezioni.length > 0);
+}
+
+/** L'ancora di un gruppo nell'indice: «Trovare clienti da freelance» diventa `trovare-clienti-da-freelance`. */
+export const ancoraDi = (nome: string) => nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export async function usiDi(lang: Lingua) {
   const tutte = await getCollection('usi', (d) => d.data.lingua === lang && d.data.stato === 'pubblicato');
