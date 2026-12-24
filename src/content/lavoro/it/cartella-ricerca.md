@@ -1,9 +1,9 @@
 ---
-# BOZZA del 24/12/2026, prima lezione del blocco «ricerca lavoro», dalla scaletta approvata da Alberto lo stesso giorno: il testo va riletto. «Il mio caso» viene dal suo file dei fatti e va confermato.
+# BOZZA del 24/12/2026, lezione 2 del blocco «ricerca lavoro», dalla scaletta approvata da Alberto lo stesso giorno: il testo va riletto. «Il mio caso» viene dal suo file dei fatti e va confermato.
 titolo: Preparare la cartella della ricerca
 descrizione: Raccogliere in una sola cartella i fatti da usare nelle candidature, i CV, il registro degli annunci e le regole che Claude deve seguire.
 lingua: it
-ordine: 1
+ordine: 2
 tempo: 45 min
 serve: un account Claude, anche gratuito, e il tuo CV
 stato: pubblicato
@@ -89,4 +89,4 @@ Tengo un solo file con i fatti che si possono scrivere su di me, e ogni chat che
 > - [ ] Quando il dato manca, Claude lo chiede.
 > - [ ] Nella cartella non ci sono documenti d'identità, dati bancari o password.
 
-Con il profilo pronto puoi passare alla lezione [Trovare gli annunci](/it/lavoro/trovare-annunci/).
+Con il profilo pronto puoi passare alla lezione [Scegliere le piattaforme e iscriversi](/it/lavoro/scegliere-piattaforme/).

@@ -3,7 +3,7 @@
 titolo: Il colloquio tecnico, linguaggio e ragionamento
 descrizione: Prepararsi a un colloquio tecnico su due fronti, il linguaggio richiesto con esercizi e un registro degli errori, e il ragionamento con una scheda dei problemi tipici del ruolo e una simulazione di sole domande «cosa useresti e perché».
 lingua: it
-ordine: 9
+ordine: 11
 tempo: 60 min
 serve: la lezione Prepararsi al colloquio, anche alla parte difficile
 stato: pubblicato

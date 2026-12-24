@@ -1,9 +1,9 @@
 ---
-# BOZZA del 24/12/2026, lezione 2 del blocco «ricerca lavoro», scaletta approvata da Alberto: il testo va riletto. «Il mio caso» viene dalle sue regole per la raccolta degli annunci. Regole dei siti verificate il 24/12/2026.
+# BOZZA del 24/12/2026, lezione 4 del blocco «ricerca lavoro», scaletta approvata da Alberto: il testo va riletto. «Il mio caso» viene dalle sue regole per la raccolta degli annunci. Regole dei siti verificate il 24/12/2026.
 titolo: Trovare gli annunci e ridurli a una lista breve
 descrizione: Raccogliere gli annunci da avvisi via email e siti pubblici, scartare quelli già visti o incompatibili e ordinare gli altri per punteggio.
 lingua: it
-ordine: 2
+ordine: 4
 tempo: 45 min
 serve: la lezione Preparare la cartella della ricerca
 stato: pubblicato
@@ -24,6 +24,22 @@ Gli avvisi via email sono la fonte più comoda, perché i criteri di ricerca li 
 
 > [!errore]
 > **Claude mandato a leggere un sito che lo vieta.** LinkedIn non ammette bot e strumenti automatici non autorizzati per accedere alle sue pagine, e può limitare l'account di chi li usa ([condizioni](https://www.linkedin.com/legal/user-agreement), [strumenti vietati](https://www.linkedin.com/help/linkedin/answer/a1341387)). Per questi annunci bastano le email di avviso e il testo copiato da te.
+
+## Far cercare a Claude
+
+Claude può cercare anche da solo, senza avvisi, sulle pagine pubbliche. Funziona con il piano gratuito, entro i suoi limiti di utilizzo.
+
+```text
+Leggi profilo.md e candidature.md, poi cerca sul web annunci adatti a me.
+Prova più nomi per lo stesso ruolo, in italiano e in [lingua].
+Cerca anche nelle pagine «Lavora con noi» di queste aziende: [elenco].
+Apri ogni annuncio e controlla che sia ancora attivo e pubblicato da meno di 21 giorni.
+Se non trovi la data, scrivi «data non trovata».
+```
+
+**Come lavora.** Ricava dal profilo i nomi del ruolo, fa più ricerche, apre le pagine e scarta quelle chiuse o incompatibili.
+
+**Se non funziona.** Quando i risultati sono pochi, chiedigli quali ricerche ha fatto e aggiungi i nomi che mancano. Quando propone annunci scaduti, chiedi il link diretto alla pagina dell'azienda.
 
 ## Collegare la posta
 
@@ -50,6 +66,19 @@ ruolo, azienda, punteggio, motivo, che cosa manca, compenso se c'è, data, link.
 Sotto l'elenco scrivi quanti ne hai scartati e per quale motivo,
 e quali fonti non sei riuscito a leggere.
 Non candidarmi e non scrivere a nessuno.
+```
+
+Il risultato ha questa forma. L'esempio è inventato.
+
+```text
+1. Addetta all'accoglienza, Albergo A, 84/100
+   Perché: chiede italiano e tedesco, contratto annuale, zona che hai indicato.
+   Manca: esperienza con il loro gestionale.
+   Compenso: non indicato · Data: 2 giorni fa · Link: […]
+2. Receptionist, Albergo B, ~70/100 (letto solo l'estratto)
+   […]
+Scartati 11: 4 già visti, 3 solo stagionali, 3 scaduti, 1 chiede un pagamento.
+Fonti: email di avviso letta · sito C NON LETTO, richiede l'accesso.
 ```
 
 Il limite di 21 giorni è quello che uso io e si può cambiare. Il punteggio si calcola con i criteri della lezione [Leggere un annuncio contro il tuo profilo](/it/lavoro/annuncio/), che va fatta sugli annunci più interessanti con il testo completo.

@@ -1,15 +1,50 @@
 ---
-# BOZZA del 24/12/2026, lezione 3 del blocco «ricerca lavoro», scaletta approvata da Alberto: il testo va riletto. «Il mio caso» viene dalle sue regole per le candidature. Funzioni di Claude e regole dei siti verificate il 24/12/2026.
-titolo: Compilare i moduli con Claude nel browser
-descrizione: Scegliere gli annunci da un elenco numerato, far compilare a Claude i moduli sui siti che lo permettono e approvare ogni invio.
+# BOZZA del 24/12/2026, lezione 5 del blocco «ricerca lavoro», scaletta approvata da Alberto: il testo va riletto. «Il mio caso» viene dalle sue regole per le candidature. Funzioni di Claude e regole dei siti verificate il 24/12/2026.
+titolo: Dal link al modulo compilato
+descrizione: Mandare a Claude il link di un annuncio, ricevere punteggio, CV scelto e risposte, e fargli compilare il modulo sui siti che lo permettono.
 lingua: it
-ordine: 6
-tempo: 45 min
+ordine: 8
+tempo: 60 min
 serve: la lezione Preparare la cartella della ricerca, il CV pronto e, per la parte nel browser, un piano a pagamento
 stato: pubblicato
 ---
 
-I moduli delle candidature chiedono quasi sempre le stesse cose. Claude può preparare tutte le risposte partendo da `profilo.md` e, con un piano a pagamento, scriverle direttamente nella pagina. Il controllo finale e l'invio restano a te.
+Mandi il link di un annuncio e Claude lo legge, gli dà un punteggio, sceglie il CV e prepara le risposte. Con un piano a pagamento le scrive anche nel modulo. Il controllo finale e l'approvazione dell'invio restano a te.
+
+## Il flusso completo
+
+| passaggio | che cosa fa Claude | che cosa fai tu |
+|---|---|---|
+| 1. il link | apre l'annuncio e ne ricava i requisiti | incolli il testo, se la pagina non si apre |
+| 2. il punteggio | confronta i requisiti con `profilo.md` | decidi se proseguire |
+| 3. il CV | sceglie fra quelli della cartella e spiega perché | confermi |
+| 4. le risposte | le scrive, segnando i dati mancanti | completi e correggi |
+| 5. il modulo | compila i campi e si ferma prima dell'invio | alleghi il CV, dai i consensi, controlli |
+| 6. l'invio | aggiorna il registro | approvi |
+
+I passaggi da 1 a 4 funzionano anche con il piano gratuito e si avviano con una sola richiesta:
+
+```text
+Voglio valutare questa candidatura: [link]
+Leggi profilo.md, candidature.md e i CV della cartella, poi:
+1. apri l'annuncio; se non riesci dimmelo e aspetta il testo;
+2. controlla che non sia già nel registro;
+3. dammi punteggio su 100, motivo e requisiti mancanti;
+4. indica quale CV usare e perché;
+5. dimmi se serve una lettera e quali domande fa il modulo, se le vedi.
+Poi fermati e chiedimi se proseguire.
+```
+
+Una risposta possibile, con dati inventati:
+
+```text
+Addetta all'accoglienza, Albergo A, 84/100, conviene candidarsi.
+Copri 7 requisiti su 8. Manca l'esperienza con il loro gestionale.
+Non è nel registro.
+CV: cv-accoglienza-de.docx, perché l'annuncio è in tedesco.
+Lettera: facoltativa. Domande del modulo: non visibili prima dell'accesso.
+Proseguo con le risposte?
+```
 
 ## Dove si può usare
 
@@ -40,7 +75,7 @@ Le risposte che tornano spesso, come la disponibilità o la presentazione breve,
 
 ## Compilare nel browser
 
-Claude in Chrome è incluso nei piani a pagamento e si installa come nella lezione [Affidare un compito intero](/it/lezioni/cowork-e-chrome/). Il pannello parte in modalità **Auto**: per le candidature passa a **Manual**, così Claude si ferma prima di ogni azione ([Help Center](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)).
+Claude in Chrome è incluso nei piani a pagamento, funziona solo con Google Chrome sul computer e si installa come nella lezione [Affidare un compito intero](/it/lezioni/cowork-e-chrome/). Il pannello parte in modalità **Auto**: per le candidature passa a **Manual**, così Claude si ferma prima di ogni azione ([Help Center](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)).
 
 > [!procedura]
 > 1. Scegli gli annunci dall'elenco numerato della lezione [Trovare gli annunci](/it/lavoro/trovare-annunci/), per esempio «prepara il 2 e il 4».
@@ -60,6 +95,26 @@ Alla fine elenca tutti i campi con il valore che hai inserito e quelli rimasti v
 [risposte]
 ```
 
+Al termine Claude consegna un riepilogo da confrontare con la pagina. Anche questo esempio è inventato.
+
+```text
+Compilati (12): nome, email, telefono, città, disponibilità, lingue […]
+Vuoti (3): CV da allegare · consenso privacy · compenso richiesto (non è nel profilo)
+Fermo alla pagina 2 di 3. Il modulo non è stato inviato.
+```
+
+## Quando si blocca
+
+| che cosa succede | che cosa fare |
+|---|---|
+| il link non si apre | incolla il testo dell'annuncio |
+| il sito chiede l'accesso | accedi tu nella stessa scheda e scrivi «continua» |
+| un menu o un calendario non risponde | compila tu quel campo e fai proseguire dal successivo |
+| il CV non si carica | allegalo tu, perché l'Help Center documenta solo il caricamento di immagini |
+| la pagina perde i dati | fatti riscrivere le risposte in chat e copiale |
+| compare un CAPTCHA o un codice | completalo tu |
+| Claude ripete la stessa azione | ferma il compito e finisci a mano con le risposte già pronte |
+
 ## Che cosa resta a te
 
 - password, codici di verifica e CAPTCHA;
@@ -68,7 +123,7 @@ Alla fine elenca tutti i campi con il valore che hai inserito e quelli rimasti v
 - test, prove e colloqui;
 - la decisione di inviare.
 
-Se Claude non riesce ad allegare il CV, caricalo tu e controlla che sia la versione giusta.
+Quando alleghi il CV controlla che sia la versione scelta al passaggio 3.
 
 > [!errore]
 > **I dati di un'altra persona.** Il browser può riempire da solo nome, email e telefono con quelli salvati nel suo profilo. Su un computer condiviso crea un profilo di Chrome tuo, e prima dell'invio ricontrolla questi tre campi.

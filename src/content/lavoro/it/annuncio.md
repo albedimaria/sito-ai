@@ -3,7 +3,7 @@
 titolo: Leggere un annuncio contro il tuo profilo
 descrizione: Un punteggio su 100, un verdetto e le mancanze per ogni annuncio, così decidi in pochi secondi dove vale la pena candidarti e dove no.
 lingua: it
-ordine: 3
+ordine: 5
 tempo: 30 min
 serve: la lezione Prima di iniziare e il tuo CV
 stato: pubblicato
