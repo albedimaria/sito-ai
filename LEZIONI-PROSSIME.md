@@ -39,9 +39,9 @@ Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole 
 
 Richiesta di Alberto, scritta nella chat del design: un blocco di lezioni sul suo metodo di ricerca lavoro, dalla raccolta degli annunci fatta a mano a quella automatica. Proposta del PM, da approvare prima di scrivere: ampliare la sezione `lavoro`, che copre già annuncio, CV, lettera e i due colloqui, con le lezioni che mancano.
 
-1. **Preparare la cartella della ricerca**: profilo ricavato da un'intervista, CV, registro delle candidature e regole scritte per Claude.
+1. **Preparare la cartella della ricerca**: un solo file con i fatti da usare in profili, CV e lettere, ricavato da un'intervista, più i CV, il registro delle candidature e le regole scritte per Claude.
 2. **Trovare gli annunci**: avvisi, siti e email raccolti in una lista breve, con filtri, voto, duplicati esclusi e fonti non lette dichiarate.
-3. **Compilare i moduli con Claude nel browser**: Claude compila, la persona controlla e approva ogni invio. Password, codici, documenti e test restano alla persona.
+3. **Compilare i moduli con Claude nel browser**: gli annunci scelti da un elenco numerato, Claude compila, la persona controlla e approva ogni invio. Password, codici, documenti e test restano alla persona.
 4. **Seguire le candidature**: registro, risposte nella posta, scadenze.
 5. **Automatizzare la raccolta**: che cosa può girare da solo a orari fissi e che cosa resta manuale.
 
