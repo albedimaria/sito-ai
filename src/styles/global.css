@@ -448,19 +448,8 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
   .top .menu-m nav a { font-size: 12.5px; }
 }
 
-/* Le card e i blocchi entrano mentre scorrono nello schermo (stessa regola di filoconduttore):
-   solo CSS (quindi anche senza JS), solo a schermo e dove animation-timeline esiste, mai in stampa
-   né con riduzione del movimento: in quei casi le card sono visibili e ferme. */
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .card, .blk, .metodo > li, .formula {
-      animation: entra 1s var(--ease) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    @keyframes entra { from { opacity: .35; translate: 0 10px; } }
-  }
-}
+/* Tolta il 24/12/2026 la comparsa dal basso di card e blocchi mentre si scorre: era uguale su ogni
+   elemento di ogni pagina, e le schede devono esserci subito. */
 @media (prefers-reduced-motion: reduce) {
   .card, .btn, .card .ar { transition: none; }
   a.card:hover, a.card:focus-visible { transform: none; }
@@ -551,3 +540,21 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
   .lang { gap: 8px; }
   .menu-m summary { padding: 9px 8px; gap: 7px; }
 }
+
+/* PULIZIA DELLA HOME (24/12/2026, su richiesta di Alberto): l'estetica di Simone resta com'è, si
+   tolgono i segni generici e si mette ordine nella struttura.
+   1. Le freccette: la scheda intera è il collegamento e lo dice col passaggio del mouse. */
+.card .ar, .rapide .ar, .altre span { display: none; }
+.card .foot { justify-content: flex-start; }
+/* 2. Una sezione domina, quella delle schede dei tre modi; le altre hanno titoli più piccoli. */
+.catalogo { padding-top: 72px; }
+.catalogo .sec-h h2 { font-size: clamp(46px, 5vw, 64px); line-height: .96; }
+.catalogo .sec-h p { font-size: 18.5px; }
+.catalogo ~ .sec .sec-h h2 { font-size: 38px; }
+/* 3. Il corso e le pagine più usate stanno nello stesso schedario, subito sotto. */
+.seguito { padding-top: 0; display: grid; gap: 34px; }
+.seguito .card.zero { margin-bottom: 0; }
+.seguito .eyebrow { display: block; margin-bottom: 14px; }
+.scala.piccole .card { min-height: 0; padding-top: 26px; }
+.scala.piccole .card h3 { font-size: 28px; }
+@media (max-width: 900px) { .catalogo { padding-top: 48px; } .catalogo ~ .sec .sec-h h2 { font-size: 34px; } }

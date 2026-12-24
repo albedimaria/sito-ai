@@ -93,31 +93,8 @@ function puntini(stato: number): string {
         </div>
       </div>
 
-      {h.rapide && rapide.length > 0 && (
-        <nav class="wrap rapide" aria-label={h.rapide}>
-          <span class="eyebrow">{h.rapide}</span>
-          <ul>
-            {rapide.map((r) => (
-              <li><a href={r.href}><span class="dove">{r.sezione}</span><b>{r.titolo}</b><span class="ar">→</span></a></li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      {corso && (
-        <section class="wrap sec">
-          <a class="card zero" href={url.corso(lang, slugDi(corso.id))}>
-            <div>
-              <span class="step">{t.menu.corsi}</span>
-              <h3>{corso.data.titolo}</h3>
-              <p>{corso.data.descrizione}</p>
-            </div>
-            <span class="ar">→</span>
-          </a>
-        </section>
-      )}
-
-      <section class="wrap sec">
+      {/* Le schede vengono subito dopo l'apertura: è da qui che si entra nel sito. */}
+      <section class="wrap sec catalogo">
         <div class="sec-h">
           <h2>{h.percorso.titolo}</h2>
           <p>{h.percorso.testo}</p>
@@ -128,24 +105,47 @@ function puntini(stato: number): string {
               <h3>{zero.data.titolo}</h3>
               <p>{zero.data.descrizione}</p>
             </div>
-            <span class="ar">→</span>
           </a>
         )}
         <div class="scala">
           {GRADINI.map((g, i) => (
             <a class:list={['card', { dest: i === GRADINI.length - 1 }]} href={`${url.percorso(lang)}#${g}`}>
               <Fragment set:html={puntini(i)} />
-              <div class="step">{t.gradino} {i + 1}</div>
               <h3>{NOME_GRADINO[g]}</h3>
               <p>{h.descrizioniGradini[g]}</p>
               <div class="foot">
-                <span class="n">{perGradino[g].length}</span><span class="u">{perGradino[g].length === 1 ? t.unaLezione : t.lezioni}</span><span class="ar">→</span>
+                <span class="n">{perGradino[g].length}</span><span class="u">{perGradino[g].length === 1 ? t.unaLezione : t.lezioni}</span>
               </div>
             </a>
           ))}
         </div>
       </section>
 
+      {/* Sotto i tre modi, nello stesso schedario: il corso e le pagine più usate. Stesse schede,
+          così la pagina è un indice da cui entrare e non una fila di blocchi diversi. */}
+      {(corso || (h.rapide && rapide.length > 0)) && (
+        <section class="wrap sec seguito">
+          {corso && (
+            <a class="card zero" href={url.corso(lang, slugDi(corso.id))}>
+              <div>
+                <span class="step">{t.menu.corsi}</span>
+                <h3>{corso.data.titolo}</h3>
+                <p>{corso.data.descrizione}</p>
+              </div>
+            </a>
+          )}
+          {h.rapide && rapide.length > 0 && (
+            <nav aria-label={h.rapide}>
+              <span class="eyebrow">{h.rapide}</span>
+              <div class="scala piccole">
+                {rapide.map((r) => (
+                  <a class="card" href={r.href}><div class="step">{r.sezione}</div><h3>{r.titolo}</h3></a>
+                ))}
+              </div>
+            </nav>
+          )}
+        </section>
+      )}
       <section class="wrap sec">
         <div class="sec-h">
           <h2>{h.metodo.titolo}</h2>
