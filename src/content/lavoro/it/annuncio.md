@@ -3,7 +3,7 @@
 titolo: Leggere un annuncio contro il tuo profilo
 descrizione: Un punteggio su 100, un verdetto e le mancanze per ogni annuncio, così decidi in pochi secondi dove vale la pena candidarti e dove no.
 lingua: it
-ordine: 1
+ordine: 2
 tempo: 30 min
 serve: la lezione Prima di iniziare e il tuo CV
 stato: pubblicato
@@ -14,6 +14,8 @@ Quando leggi tanti annunci, il tempo se ne va a capire quali valgono una candida
 ## Il profilo, una volta sola
 
 La prima volta la skill ti chiede il CV e poi qualche domanda che il CV non dice, cioè il ruolo che cerchi, il settore, quanta esperienza hai e quanta ne hai fatta in autonomia, dove puoi lavorare e cosa escludi a priori, e scrive un file `profilo.md`. Il file va nei file di un progetto, così ogni chat del progetto lo trova senza rifare le domande.
+
+Se hai già compilato `profilo.md` nella lezione [Preparare la cartella della ricerca](/it/lavoro/cartella-ricerca/), la skill usa quello: carica la skill e passa direttamente al punto 5.
 
 > [!procedura]
 > 1. Scarica [annuncio.zip](/scarica/annuncio.zip) e caricalo come nella lezione Prima di iniziare.

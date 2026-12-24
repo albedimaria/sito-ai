@@ -1,12 +1,14 @@
 // Crea gli zip delle skill da scaricare: skills/<nome>/ → public/scarica/<nome>.zip.
 // claude.ai vuole la cartella della skill al primo livello dello zip, con SKILL.md dentro
-// (Help Center, "Use skills in Claude"). Nessuna dipendenza: zlib di Node (crc32 da Node 22.2).
-import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+// (Help Center, "Use skills in Claude"). Le cartelle modello, che non sono skill, stanno in
+// modelli/<nome>/ e diventano public/scarica/<nome>.zip nello stesso modo. Nessuna dipendenza: zlib di Node (crc32 da Node 22.2).
+import { existsSync, readdirSync, readFileSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { deflateRawSync, crc32 } from 'node:zlib';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const SRC = join(ROOT, 'skills');
+const MODELLI = join(ROOT, 'modelli');
 const OUT = join(ROOT, 'public', 'scarica');
 
 function files(dir) {
@@ -67,6 +69,16 @@ export function zip(entries) {
   return Buffer.concat([...locals, ...centrals, end]);
 }
 
+/** Scrive public/scarica/<nome>.zip con la cartella al primo livello. */
+function scriviZip(dir, nome, lista) {
+  const entries = lista.map((f) => ({
+    name: `${nome}/${relative(dir, f).split(sep).join('/')}`,
+    data: readFileSync(f),
+  }));
+  writeFileSync(join(OUT, `${nome}.zip`), zip(entries));
+  return entries.length;
+}
+
 mkdirSync(OUT, { recursive: true });
 for (const nome of readdirSync(SRC)) {
   const dir = join(SRC, nome);
@@ -76,14 +88,21 @@ for (const nome of readdirSync(SRC)) {
     console.error(`skills/${nome}: manca SKILL.md`);
     process.exit(1);
   }
-  const entries = lista.map((f) => ({
-    name: `${nome}/${relative(dir, f).split(sep).join('/')}`,
-    data: readFileSync(f),
-  }));
-  writeFileSync(join(OUT, `${nome}.zip`), zip(entries));
+  const quanti = scriviZip(dir, nome, lista);
   // Per Claude Code basta il file: le lezioni del gradino costruire danno il link a
   // /scarica/<nome>/SKILL.md e Claude Code lo installa da solo in ~/.claude/skills/.
   mkdirSync(join(OUT, nome), { recursive: true });
   writeFileSync(join(OUT, nome, 'SKILL.md'), readFileSync(join(dir, 'SKILL.md')));
-  console.log(`public/scarica/${nome}.zip (${entries.length} file) + ${nome}/SKILL.md`);
+  console.log(`public/scarica/${nome}.zip (${quanti} file) + ${nome}/SKILL.md`);
+}
+
+for (const nome of readdirSync(MODELLI)) {
+  const dir = join(MODELLI, nome);
+  if (!statSync(dir).isDirectory()) continue;
+  const lista = files(dir).sort();
+  if (lista.length === 0 || existsSync(join(SRC, nome))) {
+    console.error(`modelli/${nome}: cartella vuota o nome già usato da una skill`);
+    process.exit(1);
+  }
+  console.log(`public/scarica/${nome}.zip (${scriviZip(dir, nome, lista)} file)`);
 }
