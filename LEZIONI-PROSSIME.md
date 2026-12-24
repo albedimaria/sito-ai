@@ -37,7 +37,7 @@ Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole 
 
 ### Ricerca lavoro, il blocco completo (Alberto, 24/12/2026)
 
-Richiesta di Alberto, scritta nella chat del design: un blocco di lezioni sul suo metodo di ricerca lavoro, dalla raccolta degli annunci fatta a mano a quella automatica. Proposta del PM, da approvare prima di scrivere: ampliare la sezione `lavoro`, che copre già annuncio, CV, lettera e i due colloqui, con le lezioni che mancano.
+Richiesta di Alberto, scritta nella chat del design: un blocco di lezioni sul suo metodo di ricerca lavoro, dalla raccolta degli annunci fatta a mano a quella automatica. Scaletta approvata da Alberto il 24/12/2026, assegnata alla chat Lezioni: ampliare la sezione `lavoro`, che copre già annuncio, CV, lettera e i due colloqui, con le lezioni che mancano.
 
 1. **Preparare la cartella della ricerca**: un solo file con i fatti da usare in profili, CV e lettere, ricavato da un'intervista, più i CV, il registro delle candidature e le regole scritte per Claude.
 2. **Trovare gli annunci**: avvisi, siti e email raccolti in una lista breve, con filtri, voto, duplicati esclusi e fonti non lette dichiarate.
