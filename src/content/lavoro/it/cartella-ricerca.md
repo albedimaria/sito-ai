@@ -89,4 +89,4 @@ Tengo un solo file con i fatti che si possono scrivere su di me, e ogni chat che
 > - [ ] Quando il dato manca, Claude lo chiede.
 > - [ ] Nella cartella non ci sono documenti d'identità, dati bancari o password.
 
-Con il profilo pronto puoi passare alla lezione [Leggere un annuncio contro il tuo profilo](/it/lavoro/annuncio/).
+Con il profilo pronto puoi passare alla lezione [Trovare gli annunci](/it/lavoro/trovare-annunci/).

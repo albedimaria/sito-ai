@@ -3,7 +3,7 @@
 titolo: La lettera di presentazione senza le frasi da AI
 descrizione: Il tuo motivo per quel posto in apertura, una prova per ogni requisito e nessuna delle frasi che chi seleziona riconosce subito come scritte da un'AI.
 lingua: it
-ordine: 4
+ordine: 5
 tempo: 30 min
 serve: la lezione Il CV adattato, partendo dal tuo
 stato: pubblicato
@@ -13,7 +13,7 @@ Una lettera chiesta a Claude senza dargli niente parla dell'azienda con le parol
 
 ## Prima di tutto: serve?
 
-Molte candidature rapide chiedono solo il CV, e una lettera non richiesta non aggiunge niente, quindi la skill come prima cosa ti chiede come si fa la candidatura. Se il modulo ha domande sulla motivazione, le risposte si scrivono con lo stesso metodo.
+Molte candidature rapide chiedono solo il CV, e una lettera non richiesta non aggiunge niente, quindi la skill come prima cosa ti chiede come si fa la candidatura. Se il modulo ha domande sulla motivazione, le risposte si scrivono con lo stesso metodo, e la compilazione è nella lezione [Compilare i moduli con Claude nel browser](/it/lavoro/moduli-nel-browser/).
 
 > [!procedura]
 > 1. Scarica [lettera.zip](/scarica/lettera.zip) e caricalo come nella lezione Prima di iniziare.

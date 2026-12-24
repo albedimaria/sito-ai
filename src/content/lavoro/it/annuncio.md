@@ -3,7 +3,7 @@
 titolo: Leggere un annuncio contro il tuo profilo
 descrizione: Un punteggio su 100, un verdetto e le mancanze per ogni annuncio, così decidi in pochi secondi dove vale la pena candidarti e dove no.
 lingua: it
-ordine: 2
+ordine: 3
 tempo: 30 min
 serve: la lezione Prima di iniziare e il tuo CV
 stato: pubblicato
@@ -39,7 +39,7 @@ Le cinque voci sono i requisiti coperti (35 punti), il settore (25), l'esperienz
 Ne leggo tre o quattro al giorno e voglio il verdetto in dieci secondi, quindi la mia skill risponde con cinque righe e basta, e il CV e la lettera li prepara solo se glieli chiedo. La cosa che mi ha insegnato di più è l'esperienza nascosta: ci sono annunci che non scrivono gli anni ma chiedono piena autonomia, rapporto diretto con il CTO e le scelte tecniche affidate a chi entra, e quelli cercano una persona più esperta di quanto dica il testo. Adesso la skill riconosce quei segnali e li conta come se gli anni fossero scritti.
 
 > [!approfondimento] Per chi ha un piano a pagamento
-> Gli annunci che arrivano per mail si possono smistare da soli: con il connettore della posta e un'attività programmata, come nelle lezioni [Collegare Claude alla posta](/it/lezioni/connettori/) e [Le attività programmate](/it/lezioni/attivita-programmate/), Claude legge la sera le mail con gli annunci, scarta quelli che toccano le tue esclusioni e ti lascia una lista in ordine di punteggio. Per non rivedere gli stessi annunci tieni un file con quelli già letti. La candidatura resta tua: la lista dice dove guardare, e il click lo fai tu.
+> Gli annunci che arrivano per mail si possono smistare da soli: con il connettore della posta e un'attività programmata, come nelle lezioni [Collegare Claude alla posta](/it/lezioni/connettori/) e [Le attività programmate](/it/lezioni/attivita-programmate/), Claude legge la sera le mail con gli annunci, scarta quelli che toccano le tue esclusioni e ti lascia una lista in ordine di punteggio. Per non rivedere gli stessi annunci tieni un file con quelli già letti. La candidatura resta tua: la lista dice dove guardare, e il click lo fai tu. Le istruzioni complete sono nella lezione [Automatizzare la raccolta degli annunci](/it/lavoro/raccolta-automatica/).
 
 > [!esercizio]
 > Prepara il profilo e prova la skill su tre annunci: uno che ti sembra perfetto, uno a metà e uno lontano.

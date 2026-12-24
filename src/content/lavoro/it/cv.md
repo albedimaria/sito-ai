@@ -3,7 +3,7 @@
 titolo: Il CV adattato, partendo dal tuo
 descrizione: Tenere un CV principale e far cambiare a Claude solo i blocchi che dipendono dal ruolo, con i controlli che dicono se il file nuovo è uscito come il primo.
 lingua: it
-ordine: 3
+ordine: 4
 tempo: 30 min
 serve: la lezione Leggere un annuncio contro il tuo profilo e il tuo CV in formato Word
 stato: pubblicato
