@@ -53,7 +53,7 @@ Nessun nome, azienda o dato di candidature reali nel repo, nei testi e nei commi
 
 ### Trovare clienti da freelance (Alberto, 24/12/2026)
 
-Secondo blocco, separato dalla ricerca di un impiego e da scrivere dopo. Sta nella stessa sezione `lavoro`. Proposta del PM, scaletta da approvare.
+Secondo blocco, separato dalla ricerca di un impiego e da scrivere dopo. Sta nella stessa sezione `lavoro`. Scaletta approvata da Alberto il 24/12/2026, assegnata alla chat Lezioni.
 
 1. **Definire che cosa offri**: Claude intervista la persona, legge gli annunci e aiuta a scegliere un'offerta sola, con quello che comprende e quello che esclude.
 2. **Decidere il prezzo**: ricerca dei prezzi pubblicati, fasce fisse, prezzo di lancio accanto al listino.
