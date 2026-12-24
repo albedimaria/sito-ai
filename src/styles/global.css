@@ -485,3 +485,29 @@ em, i, cite, address, dfn { font-style: normal; } /* niente corsivo, da nessuna 
 }
 /* Un corso con una strada sola: il modulo non occupa mezza riga vuota. */
 @layer components { .strade.sola { grid-template-columns: minmax(0, 560px); } }
+
+/* LE TABELLE DENTRO LE LEZIONI (24/12/2026). Tailwind azzera bordi e spazi delle tabelle e qui non
+   c'era nessuna regola: le celle uscivano attaccate, senza righe, con le intestazioni al centro e
+   le celle a sinistra. La tabella è un riquadro suo: se è più larga della colonna scorre dentro
+   il riquadro e la pagina non si allarga. */
+.testo table {
+  display: block; width: max-content; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border-collapse: collapse; margin: 8px 0 28px; font-size: 16px; line-height: 1.55;
+  border: 1px solid var(--color-linea); border-radius: var(--radius-card); background: var(--color-foglio);
+}
+.testo th, .testo td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-linea); min-width: 8.5em; }
+.testo th + th, .testo td + td { border-left: 1px solid var(--color-linea); }
+.testo tbody tr:last-child td { border-bottom: 0; }
+.testo th {
+  font-family: var(--font-mono); font-feature-settings: "zero", "calt" 0; font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--color-grigio); background: var(--color-carta); white-space: nowrap;
+}
+.testo td p { margin: 0; font-size: inherit; }
+.testo table:focus-visible { outline-offset: 2px; }
+/* telefoni stretti: logo, lente, lingue e menu stanno in 375px senza far sbordare la pagina */
+@media (max-width: 400px) {
+  .top-in { column-gap: 10px; }
+  .top-fine { gap: 11px; }
+  .lang { gap: 8px; }
+  .menu-m summary { padding: 9px 8px; gap: 7px; }
+}
