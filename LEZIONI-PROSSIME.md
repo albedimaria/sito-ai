@@ -35,6 +35,18 @@ Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole 
 4. **Riassumere un PDF**: le accortezze nel prompt e la conversione in markdown. Vicina a `file-pdf-e-foto`: verificare se conviene ampliarla.
 5. **Risparmiare token e usare bene il contesto**: consigli pratici, con rimando alla lezione sulla scelta del modello. Vicina a `quando-finiscono-i-messaggi`: verificare se conviene ampliarla.
 
+### Ricerca lavoro, il blocco completo (Alberto, 24/12/2026)
+
+Richiesta di Alberto, scritta nella chat del design: un blocco di lezioni sul suo metodo di ricerca lavoro, dalla raccolta degli annunci fatta a mano a quella automatica. Proposta del PM, da approvare prima di scrivere: ampliare la sezione `lavoro`, che copre già annuncio, CV, lettera e i due colloqui, con le lezioni che mancano.
+
+1. **Preparare la cartella della ricerca**: profilo ricavato da un'intervista, CV, registro delle candidature e regole scritte per Claude.
+2. **Trovare gli annunci**: avvisi, siti e email raccolti in una lista breve, con filtri, voto, duplicati esclusi e fonti non lette dichiarate.
+3. **Compilare i moduli con Claude nel browser**: Claude compila, la persona controlla e approva ogni invio. Password, codici, documenti e test restano alla persona.
+4. **Seguire le candidature**: registro, risposte nella posta, scadenze.
+5. **Automatizzare la raccolta**: che cosa può girare da solo a orari fissi e che cosa resta manuale.
+
+Nessun nome, azienda o dato di candidature reali nel repo, nei testi e nei commit.
+
 ### Dal vault di Alberto (06/12/2026)
 
 La SPEC prima del codice c'è già in «Il primo progetto nella scheda Code» (sezione «Prima del codice: la SPEC», con la pass bar e la verifica «Claude non ha scritto codice prima che approvassi la SPEC»), quindi non diventa una lezione nuova. Va ripresa nella lezione hackathon (voce 18).
