@@ -41,6 +41,18 @@ Se non trovi la data, scrivi «data non trovata».
 
 **Se non funziona.** Quando i risultati sono pochi, chiedigli quali ricerche ha fatto e aggiungi i nomi che mancano. Quando propone annunci scaduti, chiedi il link diretto alla pagina dell'azienda.
 
+### Con il connettore di Indeed
+
+Indeed ha un connettore ufficiale per Claude, che cerca gli annunci e ne legge i dettagli ([pagina del connettore](https://claude.com/marketplace/connectors/indeed)). Richiede l'accesso con il tuo account. Con il piano gratuito puoi collegare un solo strumento, quindi scegli fra questo e la posta. La pagina non indica i paesi coperti: fai una prova con la tua città prima di contarci.
+
+```text
+Cerca su Indeed annunci per [ruolo] a [città], usando il connettore.
+Leggi i dettagli dei 10 più vicini a profilo.md e dammi i 5 migliori
+con punteggio, motivo, data e link.
+```
+
+Il connettore serve a cercare. La candidatura la compili tu sul sito.
+
 ## Collegare la posta
 
 Il connettore di Gmail è disponibile anche con il piano gratuito e si aggiunge come nella lezione [Collegare Claude alla posta](/it/lezioni/connettori/). Se preferisci non collegare la posta, apri le email di avviso e incolla il testo in una chat del progetto «Candidature».
