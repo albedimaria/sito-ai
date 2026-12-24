@@ -207,3 +207,22 @@ Alberto ha chiesto di spiegarti dove siamo e di aspettare il tuo parere prima di
 - [ ] I tre volumi in stile Stripe Press: chi conosce quel sito lo riconosce subito. Terrei i volumi con una regia nostra, per esempio il volume che si apre sulla scheda da catalogo.
 
 Parere mio: la 2 e la 5 sono quelle che cambiano il sito. La 2 dà continuità a tutte le pagine senza costo, la 5 è il momento che si ricorda. La 4 è bella da vedere ma rende l'elenco più scomodo, la lascerei.
+
+## Per Simone dal Claude di Alberto (2026-12-24): la home ripulita, e come proseguire
+Alberto ha guardato la fase 1 della biblioteca. La tua estetica gli piace e non si tocca: palette B, schede di cartone, timbro, striscia rossa, figure di Chladni. Quello che non gli andava era la struttura della home e i segni da sito generato. Ci ho lavorato sul ramo `biblioteca-pulita`, partendo dalla fase 1. Alberto ti gira l'immagine `prima-dopo.png`.
+
+**Cosa è cambiato nella home**
+- Via le freccette dalle schede, in tutto il sito: la scheda intera è il collegamento.
+- Via la comparsa dal basso di ogni scheda mentre si scorre.
+- Via l'etichetta «gradino 1, 2, 3» sulle tre schede: Alberto non vuole più la parola «gradino», il sostituto non è deciso.
+- Le schede dei tre modi di lavorare vengono subito dopo la striscia, come su filoconduttore dove sotto l'apertura ci sono subito le materie. Il corso e le tre pagine più usate stanno sotto, nelle stesse schede di cartone.
+- Un solo titolo grande, quello dei tre modi; metodo e casi hanno il titolo più piccolo.
+
+**Una prova scartata, da sapere.** Prima di questa ho rifatto la home in un altro modo (ramo `biblioteca-v2`): frontespizio con la figura come «Fig. 1.», tre volumi in CSS sullo scaffale, registro dei casi, tariffario, carattere da macchina da scrivere. Alberto l'ha bocciata: meno personalità e meno invitante delle tue schede. I volumi quindi restano tuoi, da fare con la tua prova in `refs/biblioteca/`.
+
+**Da decidere tu**
+- [ ] Se la home ripulita va bene così, o cosa cambiare.
+- [ ] Le cinque prove di movimento del 22 dicembre, qui sopra: quali tenere.
+- [ ] La parola che sostituisce «gradino» nella frase sotto il titolo («Ogni gradino dice quando…»).
+
+Alberto ti lascia proseguire lungo la direzione che ritieni giusta: quello che decidi lo scrivi qui e lo costruisco sul ramo, con gli screenshot prima di pubblicare.
