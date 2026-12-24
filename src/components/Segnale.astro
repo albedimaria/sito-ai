@@ -8,22 +8,40 @@
    Le scritte e le idee di esempio sono testi di prova, il copy lo approva Alberto. */
 interface Props {
   testi: { prima: string; dopo: string; idee: string[] };
+  /** Impaginata come una figura del Primer: riquadro a filo, la piastra è il riquadro, la scritta
+      fa da didascalia sotto. Nel frontespizio della home accompagna lo scroll della colonna accanto. */
+  figura?: boolean;
 }
-const { testi } = Astro.props;
+const { testi, figura = false } = Astro.props;
 ---
 
-<section class="sg" data-sg>
-  <p class="sg-frasi">
-    <span class="sg-prima">{testi.prima}</span>
-    <span class="sg-dopo">{testi.dopo}</span>
-  </p>
-  <div class="sg-fascia">
-    <canvas aria-hidden="true"></canvas>
-    <ul class="sg-idee">
-      {testi.idee.map((idea) => <li>{idea}</li>)}
-    </ul>
-  </div>
-</section>
+{figura ? (
+  <figure class="sg sg-figura" data-sg data-figura>
+    <div class="sg-fascia">
+      <canvas aria-hidden="true"></canvas>
+      <ul class="sg-idee">
+        {testi.idee.map((idea) => <li>{idea}</li>)}
+      </ul>
+    </div>
+    <figcaption class="sg-frasi">
+      <span class="sg-prima"><u>Fig. 1.</u> {testi.prima}</span>
+      <span class="sg-dopo"><u>Fig. 1.</u> {testi.dopo}</span>
+    </figcaption>
+  </figure>
+) : (
+  <section class="sg" data-sg>
+    <p class="sg-frasi">
+      <span class="sg-prima">{testi.prima}</span>
+      <span class="sg-dopo">{testi.dopo}</span>
+    </p>
+    <div class="sg-fascia">
+      <canvas aria-hidden="true"></canvas>
+      <ul class="sg-idee">
+        {testi.idee.map((idea) => <li>{idea}</li>)}
+      </ul>
+    </div>
+  </section>
+)}
 {/* Senza JS il canvas resta vuoto: la fascia non si mostra. */}
 <noscript><style>.sg { display: none; }</style></noscript>
 
@@ -67,6 +85,21 @@ const { testi } = Astro.props;
   @media print {
     .sg-idee { display: none; }
   }
+
+  /* la variante «figura»: un riquadro a filo sottile, la didascalia a macchina sotto */
+  .sg-figura { overflow: visible; margin: 0; }
+  .sg-figura .sg-fascia { height: auto; aspect-ratio: 1; border: 1px solid rgb(28 24 20 / .6); background: var(--color-carta); overflow: hidden; }
+  .sg-figura .sg-frasi {
+    justify-items: start; text-align: left; padding: 14px 0 0;
+    font-family: var(--font-macchina); font-weight: 400; font-size: 15px; line-height: 1.45; text-transform: none; letter-spacing: 0;
+  }
+  .sg-figura .sg-prima, .sg-figura .sg-dopo { color: var(--color-inchiostro); }
+  .sg-figura u { text-underline-offset: .2em; margin-right: .5em; }
+  .sg-figura .sg-idee li { font-family: var(--font-macchina); font-size: 13px; padding: 6px 9px; background: var(--color-velina); border-color: var(--color-riga); }
+  .sg-figura .sg-idee li:nth-child(1) { left: 8%; top: 12%; }
+  .sg-figura .sg-idee li:nth-child(2) { left: 44%; top: 31%; }
+  .sg-figura .sg-idee li:nth-child(3) { left: 12%; top: 58%; }
+  .sg-figura .sg-idee li:nth-child(4) { left: 48%; top: 78%; }
 </style>
 
 <script>
@@ -147,6 +180,7 @@ const { testi } = Astro.props;
     const idee = [...sg.querySelectorAll<HTMLElement>('.sg-idee li')];
     let grigio = RISERVA.grigio, rosso = RISERVA.rosso, inchiostro = RISERVA.inchiostro;
     const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const figura = sg.hasAttribute('data-figura');
 
     let L = 0, A = 0, raggio = 1.5, lato = 0, px = 0, py = 0;
     let punti: Punto[] = [];
@@ -167,12 +201,13 @@ const { testi } = Astro.props;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       /* la piastra: quadrata, al centro della fascia */
-      lato = Math.floor(Math.min(PIASTRA_MAX, L * 0.9, A - 24));
+      /* nella figura il riquadro è la piastra */
+      lato = figura ? Math.floor(Math.min(L, A)) : Math.floor(Math.min(PIASTRA_MAX, L * 0.9, A - 24));
       px = Math.round((L - lato) / 2); py = Math.round((A - lato) / 2);
       const bordo = 0.045;   // i puntini non toccano il filo della piastra
 
       const caso = casuale(20261210);
-      punti = nodi(telefono ? PUNTI_TEL : PUNTI_PC, caso).map(([u, v]) => ({
+      punti = nodi(telefono || figura ? PUNTI_TEL + (figura && !telefono ? 350 : 0) : PUNTI_PC, caso).map(([u, v]) => ({
         sx: caso() * L, sy: caso() * A,
         tx: px + (bordo + (1 - 2 * bordo) * u) * lato, ty: py + (bordo + (1 - 2 * bordo) * v) * lato,
         ritardo: caso() * RITARDO_MAX,
@@ -198,9 +233,11 @@ const { testi } = Astro.props;
         const vibra = Math.sin(Math.min(1, Math.max(0, (q - PIASTRA_DA) / (0.92 - PIASTRA_DA))) * PI);
         const scarto = 2.4 * vibra * Math.sin(q * 140);
         ctx.lineWidth = 1;
-        for (const s of scarto ? [scarto, -scarto] : [0]) {
+        /* nella figura il filo è il bordo del riquadro: qui si disegna solo il tremito, più dentro */
+        const dentro = figura ? 9 : 0;
+        for (const s of scarto ? [scarto, -scarto] : figura ? [] : [0]) {
           ctx.strokeStyle = `rgba(${inchiostro[0]},${inchiostro[1]},${inchiostro[2]},${(c * (scarto ? 0.3 : 0.55)).toFixed(3)})`;
-          ctx.strokeRect(px + 0.5 + s, py + 0.5 - s, lato - 1, lato - 1);
+          ctx.strokeRect(px + dentro + 0.5 + s, py + dentro + 0.5 - s, lato - 1 - dentro * 2, lato - 1 - dentro * 2);
         }
       }
       /* i puntini: grigi e sparsi alla partenza, rossi sulle linee dei nodi all'arrivo */
@@ -230,9 +267,15 @@ const { testi } = Astro.props;
     if (fermo) { sg.classList.add('sg-statico'); return; }
     /* la fascia è alta due terzi dello schermo: l'animazione avanza da quando il suo bordo alto
        entra nella parte bassa dello schermo a quando arriva vicino alla cima */
+    /* nel frontespizio la figura resta accanto alla colonna di testo mentre questa scorre: avanza
+       per tutto il tratto in cui le sta di fianco. Su una colonna sola torna alla regola della fascia. */
+    const pagina = figura ? sg.closest<HTMLElement>('[data-frontespizio]') : null;
+    const affiancata = () => !!pagina && getComputedStyle(sg.parentElement!).position === 'sticky';
     gsap.to(stato, {
       q: 1, ease: 'none', onUpdate: disegna,
-      scrollTrigger: { trigger: fascia, start: 'top 82%', end: 'top 14%', scrub: 0.4, invalidateOnRefresh: true },
+      scrollTrigger: affiancata()
+        ? { trigger: pagina, start: 'top 90px', end: () => `+=${Math.max(260, pagina!.offsetHeight - sg.offsetHeight - 70)}`, scrub: 0.4, invalidateOnRefresh: true }
+        : { trigger: fascia, start: 'top 82%', end: 'top 14%', scrub: 0.4, invalidateOnRefresh: true },
     });
   }
 

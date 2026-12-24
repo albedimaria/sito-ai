@@ -1,10 +1,14 @@
 ---
+/* HOME V2, prova del 24/12/2026 sulla direzione «biblioteca» di Simone. La pagina segue la
+   metafora invece di ricolorare la landing di prima: un frontespizio con la figura di Chladni,
+   tre volumi sullo scaffale, il metodo come figura, i casi in un registro, l'offerta come
+   tariffario. I testi sono quelli di prima; le uniche etichette nuove sono «Fig. 1.», «Fig. 2.»,
+   «Vol. I, II, III» e la collocazione della scheda. */
 import Base from '../../layouts/Base.astro';
-import Offerta from '../../components/Offerta.astro';
 import Segnale from '../../components/Segnale.astro';
 import { GRADINI, NOME_GRADINO, TESTI, pathsLingue, url, type Lingua } from '../../i18n';
-import { casiDi, lezioniDi, slugDi, usiDi, corsiDi } from '../../lib/contenuti';
-import { SITO } from '../../config/sito.mjs';
+import { casiDi, lezioniDi, slugDi, usiDi, corsiDi, pacchettoDi, prezzoLeggibile, fasciaLeggibile } from '../../lib/contenuti';
+import { SITO, CAL_URL, MAIL_CONTATTO } from '../../config/sito.mjs';
 
 export const getStaticPaths = pathsLingue;
 
@@ -12,16 +16,14 @@ const lang = Astro.params.lang as Lingua;
 const t = TESTI[lang];
 const h = t.home;
 const lezioni = await lezioniDi(lang);
-/* La lezione zero sta in una fascia sua sopra i gradini e non conta nelle loro card. */
 const zero = lezioni.find((l) => l.data.ordine === 0);
 const dopoZero = lezioni.filter((l) => l.data.ordine > 0);
 const perGradino = Object.fromEntries(GRADINI.map((g) => [g, dopoZero.filter((l) => l.data.gradino === g)])) as Record<(typeof GRADINI)[number], typeof lezioni>;
 const casi = await casiDi(lang);
-/* Il corso a risultato in testa alle sezioni: è il prodotto di punta (PERCORSI.md). */
 const [corso] = await corsiDi(lang);
+const conCorsi = !!corso;
 
-/* L'accesso diretto alle pagine più usate, sotto la striscia (Alberto, 10/12/2026). Titolo e
-   indirizzo vengono dai contenuti: una pagina che non esiste in questa lingua non compare. */
+/* L'accesso diretto alle pagine più usate (Alberto, 10/12/2026): titolo e indirizzo dai contenuti. */
 const RAPIDE = [
   { dove: 'usi', slug: 'presentazione-da-zero' },
   { dove: 'usi', slug: 'scrivere-con-il-tuo-stile' },
@@ -34,156 +36,195 @@ const rapide = RAPIDE.flatMap((r) => {
   const href = r.dove === 'usi' ? url.lezioneUsi(lang, r.slug) : url.lezione(lang, r.slug);
   return [{ titolo: pagina.data.titolo, sezione: t.menu[r.dove], href }];
 });
-const copie = 4;
-/* La parola «Claude» nel titolo dell'hero prende il rosso dell'accento (palette B, 10/12/2026). */
 const pezziTitolo = h ? h.titolo.split(/(Claude)/) : [];
 
-/* I puntini sopra ogni gradino (refs/titoli-e-puntini/): sparsi nel primo, per metà in ordine nel
-   secondo, tutti in griglia nel terzo. Disegnati qui alla build, con un seme fisso, senza JS. */
-function puntini(stato: number): string {
-  const colonne = 18, righe = 5, passo = 11, r = 1.7, lato = 4;
-  const L = (colonne - 1) * passo + lato * 2, A = (righe - 1) * passo + lato * 2;
-  let seme = 7 + stato * 101;
+/* L'offerta come tariffario: gli stessi dati e gli stessi indirizzi del componente Offerta. */
+const pacchetto = await pacchettoDi(lang);
+const d = pacchetto?.data;
+const euro = (x: number | string) => prezzoLeggibile(x, d?.valuta ?? 'EUR');
+const mailAziende = d?.aziende ? `mailto:${MAIL_CONTATTO}?subject=${encodeURIComponent(d.aziende.titolo)}` : null;
+
+/* La figura sulla copertina di ogni volume: i nodi di cos(aπu)cos(bπv) − cos(bπu)cos(aπv), la
+   stessa famiglia della figura di Chladni del frontespizio, da semplice a ricca. Calcolata alla
+   build con un seme fisso: nessun JS, nessuna immagine da scaricare. */
+const NUMERI = ['I', 'II', 'III'];
+const MODI: [number, number][] = [[1, 2], [2, 3], [3, 5]];
+function copertina(a: number, b: number, seme: number): string {
+  const PI = Math.PI, lato = 120, quanti = 300;
   const caso = () => ((seme = (seme * 1664525 + 1013904223) >>> 0) / 4294967296);
-  const liscio = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
-  let cerchi = '';
-  for (let c = 0; c < colonne; c++) for (let g = 0; g < righe; g++) {
-    /* quanto il puntino è già al suo posto: 0 sparso, 1 in griglia */
-    const ordine = stato === 0 ? 0 : stato === 2 ? 1 : liscio((c - 5) / 7);
-    const gx = lato + c * passo, gy = lato + g * passo;
-    const sx = lato + caso() * (L - lato * 2), sy = lato + caso() * (A - lato * 2);
-    const x = sx + (gx - sx) * ordine, y = sy + (gy - sy) * ordine;
-    const rosso = caso() < 0.18 + ordine * 0.82;
-    cerchi += `<circle class="${rosso ? 'v' : 'g'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+  let cerchi = '', fatti = 0, giri = 0;
+  while (fatti < quanti && giri++ < quanti * 60) {
+    let u = caso(), v = caso(), f = 1, buono = true;
+    for (let i = 0; i < 200; i++) {
+      const cau = Math.cos(a * PI * u), cbu = Math.cos(b * PI * u), cav = Math.cos(a * PI * v), cbv = Math.cos(b * PI * v);
+      f = cau * cbv - cbu * cav; if (Math.abs(f) < 1e-4) break;
+      const fu = -a * PI * Math.sin(a * PI * u) * cbv + b * PI * Math.sin(b * PI * u) * cav;
+      const fv = -b * PI * cau * Math.sin(b * PI * v) + a * PI * cbu * Math.sin(a * PI * v);
+      const g2 = fu * fu + fv * fv; if (g2 < 1e-3) { buono = false; break; }
+      u -= (0.6 * f * fu) / g2; v -= (0.6 * f * fv) / g2;
+      if (u < 0 || u > 1 || v < 0 || v > 1) { buono = false; break; }
+    }
+    if (!buono || Math.abs(f) > 1e-3) continue;
+    cerchi += `<circle cx="${(4 + u * (lato - 8)).toFixed(1)}" cy="${(4 + v * (lato - 8)).toFixed(1)}" r="1.05"/>`;
+    fatti++;
   }
-  return `<svg class="puntini" viewBox="0 0 ${L} ${A}" width="${L}" height="${A}" aria-hidden="true">${cerchi}</svg>`;
+  return `<svg class="vol-fig" viewBox="0 0 ${lato} ${lato}" aria-hidden="true"><rect x=".5" y=".5" width="${lato - 1}" height="${lato - 1}" fill="none" stroke="currentColor" stroke-opacity=".45"/><g fill="currentColor">${cerchi}</g></svg>`;
 }
 ---
 
 <Base titolo={SITO.nome} descrizione={h?.intro} lang={lang}>
   {h ? (
-    <>
-      <div class="wrap hero">
-        <div>
+    <div class="hv2">
+      {/* 1. Il frontespizio: a sinistra il titolo e l'indice, a destra la Fig. 1 che resta accanto
+          e si compone mentre la colonna scorre. */}
+      <div class="wrap fr" data-frontespizio>
+        <div class="fr-testo">
           <h1>{pezziTitolo.map((pz) => (pz === 'Claude' ? <span class="claude">{pz}</span> : pz))}{h.titoloAccento && <> {h.titoloAccento}</>}</h1>
-          <p>{h.intro}</p>
+          <p class="fr-intro">{h.intro}</p>
           <div class="actions">
             <a class="btn btn-pieno" href={zero ? url.lezione(lang, slugDi(zero.id)) : url.percorso(lang)}>{h.inizia}</a>
             <a class="btn btn-vuoto" href={url.insieme(lang)}>{h.porta}</a>
           </div>
-        </div>
-        {/* La scheda da catalogo della prova B: collocazione, titolo, i tre gradini, il timbro. */}
-        <div class="scheda" aria-hidden="true">
-          <div class="scheda-colloc"><span>006.3</span><span>CLA</span></div>
-          <div class="scheda-titolo">{h.titolo}</div>
-          <div class="scheda-voci">{GRADINI.join(' · ')}</div>
-          {h.timbro && <span class="timbro">{h.timbro}</span>}
-        </div>
-      </div>
 
-      <Segnale testi={h.segnale} />
+          {h.rapide && rapide.length > 0 && (
+            <nav class="indice" aria-label={h.rapide}>
+              <span class="dicitura">{h.rapide}</span>
+              <ul>
+                {rapide.map((r) => (
+                  <li><a href={r.href}><b>{r.titolo}</b><i aria-hidden="true"></i><span>{r.sezione}</span></a></li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" style={`--copie:${copie}`}>
-          {Array.from({ length: copie }, () => (
-            <div class="marquee-gruppo">
-              {h.marquee.map((voce) => (<><span>{voce}</span>✦</>))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {h.rapide && rapide.length > 0 && (
-        <nav class="wrap rapide" aria-label={h.rapide}>
-          <span class="eyebrow">{h.rapide}</span>
-          <ul>
-            {rapide.map((r) => (
-              <li><a href={r.href}><span class="dove">{r.sezione}</span><b>{r.titolo}</b><span class="ar">→</span></a></li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      {corso && (
-        <section class="wrap sec">
-          <a class="card zero" href={url.corso(lang, slugDi(corso.id))}>
-            <div>
-              <span class="step">{t.menu.corsi}</span>
-              <h3>{corso.data.titolo}</h3>
-              <p>{corso.data.descrizione}</p>
-            </div>
-            <span class="ar">→</span>
-          </a>
-        </section>
-      )}
-
-      <section class="wrap sec">
-        <div class="sec-h">
-          <h2>{h.percorso.titolo}</h2>
-          <p>{h.percorso.testo}</p>
-        </div>
-        {zero && (
-          <a class="card zero" href={url.lezione(lang, slugDi(zero.id))}>
-            <div>
-              <h3>{zero.data.titolo}</h3>
-              <p>{zero.data.descrizione}</p>
-            </div>
-            <span class="ar">→</span>
-          </a>
-        )}
-        <div class="scala">
-          {GRADINI.map((g, i) => (
-            <a class:list={['card', { dest: i === GRADINI.length - 1 }]} href={`${url.percorso(lang)}#${g}`}>
-              <Fragment set:html={puntini(i)} />
-              <div class="step">{t.gradino} {i + 1}</div>
-              <h3>{NOME_GRADINO[g]}</h3>
-              <p>{h.descrizioniGradini[g]}</p>
-              <div class="foot">
-                <span class="n">{perGradino[g].length}</span><span class="u">{perGradino[g].length === 1 ? t.unaLezione : t.lezioni}</span><span class="ar">→</span>
-              </div>
+          {corso && (
+            <a class="cedola" href={url.corso(lang, slugDi(corso.id))}>
+              <span class="dicitura">{t.menu.corsi}</span>
+              <b>{corso.data.titolo}</b>
+              <span class="cedola-testo">{corso.data.descrizione}</span>
             </a>
-          ))}
+          )}
         </div>
-      </section>
-
-      <section class="wrap sec">
-        <div class="sec-h">
-          <h2>{h.metodo.titolo}</h2>
-          <p>{h.metodo.testo}</p>
+        <div class="fr-figura">
+          <Segnale testi={h.segnale} figura />
         </div>
-        <ol class="metodo">
-          {h.metodo.passi.map((p, i) => (
-            <li><h3>{i + 1}. {p.titolo}</h3><p>{p.testo}</p></li>
-          ))}
-        </ol>
-      </section>
+      </div>
 
-      {casi.length > 0 && (
-        <section class="wrap sec">
+      {/* 2. I tre modi di lavorare: tre volumi sullo scaffale, con la scheda della lezione zero. */}
+      <section class="scaffale">
+        <div class="wrap">
           <div class="sec-h">
-            <h2>{h.casi.titolo}</h2>
-            <p>{h.casi.testo}</p>
+            <h2>{h.percorso.titolo}</h2>
+            <p>{h.percorso.testo}</p>
           </div>
-          <div class="casi">
-            {casi.slice(0, 3).map((c) => (
-              <a class="card" href={url.caso(lang, slugDi(c.id))}>
-                <h3>{c.data.titolo}</h3>
-                <p>{c.data.descrizione}</p>
-                <div class="tags">
-                  {c.data.segnaposto && <span class="tag-segnaposto">{t.segnaposto}</span>}
-                  {c.data.gradino && <span>{NOME_GRADINO[c.data.gradino]}</span>}
-                  {c.data.lezioni.length > 0 && <span>{c.data.lezioni.length} {c.data.lezioni.length === 1 ? t.unaLezione : t.lezioni}</span>}
-                </div>
+          <div class="scaff-riga">
+            {zero && (
+              <a class="scheda scheda-zero" href={url.lezione(lang, slugDi(zero.id))}>
+                <span class="scheda-colloc"><span>006.3</span><span>CLA</span></span>
+                <b class="scheda-nome">{zero.data.titolo}</b>
+                <span class="scheda-desc">{zero.data.descrizione}</span>
+                {h.timbro && <span class="timbro" aria-hidden="true">{h.timbro}</span>}
+              </a>
+            )}
+            {GRADINI.map((g, i) => (
+              <a class={`vol vol-${i + 1}`} href={`${url.percorso(lang)}#${g}`}>
+                <span class="vol-libro" aria-hidden="true">
+                  <span class="vol-dorso"><span>{NOME_GRADINO[g]}</span><span>{NUMERI[i]}</span></span>
+                  <span class="vol-piatto">
+                    <span class="vol-num">Vol. {NUMERI[i]}</span>
+                    <Fragment set:html={copertina(MODI[i][0], MODI[i][1], 11 + i * 97)} />
+                    <span class="vol-titolo">{NOME_GRADINO[g]}</span>
+                  </span>
+                </span>
+                <span class="vol-dida">
+                  <b>{NOME_GRADINO[g]}</b>
+                  <span class="vol-conta">{perGradino[g].length} {perGradino[g].length === 1 ? t.unaLezione : t.lezioni}</span>
+                  <span class="vol-desc">{h.descrizioniGradini[g]}</span>
+                </span>
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 3. Il metodo, impaginato come una figura. */}
+      <section class="wrap sez">
+        <h2 class="sez-t">{h.metodo.titolo}</h2>
+        <figure class="tavola">
+          <ol class="metodo">
+            {h.metodo.passi.map((p, i) => (
+              <li><span class="passo-n">{i + 1}</span><h3>{p.titolo}</h3><p>{p.testo}</p></li>
+            ))}
+          </ol>
+          <figcaption><u>Fig. 2.</u> {h.metodo.testo}</figcaption>
+        </figure>
+      </section>
+
+      {/* 4. I casi studio: le righe di un registro. */}
+      {casi.length > 0 && (
+        <section class="wrap sez">
+          <div class="sez-due">
+            <div>
+              <h2 class="sez-t">{h.casi.titolo}</h2>
+              <p class="sez-p">{h.casi.testo}</p>
+            </div>
+            <ul class="registro">
+              {casi.slice(0, 3).map((c) => (
+                <li>
+                  <a href={url.caso(lang, slugDi(c.id))}>
+                    <b>{c.data.titolo}</b>
+                    <span class="reg-desc">{c.data.descrizione}</span>
+                    <span class="reg-dati">
+                      {c.data.segnaposto && <span class="tag-segnaposto">{t.segnaposto}</span>}
+                      {c.data.gradino && <span>{NOME_GRADINO[c.data.gradino]}</span>}
+                      {c.data.lezioni.length > 0 && <span>{c.data.lezioni.length} {c.data.lezioni.length === 1 ? t.unaLezione : t.lezioni}</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
-      <section class="wrap sec">
-        <Offerta lang={lang} />
-      </section>
-    </>
+      {/* 5. L'offerta: un tariffario. */}
+      {d && t.offerta && (
+        <section class="wrap sez">
+          <div class="sez-due">
+            <div>
+              <h2 class="sez-t"><a href={url.insieme(lang)}>{d.titolo}</a></h2>
+              <p class="sez-p">{d.descrizione}</p>
+              <p class="tar-note">{t.offerta.alternativa}<br />{t.offerta.preventivo}</p>
+            </div>
+            <ul class="tariffario">
+              <li>
+                <div class="tar-nome"><b>{t.offerta.avvio}</b><span>{d.avvio.formato}</span></div>
+                <div class="tar-prezzo">
+                  <span class="tar-cifra">{euro(d.avvio.lancio)}</span>
+                  <s><span class="sr-only">{t.offerta.listino} </span>{euro(d.avvio.listino)}</s>
+                  <span class="tar-nota">{t.offerta.lancio}</span>
+                </div>
+                <a class="btn btn-pieno" href={CAL_URL}>{t.offerta.prenota}</a>
+              </li>
+              <li>
+                <div class="tar-nome"><b>{t.offerta.progetto}</b><span>{d.progetto.formato}</span></div>
+                <div class="tar-prezzo">
+                  <span class="tar-cifra">{fasciaLeggibile(d.progetto.listinoMin, d.progetto.listinoMax, d.valuta)}</span>
+                  {conCorsi && t.corsi && <span class="tar-nota">{t.corsi.scala}</span>}
+                </div>
+                <a class="btn btn-vuoto" href={CAL_URL}>{t.offerta.prenota}</a>
+              </li>
+              {d.aziende && mailAziende && (
+                <li>
+                  <div class="tar-nome tar-largo"><b>{d.aziende.titolo}</b></div>
+                  <a class="btn btn-vuoto" href={mailAziende}>{t.offerta.chiediPreventivo}</a>
+                </li>
+              )}
+            </ul>
+          </div>
+        </section>
+      )}
+    </div>
   ) : (
     <div class="wrap page-h">
       <span class="eyebrow">{SITO.nome}</span>
