@@ -39,7 +39,7 @@ Prima il controllo del copy di tutte le lezioni, titoli compresi, con le regole 
 
 Richiesta di Alberto, scritta nella chat del design: un blocco di lezioni sul suo metodo di ricerca lavoro, dalla raccolta degli annunci fatta a mano a quella automatica. Scaletta approvata da Alberto il 24/12/2026, assegnata alla chat Lezioni: ampliare la sezione `lavoro`, che copre già annuncio, CV, lettera e i due colloqui, con le lezioni che mancano.
 
-Lo stesso giorno Alberto ha chiesto di mostrare nel dettaglio che cosa può fare Claude: compilare la candidatura a partire da un link, cercare gli annunci, consigliare le piattaforme e aiutare a iscriversi. Le lezioni passano da cinque a sette.
+Lo stesso giorno Alberto ha chiesto di mostrare nel dettaglio che cosa può fare Claude: compilare la candidatura a partire da un link, cercare gli annunci, consigliare le piattaforme e aiutare a iscriversi. Le lezioni passano da cinque a sette. Tutte online in bozza dal 24/12/2026 (`9c7c3e5`): mancano la rilettura di Alberto e «Il mio caso» nelle lezioni 3 e 6.
 
 1. **Che cosa può fare Claude nella ricerca di lavoro**: ogni possibilità con la frase da scrivere, il risultato, lo strumento che serve e quello che resta alla persona.
 2. **Preparare la cartella della ricerca**: un solo file con i fatti da usare in profili, CV e lettere, ricavato da un'intervista, più i CV, il registro delle candidature e le regole scritte per Claude.
