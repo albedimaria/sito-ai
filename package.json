@@ -8,12 +8,13 @@
     "dev": "astro dev",
     "build": "node tools/zip-skills.mjs && astro build && pagefind --site dist",
     "zip:skills": "node tools/zip-skills.mjs",
-    "deploy": "npm run build && npx wrangler@4 d1 migrations apply sito-ai-corsi --remote && npx wrangler@4 deploy",
+    "deploy": "npm run build && npm run check:css && npx wrangler@4 d1 migrations apply sito-ai-corsi --remote && npx wrangler@4 deploy",
     "preview": "astro preview",
     "astro": "astro",
     "check:content": "node tools/check-content.mjs",
     "check:noindex": "node tools/check-noindex.mjs",
     "check:links": "node tools/check-links.mjs",
+    "check:css": "node tools/check-css.mjs",
     "test": "node --test tools/*.test.mjs"
   },
   "dependencies": {
